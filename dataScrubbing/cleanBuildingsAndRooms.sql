@@ -15,7 +15,7 @@ FROM RAWcourseOfferings
 
 SELECT DISTINCT Building, Room
 FROM RAWcourseOfferings
-
+ORDER BY Room
 
 -- Mock Building and Room Tables
 DROP TABLE IF EXISTS tempRooms
@@ -48,18 +48,24 @@ WHERE	(Building IS NOT NULL)
 
 
 -- Buildings Populated
-SELECT * FROM tempBuildings
+SELECT * FROM tempBuildings;
 
 
-SELECT * FROM tempRooms
+SELECT * FROM tempRooms;
 -- Insert RoomNames
-INSERT INTO tempRooms (RoomName)
-SELECT DISTINCT Room 
+WITH pairs AS (
+SELECT DISTINCT Room r, Building b
 FROM RAWcourseOfferings
 WHERE	(Room IS NOT NULL) 
 		AND (Room != 'WEB')
 		AND (Room != 'SYLLABUS')
-		AND (Room != 'BEAUFORT')
+		AND (Room != 'BEAUFORT'))
+INSERT INTO tempRooms (RoomName, BuildingID)
+SELECT r, tb.BuildingID
+FROM tempBuildings tb
+	INNER JOIN pairs 
+		ON tb.BuildingName = pairs.b
+
 
 
 -- Insert Room BuildingIDs

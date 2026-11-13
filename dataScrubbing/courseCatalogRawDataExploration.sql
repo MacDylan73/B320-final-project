@@ -59,3 +59,9 @@ SELECT DISTINCT Course_Description, Course_Identification FROM RAWcourseCatalog
 
 SELECT DISTINCT CREDIT_INDICATOR
 FROM RAWcourseCatalog
+
+
+
+
+
+

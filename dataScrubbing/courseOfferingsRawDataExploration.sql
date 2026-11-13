@@ -73,16 +73,8 @@ WHERE (MEETING_TYPE_DESC = 'EXAM') AND Days = NULL
 SELECT *
 FROM RAWcourseOfferings
 ORDER BY ACADEMIC_PERIOD_DESC, Subject, Course, Section
-
-SELECT *
-FROM RAWcourseOfferings i
-WHERE (i.MEETING_TYPE_DESC = 'Class') AND EXISTS (
-	SELECT ACADEMIC_PERIOD_DESC, Subject, Course, Section
-	FROM RAWcourseOfferings q
-	WHERE	(i.ACADEMIC_PERIOD_DESC = q.ACADEMIC_PERIOD_DESC) AND
-			(i.Subject = q.Subject) AND
-			(i.Course = q.Course) AND
-			(i.Section = q.Section) AND
-			q.MEETING_TYPE_DESC = 'Class') AND
-			q.ROW_NUMBER() != r.ROW_NUMBER()
 			
+SELECT *
+FROM RAWcourseOfferings
+WHERE STUDENT_CAMPUS_DESC = 'USC Salkehatchie'
+
