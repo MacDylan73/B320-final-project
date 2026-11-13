@@ -35,3 +35,27 @@ SELECT DISTINCT More_Text_Narrative
 FROM RAWcourseCatalog
 
 
+SELECT Course_Identification, Equivalent_Courses
+FROM RAWcourseCatalog
+WHERE	(Course_Identification = 'ACCTB345') OR
+		(Course_Identification = 'AACC439') OR
+		(Course_Identification = 'AACC539') OR
+		(Course_Identification = 'ACCT404') OR
+		(Course_Identification = 'ACCTA439')
+
+
+-- Default grade mode is per course not course section
+SELECT temp
+FROM (
+	SELECT COUNT(DISTINCT Default_Grade_Mode) AS temp
+	FROM RAWcourseCatalog
+	GROUP BY Course_Identification
+	) AS tempp
+WHERE temp != 1
+
+
+SELECT DISTINCT Course_Description, Course_Identification FROM RAWcourseCatalog 
+
+
+SELECT DISTINCT CREDIT_INDICATOR
+FROM RAWcourseCatalog

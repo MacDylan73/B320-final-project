@@ -58,3 +58,31 @@ FROM RAWcourseOfferings
 SELECT DISTINCT ACADEMIC_PERIOD, ACADEMIC_PERIOD_DESC
 FROM RAWcourseOfferings
 ORDER BY ACADEMIC_PERIOD_DESC DESC
+
+
+-- What subacademic terms are there?
+SELECT DISTINCT Sub_Academic_Term
+FROM RAWcourseOfferings
+
+
+SELECT *
+FROM RAWcourseOfferings
+WHERE (MEETING_TYPE_DESC = 'EXAM') AND Days = NULL
+
+
+SELECT *
+FROM RAWcourseOfferings
+ORDER BY ACADEMIC_PERIOD_DESC, Subject, Course, Section
+
+SELECT *
+FROM RAWcourseOfferings i
+WHERE (i.MEETING_TYPE_DESC = 'Class') AND EXISTS (
+	SELECT ACADEMIC_PERIOD_DESC, Subject, Course, Section
+	FROM RAWcourseOfferings q
+	WHERE	(i.ACADEMIC_PERIOD_DESC = q.ACADEMIC_PERIOD_DESC) AND
+			(i.Subject = q.Subject) AND
+			(i.Course = q.Course) AND
+			(i.Section = q.Section) AND
+			q.MEETING_TYPE_DESC = 'Class') AND
+			q.ROW_NUMBER() != r.ROW_NUMBER()
+			
