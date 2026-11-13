@@ -802,8 +802,122 @@ SET IDENTITY_INSERT Rooms OFF
 
 ----------------------------------------------- Statuses Insert -----------------------------------------------
 SET IDENTITY_INSERT Statuses ON
-INSERT Statuses(StatusID, StatusDescription) VALUES (1, 'Active')
-INSERT Statuses(StatusID, StatusDescription) VALUES (2, 'Inactive')
-INSERT Statuses(StatusID, StatusDescription) VALUES (3, 'Completed')
+INSERT INTO Statuses(StatusID, StatusDescription) VALUES (1, 'Active');
+INSERT INTO Statuses(StatusID, StatusDescription) VALUES (2, 'Inactive');
+INSERT INTO Statuses(StatusID, StatusDescription) VALUES (3, 'Completed');
 SET IDENTITY_INSERT Statuses OFF
 ----------------------------------------------- End Statuses Insert -----------------------------------------------
+
+
+----------------------------------------------- Departments Insert -----------------------------------------------
+SET IDENTITY_INSERT Departments ON
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (1,'Business, Hospitality & Communication Studies','2BHC');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (2,'Computer Science & Mathematics','2CSM');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (3,'Education','2EDU');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (4,'English, the Arts, & Interdisciplinary Studies','2EVA');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (5,'Humanities & Social Sciences','2HSS');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (6,'Natural Sciences','2SMT');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (7,'Nursing','2NUR');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (8,'Public Health & Human Services','2PHH');
+SET IDENTITY_INSERT Departments OFF
+----------------------------------------------- End Departments Insert -----------------------------------------------
+
+
+----------------------------------------------- Subjects Insert -----------------------------------------------
+SET IDENTITY_INSERT Subjects ON
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (1,'Accounting','ACCT',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (2,'African Amer Studies','AFAM',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (3,'Anthropology','ANTH',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (4,'Art Education','ARTE',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (5,'Art History','ARTH',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (6,'Art Studio','ARTS',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (7,'Astronomy','ASTR',6);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (8,'Business Administration','BADM',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (9,'Biology','BIOL',6);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (10,'Chemistry','CHEM',6);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (11,'Communications','COMM',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (12,'Comparative Literature','CPLT',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (13,'Computer Science','CSCI',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (14,'Computational Engr','CSXE',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (15,'Economics','ECON',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (16,'Curriculum, Instruction','EDCI',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (17,'Early Childhood Educ','EDEC',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (18,'Elementary Education','EDEL',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (19,'Exceptional Children','EDEX',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (20,'Educ - Foundations','EDFO',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (21,'Mathematics Education','EDME',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (22,'Physical Education','EDPH',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (23,'Educational Psychology','EDPY',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (24,'Reading','EDRD',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (25,'Research & Measurement','EDRM',3);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (26,'English','ENGL',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (27,'Engineering','ENGR',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (28,'Entrepreneurship','ENTR',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (29,'French','FREN',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (30,'Geography','GEOG',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (31,'German','GERM',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (32,'Global Studies','GLST',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (33,'History','HIST',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (34,'Human Services','HMSV',8);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (35,'Honors','HONS',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (36,'Health Promotion','HPRO',8);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (37,'Hotel Rest Tourism Mgmt','HRTM',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (38,'Interdisciplnry Studies','IDST',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (39,'International Studies','INTL',NULL);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (40,'Info Science & Tech','ISAT',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (41,'Language Studies','LANG',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (42,'Liberal Studies','LBST',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (43,'Linguistics','LING',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (44,'Media Arts','MART',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (45,'Mathematics','MATH',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (46,'Management','MGMT',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (47,'Management Science','MGSC',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (48,'Marketing','MKTG',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (49,'Marine Science','MSCI',6);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (50,'Music','MUSC',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (51,'Nursing','NURS',7);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (52,'Physical Education','PEDU',8);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (53,'Philosophy','PHIL',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (54,'Physics','PHYS',6);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (55,'Political Science','POLI',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (56,'Psychology','PSYC',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (57,'Public Health','PUBH',8);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (58,'Religious Studies','RELG',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (59,'Sociology','SOCY',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (60,'Spanish','SPAN',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (61,'Sport Management','SPRT',1);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (62,'Statistics','STAT',2);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (63,'Theatre','THEA',4);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (64,'University Experience','UNIV',5);
+INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (65,'System','USC',NULL);
+SET IDENTITY_INSERT Subjects OFF
+----------------------------------------------- End Subjects Insert -----------------------------------------------
+
+
+----------------------------------------------- Campuses Insert -----------------------------------------------------
+SET IDENTITY_INSERT Campuses ON
+INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (1,'University of South Carolina Beaufort', '2A');
+INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (2,'University of South Carolina Salkehatchie', NULL);
+SET IDENTITY_INSERT Campuses OFF
+----------------------------------------------- End Campuses Insert -------------------------------------------------
+
+
+----------------------------------------------- MeetingTypesKeys Insert -----------------------------------------------------
+SET IDENTITY_INSERT MeetingTypesKeys ON
+INSERT INTO MeetingTypesKeys(MeetingTypesID,MeetingTypeName) VALUES (1,'Class');
+INSERT INTO MeetingTypesKeys(MeetingTypesID,MeetingTypeName) VALUES (2,'Exam');
+SET IDENTITY_INSERT MeetingTypesKeys OFF
+----------------------------------------------- End MeetingTypesKeys Insert -------------------------------------------------
+
+
+----------------------------------------------- DaysKeys Insert -----------------------------------------------------
+SET IDENTITY_INSERT DaysKeys ON
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (1,'Sunday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (2,'Monday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (3,'Tuesday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (4,'Wednesday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (5,'Thursday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (6,'Friday');
+INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (7,'Saturday');
+SET IDENTITY_INSERT DaysKeys OFF
+----------------------------------------------- End DaysKeys Insert -------------------------------------------------

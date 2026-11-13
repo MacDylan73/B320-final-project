@@ -107,4 +107,3 @@ FROM RAWcourseOfferings
 SELECT	SUBSTRING(FullNames, CHARINDEX('.', FullNames) - 1, CHARINDEX('.', FullNames)) AS FirstName	-- First and Middle
 FROM Profs
 WHERE SUBSTRING(FullNames, CHARINDEX(', ', FullNames) + 2) LIKE '% %.'
-

@@ -1,0 +1,66 @@
+﻿SubjectID,SubjectName,SubjectAbrev,DepartmentID
+1,Accounting,ACCT,1
+2,African Amer Studies,AFAM,5
+3,Anthropology,ANTH,5
+4,Art Education,ARTE,4
+5,Art History,ARTH,4
+6,Art Studio,ARTS,4
+7,Astronomy,ASTR,6
+8,Business Administration,BADM,1
+9,Biology,BIOL,6
+10,Chemistry,CHEM,6
+11,Communications,COMM,1
+12,Comparative Literature,CPLT,4
+13,Computer Science,CSCI,2
+14,Computational Engr,CSXE,2
+15,Economics,ECON,1
+16,"Curriculum, Instruction",EDCI,3
+17,Early Childhood Educ,EDEC,3
+18,Elementary Education,EDEL,3
+19,Exceptional Children,EDEX,3
+20,Educ - Foundations,EDFO,3
+21,Mathematics Education,EDME,3
+22,Physical Education,EDPH,3
+23,Educational Psychology,EDPY,3
+24,Reading,EDRD,3
+25,Research & Measurement,EDRM,3
+26,English,ENGL,4
+27,Engineering,ENGR,2
+28,Entrepreneurship,ENTR,1
+29,French,FREN,5
+30,Geography,GEOG,5
+31,German,GERM,5
+32,Global Studies,GLST,5
+33,History,HIST,5
+34,Human Services,HMSV,8
+35,Honors,HONS,5
+36,Health Promotion,HPRO,8
+37,Hotel Rest Tourism Mgmt,HRTM,1
+38,Interdisciplnry Studies,IDST,4
+39,International Studies,INTL,NULL
+40,Info Science & Tech,ISAT,2
+41,Language Studies,LANG,5
+42,Liberal Studies,LBST,4
+43,Linguistics,LING,5
+44,Media Arts,MART,4
+45,Mathematics,MATH,2
+46,Management,MGMT,1
+47,Management Science,MGSC,1
+48,Marketing,MKTG,1
+49,Marine Science,MSCI,6
+50,Music,MUSC,4
+51,Nursing,NURS,7
+52,Physical Education,PEDU,8
+53,Philosophy,PHIL,5
+54,Physics,PHYS,6
+55,Political Science,POLI,5
+56,Psychology,PSYC,5
+57,Public Health,PUBH,8
+58,Religious Studies,RELG,5
+59,Sociology,SOCY,5
+60,Spanish,SPAN,5
+61,Sport Management,SPRT,1
+62,Statistics,STAT,2
+63,Theatre,THEA,4
+64,University Experience,UNIV,5
+65,System,USC,NULL
