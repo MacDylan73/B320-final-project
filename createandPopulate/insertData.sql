@@ -921,3 +921,72 @@ INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (6,'Friday');
 INSERT INTO DaysKeys(DayID,DayOfTheWeek) VALUES (7,'Saturday');
 SET IDENTITY_INSERT DaysKeys OFF
 ----------------------------------------------- End DaysKeys Insert -------------------------------------------------
+
+----------------------------------------------- SeasonKeys Insert -------------------------------------------------
+SET IDENTITY_INSERT SeasonKeys ON;
+INSERT INTO SeasonKeys (SeasonID, SeasonName) VALUES (1, 'Fall'), (2, 'Spring'), (3, 'Summer');
+SET IDENTITY_INSERT SeasonKeys OFF;
+----------------------------------------------- End SeasonKeys Insert -------------------------------------------------
+
+----------------------------------------------- AcademicPeriods Insert -------------------------------------------------
+SET IDENTITY_INSERT AcademicPeriods ON
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (1,2013,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (2,2014,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (3,2014,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (4,2014,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (5,2015,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (6,2015,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (7,2015,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (8,2016,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (9,2016,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (10,2016,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (11,2017,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (12,2017,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (13,2017,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (14,2018,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (15,2018,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (16,2018,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (17,2019,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (18,2019,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (19,2019,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (20,2020,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (21,2020,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (22,2020,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (23,2021,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (24,2021,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (25,2021,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (26,2022,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (27,2022,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (28,2022,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (29,2023,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (30,2023,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (31,2023,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (32,2024,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (33,2024,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (34,2024,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (35,2025,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (36,2025,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (37,2025,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (38,2026,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (39,2026,2);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (40,2026,3);
+SET IDENTITY_INSERT AcademicPeriods OFF
+----------------------------------------------- End AcademicPeriods Insert -------------------------------------------------
+
+----------------------------------------------- SubAcademicPeriods Insert -------------------------------------------------
+SET IDENTITY_INSERT SubAcademicPeriods ON
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (1,'20 - 20 - BFT Full Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (2,'2A - 2A - BFT First Half Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (3,'2B - 2B - BFT Second Half Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (4,'2S1 - 2S1 - BFT Summer May Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (5,'2SA - 2SA - BFT Summer 1st Half Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (6,'2SB - 2SB - BFT Summer 2nd Half Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (7,'2SC - 2SC - BFT Summer 8 weeks');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (8,'2SD - 2SD - BFT Summer Full Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (9,'30 - 30 - Columbia Full Term');
+INSERT INTO SubAcademicPeriods(SubAcademicPeriodsID,SubAcademicPeriodDescription) VALUES (10,'3B - 3B - Columbia Second Half Term');
+SET IDENTITY_INSERT SubAcademicPeriods OFF
+----------------------------------------------- End SubAcademicPeriods Insert -------------------------------------------------
+
+
+
