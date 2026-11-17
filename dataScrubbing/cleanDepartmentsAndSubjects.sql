@@ -86,8 +86,6 @@ CREATE TABLE tempSubjects (
 GO
 
 
-SELECT * FROM tempSubjects
-
 INSERT INTO tempSubjects (SubjectName, SubjectAbrev, DepartmentID)
 SELECT 'Accounting', 'ACCT', 1
 INSERT INTO tempSubjects (SubjectName, SubjectAbrev, DepartmentID)

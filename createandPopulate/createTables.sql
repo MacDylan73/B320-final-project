@@ -82,7 +82,7 @@ GO
 CREATE TABLE Campuses (
 	CampusID INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
 	CampusName VARCHAR(200) NOT NULL,
-	CampusSymbol VARCHAR(5) NOT NULL,
+	CampusSymbol VARCHAR(5) NULL,
 )
 GO
 
