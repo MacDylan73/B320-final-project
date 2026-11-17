@@ -70,7 +70,7 @@ GO
 CREATE TABLE Departments (
 	DepartmentID INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
 	DepartmentName VARCHAR(200),
-	DeparmentAbrev VARCHAR(50),
+	DepartmentAbrev VARCHAR(50),
 )
 GO
 
@@ -105,6 +105,7 @@ CREATE TABLE Statuses (
 	StatusID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	StatusDescription VARCHAR(100) NOT NULL
 )
+GO
 -- Create the Instructors Table
 SET ANSI_NULLS ON
 GO

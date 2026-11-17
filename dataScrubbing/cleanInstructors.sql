@@ -82,6 +82,13 @@ SELECT DISTINCT Professor FROM RAWcourseOfferings;
 SELECT * FROM tempInstructors; 
 
 
+/*
+Note: Remove the two '.' middle names (IDS 29, 612), fix the III in first name (ID 49), Fix duplicate initial first name (ID 222)
+manually from insert block.  
+
+Also deleted IDs 120 and 193 (assuming it is female changing name getting married)
+Also deleted IDs 28 and 432 (names duplicated with and without middle init, keeping the one with init)
+*/
 
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 

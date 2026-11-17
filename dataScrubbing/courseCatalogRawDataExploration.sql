@@ -63,5 +63,9 @@ FROM RAWcourseCatalog
 
 
 
+SELECT DISTINCT Grade_Modes
+FROM RAWcoursecatalog
 
+SELECT * FROM RAWcourseOfferings WHERE Course = '999'
+SELECT * FROM RAWcourseOfferings WHERE Course = 'B109' AND Subject = 'FREN'
 
