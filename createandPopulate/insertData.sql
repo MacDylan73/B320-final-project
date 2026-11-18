@@ -7,6 +7,15 @@
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
+----------------------------------------------- Campuses Insert -----------------------------------------------------
+SET IDENTITY_INSERT Campuses ON
+INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (1,'University of South Carolina Beaufort', '2A');
+INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (2,'University of South Carolina Salkehatchie', NULL);
+INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (3,'Off-Campus Location', NULL);
+SET IDENTITY_INSERT Campuses OFF
+----------------------------------------------- End Campuses Insert -------------------------------------------------
+
+
 ----------------------------------------------- Buildings Insert -----------------------------------------------
 SET IDENTITY_INSERT Buildings ON
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (1,'CLIN2',NULL,3);
@@ -241,15 +250,6 @@ INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (64
 INSERT INTO Subjects(SubjectID,SubjectName,SubjectAbrev,DepartmentID) VALUES (65,'System','USC',NULL);
 SET IDENTITY_INSERT Subjects OFF
 ----------------------------------------------- End Subjects Insert -----------------------------------------------
-
-
------------------------------------------------ Campuses Insert -----------------------------------------------------
-SET IDENTITY_INSERT Campuses ON
-INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (1,'University of South Carolina Beaufort', '2A');
-INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (2,'University of South Carolina Salkehatchie', NULL);
-INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (3,'Off-Campus Location', NULL);
-SET IDENTITY_INSERT Campuses OFF
------------------------------------------------ End Campuses Insert -------------------------------------------------
 
 
 ----------------------------------------------- MeetingTypesKeys Insert -----------------------------------------------------
