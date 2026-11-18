@@ -74,6 +74,7 @@ FROM RAWcourseOfferings r
 	INNER JOIN tempBuildings t
 		ON t.BuildingName = r.Building
 
+SELECT * FROM tempBuildings
 
 
 
