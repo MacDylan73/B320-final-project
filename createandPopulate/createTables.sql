@@ -274,10 +274,10 @@ CREATE TABLE Buildings (
 	BuildingID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	BuildingName VARCHAR(100) NOT NULL,
 	BuildingAddress VARCHAR(1000) NULL,
-	CampusID INT,
+	BuildingCampusID INT,
 	-- Buildings References Campuses
 	CONSTRAINT FK_Buildings_Campuses
-	FOREIGN KEY (CampusID)
+	FOREIGN KEY (BuildingCampusID)
 	REFERENCES Campuses(CampusID)
 
 )
