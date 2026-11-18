@@ -343,7 +343,9 @@ SET IDENTITY_INSERT SubAcademicPeriods OFF
 
 
 ----------------------------------------------- GradingModes Insert -------------------------------------------------
+SET IDENTITY_INSERT GradingModes ON
 INSERT INTO GradingModes(GradingModeID,GradeModeDescription) VALUES (1,'Standard Letter');
 INSERT INTO GradingModes(GradingModeID,GradeModeDescription) VALUES (2,'Pass/Fail');
 INSERT INTO GradingModes(GradingModeID,GradeModeDescription) VALUES (3,'Pass/Fail Grad Lvl AIK/UPS');
+SET IDENTITY_INSERT GradingModes OFF
 ----------------------------------------------- End GradingModes Insert -------------------------------------------------
