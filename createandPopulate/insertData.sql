@@ -358,3 +358,13 @@ INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (2,'Gradua
 INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (3,'Graduate');
 SET IDENTITY_INSERT CourseLevels OFF
 ----------------------------------------------- End GradingModes Insert -------------------------------------------------
+
+
+----------------------------------------------- Majors Insert -------------------------------------------------
+SET IDENTITY_INSERT Majors ON
+INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (1, 'Computer Science', 2)
+INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (2, 'Information Science & Technology', 2) 
+INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (3, 'Mathematics', 2)
+INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (4, 'Psychology', 5);
+SET IDENTITY_INSERT Majors OFF
+----------------------------------------------- End Majors Insert -------------------------------------------------
