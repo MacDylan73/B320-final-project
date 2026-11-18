@@ -14,7 +14,6 @@ CREATE TABLE tempCourses (
 	CourseID INT IDENTITY (1, 1),
 	CourseNumber VARCHAR(20),
 	CourseTitle VARCHAR(200),
-	CampusID VARCHAR(50),
 	SubjectID VARCHAR(50),
 	MinCredits INT,
 	MaxCredits INT,
@@ -29,7 +28,6 @@ SELECT * FROM tempCourses;
 -- Cross Ref Table
 WITH otherInfo AS (
 	SELECT	Course_Number AS CourseNum,
-			Course_Campus AS Campus,
 			Subject AS Subject,
 			Minimum_Credit AS MinCredits,
 			Maximum_Credit AS MaxCredits,
@@ -41,7 +39,6 @@ WITH otherInfo AS (
 INSERT INTO tempCourses (
 	CourseNumber,
 	CourseTitle,
-	CampusID,
 	SubjectID,
 	MinCredits,
 	MaxCredits,
@@ -51,7 +48,6 @@ INSERT INTO tempCourses (
 	CourseDescription)
 SELECT DISTINCT		Course, 
 					CourseDescription, 
-					Campus,		
 					otherInfo.Subject,	
 					MinCredits, 
 					MaxCredits,		
@@ -71,12 +67,6 @@ UNION
 
 	
 -- Fix foriegn keys in the table
-
--- Campus Key Update
-UPDATE tempCourses
-SET CampusID = 1
-WHERE CampusID = 'BFT';
-
 
 -- Subject Key Update
 UPDATE c
@@ -120,7 +110,6 @@ SELECT * FROM tempCourses
 INSERT INTO tempCourses (
 	CourseNumber,
 	CourseTitle,
-	CampusID,
 	SubjectID,
 	MinCredits,
 	MaxCredits,
@@ -131,7 +120,6 @@ INSERT INTO tempCourses (
 	VALUES (
 	999, 
 	'EB Test of Waitlisting',
-	1,
 	65,
 	0,
 	NULL,

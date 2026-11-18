@@ -349,3 +349,12 @@ INSERT INTO GradingModes(GradingModeID,GradeModeDescription) VALUES (2,'Pass/Fai
 INSERT INTO GradingModes(GradingModeID,GradeModeDescription) VALUES (3,'Pass/Fail Grad Lvl AIK/UPS');
 SET IDENTITY_INSERT GradingModes OFF
 ----------------------------------------------- End GradingModes Insert -------------------------------------------------
+
+
+----------------------------------------------- CourseLevels Insert ----------------------------------------------------
+SET IDENTITY_INSERT CourseLevels ON
+INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (1,'Undergraduate');
+INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (2,'Graduate and Undergraduate');
+INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (3,'Graduate');
+SET IDENTITY_INSERT CourseLevels OFF
+----------------------------------------------- End GradingModes Insert -------------------------------------------------

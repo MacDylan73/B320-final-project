@@ -118,6 +118,7 @@ WHERE SUBSTRING(FullNames, CHARINDEX(', ', FullNames) + 2) LIKE '% %.'
 
 
 -- Old Instructors Insert changing to Persons Table
+
 ----------------------------------------------- Instructors -----------------------------------------------
 SET IDENTITY_INSERT Instructors ON
 INSERT INTO Instructors(InstructorID,InstructorFName,InstructorMInitial,InstructorLName) VALUES (1,'Alayne','F.','Galbreath');
@@ -763,3 +764,7 @@ INSERT INTO Instructors(InstructorID,InstructorFName,InstructorMInitial,Instruct
 SET IDENTITY_INSERT Instructors OFF
 ----------------------------------------------- End Instructor Insert -----------------------------------------------
 
+
+
+-- Using old instructors table to scaffold to persons table:
+--CREATE TABLE Instructors
