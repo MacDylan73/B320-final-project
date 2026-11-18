@@ -920,53 +920,53 @@ SET IDENTITY_INSERT DaysKeys OFF
 
 ----------------------------------------------- SeasonKeys Insert -------------------------------------------------
 SET IDENTITY_INSERT SeasonKeys ON;
-INSERT INTO SeasonKeys (SeasonID, SeasonName) VALUES (1, 'Fall'), (2, 'Spring'), (3, 'Summer');
+INSERT INTO SeasonKeys (SeasonID, SeasonName) VALUES (8, 'Fall'), (1, 'Spring'), (5, 'Summer');
 SET IDENTITY_INSERT SeasonKeys OFF;
 ----------------------------------------------- End SeasonKeys Insert -------------------------------------------------
 
 
 ----------------------------------------------- AcademicPeriods Insert -------------------------------------------------
 SET IDENTITY_INSERT AcademicPeriods ON
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (1,2013,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (1,2013,8);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (2,2014,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (3,2014,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (4,2014,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (3,2014,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (4,2014,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (5,2015,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (6,2015,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (7,2015,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (6,2015,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (7,2015,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (8,2016,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (9,2016,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (10,2016,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (9,2016,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (10,2016,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (11,2017,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (12,2017,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (13,2017,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (12,2017,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (13,2017,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (14,2018,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (15,2018,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (16,2018,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (15,2018,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (16,2018,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (17,2019,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (18,2019,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (19,2019,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (18,2019,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (19,2019,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (20,2020,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (21,2020,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (22,2020,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (21,2020,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (22,2020,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (23,2021,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (24,2021,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (25,2021,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (24,2021,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (25,2021,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (26,2022,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (27,2022,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (28,2022,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (27,2022,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (28,2022,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (29,2023,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (30,2023,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (31,2023,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (30,2023,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (31,2023,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (32,2024,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (33,2024,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (34,2024,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (33,2024,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (34,2024,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (35,2025,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (36,2025,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (37,2025,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (36,2025,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (37,2025,5);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (38,2026,1);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (39,2026,2);
-INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (40,2026,3);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (39,2026,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (40,2026,5);
 SET IDENTITY_INSERT AcademicPeriods OFF
 ----------------------------------------------- End AcademicPeriods Insert -------------------------------------------------
 

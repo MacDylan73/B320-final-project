@@ -139,3 +139,15 @@ INSERT INTO tempCourses (
 	NULL,
 	NULL,
 	NULL)
+
+
+-- Add short titles when long title is null and only short exists (run before updating the subjectID to foreign key)
+UPDATE tempCourses
+SET courseTitle = Title_Short_Description
+FROM (
+SELECT t.CourseID, Title_Short_Description, t.courseTitle
+FROM tempCourses t
+	INNER JOIN RAWCourseCatalog	
+		ON t.CourseNumber = RAWcourseCatalog.Course_Number
+		AND t.SubjectID = RAWcourseCatalog.Subject) AS tt
+WHERE (tempCourses.courseTitle IS NULL) AND (tt.CourseID = tempCourses.CourseID)
