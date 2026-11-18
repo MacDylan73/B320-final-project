@@ -368,3 +368,17 @@ INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (3, 'Mathemati
 INSERT INTO Majors (MajorID, MajorName, MajorDepartmentID) VALUES (4, 'Psychology', 5);
 SET IDENTITY_INSERT Majors OFF
 ----------------------------------------------- End Majors Insert -------------------------------------------------
+----------------------------------------------- Roles Insert -------------------------------------------------
+SET IDENTITY_INSERT Roles ON
+INSERT INTO Roles(RoleID, RoleDescription) VALUES (1, 'Student')
+INSERT INTO Roles(RoleID, RoleDescription) VALUES (2, 'Professor')
+INSERT INTO Roles(RoleID, RoleDescription) VALUES (3, 'Alumni')
+SET IDENTITY_INSERT Roles OFF
+----------------------------------------------- End Roles Insert -------------------------------------------------
+----------------------------------------------- Reasons Insert -------------------------------------------------
+SET IDENTITY_INSERT Reasons ON
+INSERT INTO Reasons(ReasonID, ReasonDescription) VALUES (1, 'Graduated')
+INSERT INTO Reasons(ReasonID, ReasonDescription) VALUES (2, 'Transferred')
+INSERT INTO Reasons(ReasonID, ReasonDescription) VALUES (3, 'Expelled')
+SET IDENTITY_INSERT Reasons OFF
+----------------------------------------------- End Reasons Insert -------------------------------------------------
