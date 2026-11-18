@@ -5,14 +5,14 @@
 WITH SplitDescription AS (
 SELECT DISTINCT 
 Course_Description,
-	LEFT(Course_Description, CHARINDEX(')', Course_Description)) as Prereq,
-	RIGHT(Course_Description, LEN(Course_Description) - CHARINDEX(')', Course_Description)) AS SecondPart
+	LEFT(Course_Description, PATINDEX('%[)}]%', Course_Description)) as Prereq,
+	RIGHT(Course_Description, LEN(Course_Description) - PATINDEX('%[)}]%', Course_Description)) AS SecondPart
 FROM RAWcourseOfferings
 INNER JOIN RAWcourseCatalog
 ON RAWcourseOfferings.Course = RAWcourseCatalog.Course_Number
 )
-SELECT Course_Description, Prereq,
-	LEFT(SecondPart, CHARINDEX(')', SecondPart)) AS PreReqAppend,
-	Right(SecondPart, LEN(SecondPart) - CHARINDEX(')', SecondPart)) as CourseDescription
+SELECT Course_Description,
+	CONCAT(Prereq, LEFT(SecondPart, PATINDEX('%[)}]%', SecondPart))) AS NewPreReq,
+	Right(SecondPart, LEN(SecondPart) - PATINDEX('%[)}]%', SecondPart)) as CourseDescription
 FROM SplitDescription
 
