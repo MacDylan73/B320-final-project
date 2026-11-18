@@ -240,7 +240,7 @@ CREATE TABLE Subjects (
 	SubjectID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	SubjectName VARCHAR(200),
 	SubjectAbrev VARCHAR(10),
-	DepartmentID INT NOT NULL, 
+	DepartmentID INT NULL, 
 	-- Subjects references Departments
 	CONSTRAINT FK_Subjects_Departments
 	FOREIGN KEY (DepartmentID)

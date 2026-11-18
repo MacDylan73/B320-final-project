@@ -34,7 +34,7 @@ INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) 
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (14,'BLUFHS','12 H. E. McCracken Cir, Bluffton, SC 29910',3);
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (15,'VAD','1211 Harrington St, Beaufort, SC 29902',1);
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (16,'SCITEC','1 University Blvd, Bluffton, SC 29909',1);
-INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (17,'ETVLC','925 Ribaut Road, Beaufort, SC, 29902',3);
+INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (17,'ETVLC','925 Ribaut Road, Beaufort, SC 29902',3);
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (18,'RECCTR','1 University Blvd, Bluffton, SC 29909',1);
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (19,'LIBR2','8 East Campus Drive, Bluffton, SC 29909',1);
 INSERT INTO Buildings(BuildingID,BuildingName,BuildingAddress,BuildingCampusID) VALUES (20,'SIC','1106 Carteret St, Beaufort, SC 29902',1);
@@ -170,7 +170,7 @@ SET IDENTITY_INSERT Statuses OFF
 ----------------------------------------------- Departments Insert -----------------------------------------------
 SET IDENTITY_INSERT Departments ON
 INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (1,'Business, Hospitality & Communication Studies','2BHC');
-INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (2,'Computer Science & Mathematics','2MCS');
+INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (2,'Computer Science & Mathematics','2CSM');
 INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (3,'Education','2EDU');
 INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (4,'English, the Arts, & Interdisciplinary Studies','2EVA');
 INSERT INTO Departments(DepartmentID,DepartmentName,DepartmentAbrev) VALUES (5,'Humanities & Social Sciences','2HSS');
