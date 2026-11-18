@@ -899,8 +899,8 @@ SET IDENTITY_INSERT Campuses OFF
 
 ----------------------------------------------- MeetingTypesKeys Insert -----------------------------------------------------
 SET IDENTITY_INSERT MeetingTypesKeys ON
-INSERT INTO MeetingTypesKeys(MeetingTypesID,MeetingTypeName) VALUES (1,'Class');
-INSERT INTO MeetingTypesKeys(MeetingTypesID,MeetingTypeName) VALUES (2,'Exam');
+INSERT INTO MeetingTypesKeys(MeetingTypeID,MeetingTypeName) VALUES (1,'Class');
+INSERT INTO MeetingTypesKeys(MeetingTypeID,MeetingTypeName) VALUES (2,'Exam');
 SET IDENTITY_INSERT MeetingTypesKeys OFF
 ----------------------------------------------- End MeetingTypesKeys Insert -------------------------------------------------
 
