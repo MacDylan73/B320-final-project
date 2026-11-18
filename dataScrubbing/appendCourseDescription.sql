@@ -1,14 +1,18 @@
+
+
+
+
+WITH SplitDescription AS (
 SELECT DISTINCT 
-Course_Description, Course_text_narrative, Corequisite_Text,
-	CONCAT(
-		Course_Description,
-		'	',
-		Course_Text_Narrative,
-		', Corequisite: 	',
-		Corequisite_Text
-		) AS CourseDescription
+Course_Description,
+	LEFT(Course_Description, CHARINDEX(')', Course_Description)) as Prereq,
+	RIGHT(Course_Description, LEN(Course_Description) - CHARINDEX(')', Course_Description)) AS SecondPart
 FROM RAWcourseOfferings
 INNER JOIN RAWcourseCatalog
 ON RAWcourseOfferings.Course = RAWcourseCatalog.Course_Number
-WHERE Course_Text_Narrative IS NOT NULL AND Course_Description IS NOT NULL
-AND Corequisite_Text IS NOT NULL
+)
+SELECT Course_Description, Prereq,
+	LEFT(SecondPart, CHARINDEX(')', SecondPart)) AS PreReqAppend,
+	Right(SecondPart, LEN(SecondPart) - CHARINDEX(')', SecondPart)) as CourseDescription
+FROM SplitDescription
+
