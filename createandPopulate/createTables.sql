@@ -129,7 +129,14 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Buildings (
 	BuildingID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	BuildingName VARCHAR(100) NOT NULL
+	BuildingName VARCHAR(100) NOT NULL,
+	BuildingAddress VARCHAR(1000) NULL,
+	CampusID INT,
+	------------------------------------
+	CONSTRAINT FK_Buildings_Campuses
+	FOREIGN KEY (CampusID)
+	REFERENCES Campuses(CampusID)
+
 )
 GO
 -- Create the DaysKeys Table
