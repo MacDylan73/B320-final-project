@@ -322,6 +322,9 @@ INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (37,2
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (38,2026,1);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (39,2026,8);
 INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (40,2026,5);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (41,2027,1);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (42,2027,8);
+INSERT INTO AcademicPeriods(AcademicPeriodID,AcademicYear,SeasonID) VALUES (43,2027,5);
 SET IDENTITY_INSERT AcademicPeriods OFF
 ----------------------------------------------- End AcademicPeriods Insert -------------------------------------------------
 
