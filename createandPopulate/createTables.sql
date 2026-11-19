@@ -197,10 +197,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Grades (
 	GradeID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	GradeDescription VARCHAR(1000),
+	Grade VARCHAR(10),
+	QualityPoints FLOAT(5),
+	GradeDescription VARCHAR(1000)
 )
 GO
-
 -- Create the Reasons Table
 SET ANSI_NULLS ON
 GO
