@@ -23,3 +23,13 @@ SELECT * FROM SubAcademicPeriods
 SELECT * FROM GradingModes
 
 SELECT * FROM CourseLevels
+
+SELECT * FROM Majors
+
+SELECT * FROM Reasons
+
+SELECT * FROM Grades
+
+SELECT * FROM Persons
+
+SELECT * FROM Courses

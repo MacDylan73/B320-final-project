@@ -373,7 +373,6 @@ SET IDENTITY_INSERT Majors OFF
 ----------------------------------------------- End Majors Insert -------------------------------------------------
 
 
-
 ----------------------------------------------- Reasons Insert -------------------------------------------------
 SET IDENTITY_INSERT Reasons ON
 INSERT INTO Reasons(ReasonID, ReasonDescription) VALUES (1, 'Graduated')
@@ -400,7 +399,7 @@ INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (12,'_AF
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (13,'_AR',NULL,'Academic Forgiveness');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (14,'EX',NULL,'Exam Credit Hours Earned');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (15,'EXP',NULL,'Exempt Credit Hours Earned');
-INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (16,'FN',NULL,'Failure for Non-Attendance');
+INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (16,'FN',0,'Failure for Non-Attendance');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (17,'_HE',NULL,'Hours Earned');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (18,'I',NULL,'Incomplete');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (19,'I_PF',NULL,'Incomplete for Pass/Fail Course (MD Level)');
@@ -410,7 +409,7 @@ INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (22,'NR'
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (23,'S/U',NULL,'Satisfactory/Unsatisfactory');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (24,'T/U',NULL,'Thesis/Dissertation Research/Unsatisfactory');
 INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (25,'W',NULL,'Withdrawn Without Penalty');
-INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (26,'WF',NULL,'Withdrawn With Penalty');
+INSERT INTO Grades(GradeID,Grade,QualityPoints,GradeDescription) VALUES (26,'WF',0,'Withdrawn With Penalty');
 SET IDENTITY_INSERT Grades OFF
 ----------------------------------------------- End Grades Insert -------------------------------------------------
 
