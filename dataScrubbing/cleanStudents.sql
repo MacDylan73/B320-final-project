@@ -23,6 +23,7 @@ INSERT INTO tempStudents (PersonID)
 VALUES (617)
 
 
+
 UPDATE tempStudents
 SET StartAcademicPeriodID =
     CASE
@@ -84,11 +85,11 @@ GROUP BY StartAcademicPeriodID
 ORDER BY StartAcademicPeriodID;
 
 -- Transfer Students
-
-UPDATE tempStudents
-SET EndAcademicPeriodID = 41, EndReasonID = 2
-where PersonID = 651
-
+/*
+    UPDATE tempStudents
+    SET EndAcademicPeriodID = 41, EndReasonID = 2
+    where PersonID = 651
+*/
 
 UPDATE tempStudents
 SET EndAcademicPeriodID = 38, EndReasonID = 2
@@ -106,10 +107,46 @@ UPDATE tempStudents
 SET EndAcademicPeriodID = 29, EndReasonID = 2
 where PersonID = 752
 
-select *
+
+-- Alumni End Academic Period
+UPDATE tempStudents
+SET EndAcademicPeriodID = 38, EndReasonID = 1
+WHERE (
+    PersonID BETWEEN 691 AND 700
+    OR PersonID BETWEEN 751 AND 760
+    OR PersonID BETWEEN 811 AND 820
+    OR PersonID BETWEEN 871 AND 880
+) AND PersonID <> 752;
+
+-- Student who was expelled two semesters ago, academic period 36
+UPDATE tempStudents
+SET EndAcademicPeriodID = 36, EndReasonID = 3
+WHERE PersonID = 744
+
+
+SELECT *
 from tempStudents
-ORDER BY EndAcademicPeriodID DESC
 
 
 select *
 from reasons
+
+
+----------------------------------- CHECKS -----------------------------------------
+SELECT *
+FROM tempStudents
+WHERE StartAcademicPeriodID IS NULL
+
+SELECT *
+FROM tempStudents
+WHERE EndAcademicPeriodID < StartAcademicPeriodID;
+
+SELECT *
+FROM tempStudents
+WHERE (EndAcademicPeriodID IS NULL AND EndReasonID IS NOT NULL)
+OR (EndAcademicPeriodID IS NOT NULL AND EndReasonID IS NULL);
+
+
+SELECT *
+FROM tempStudents
+
