@@ -1300,7 +1300,7 @@ SET IDENTITY_INSERT Persons OFF
 ----------------------------------------------- End Persons Insert -------------------------------------------------
 
 
------------------------------------------------ End Courses Insert -------------------------------------------------
+----------------------------------------------- Courses Insert -------------------------------------------------
 SET IDENTITY_INSERT Courses ON
 INSERT INTO Courses(CourseID,CourseNumber,SubjectID,MinCredits,MaxCredits,CourseLevelID,CIPCode,GradingModeID,CourseDescription,PrereqCoreqDescription) VALUES (1,'B100',6,3,NULL,1,500101,1,'Varied topics in Visual Art & Design for non-major students. This course will not count toward major or minor credit in Visual Art & Design, but would count toward elective credit, and could be repeated multiple times if in different areas.',NULL);
 INSERT INTO Courses(CourseID,CourseNumber,SubjectID,MinCredits,MaxCredits,CourseLevelID,CIPCode,GradingModeID,CourseDescription,PrereqCoreqDescription) VALUES (2,'B100',16,3,NULL,1,131210,1,'Clinical experience in an early childhood setting. Observation and analysis in classroom setting includes focus on the following topics: learning climate, classroom management, lesson clarity, instructional variety, task orientation, leaning process, student success, performance outcomes and higher thought processes.','Prerequisite: Majoring in Education, Minoring in Education, or consent of instructor');
@@ -5250,3 +5250,16 @@ INSERT INTO PersonMajors(PersonMajorsID,PersonID,MajorID,StartAcademicPeriodID,E
 INSERT INTO PersonMajors(PersonMajorsID,PersonID,MajorID,StartAcademicPeriodID,EndAcademicPeriodID) VALUES (243,755,4,35,38);
 SET IDENTITY_INSERT PersonMajors OFF
 ----------------------------------------------- End PersonMajors Insert -------------------------------------------------
+----------------------------------------------- SemestersOnProbation Insert -------------------------------------------------
+
+SET IDENTITY_INSERT SemestersOnProbation ON
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (1,731,41);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (2,742,38);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (3,754,35);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (4,652,41);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (5,722,38);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (6,753,29);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (7,792,35);
+INSERT INTO SemestersOnProbation(SemestersOnProbationID,PersonID,AcademicPeriodID) VALUES (8,862,32);
+SET IDENTITY_INSERT SemestersOnProbation OFF
+----------------------------------------------- End SemestersOnProbation Insert -------------------------------------------------
