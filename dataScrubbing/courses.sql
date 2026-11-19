@@ -13,14 +13,14 @@ DROP TABLE IF EXISTS tempCourses
 CREATE TABLE tempCourses (
 	CourseID INT IDENTITY (1, 1),
 	CourseNumber VARCHAR(20),
-	CourseTitle VARCHAR(200),
 	SubjectID VARCHAR(50),
 	MinCredits INT,
 	MaxCredits INT,
 	CourseLevelID VARCHAR(50),
 	CIPCode INT,
 	GradingModeID VARCHAR(50),
-	CourseDescription INT);
+	CourseDescription VARCHAR(4000),
+	PrerequesiteDescription VARCHAR(4000));
 
 
 SELECT * FROM tempCourses;
@@ -33,12 +33,10 @@ WITH otherInfo AS (
 			Maximum_Credit AS MaxCredits,
 			Course_Levels AS CourseLevel,
 			CIP_Code AS CIPCode,
-			Default_Grade_Mode AS GradeMode,
-			Title_Long_Description AS CourseDescription
+			Default_Grade_Mode AS GradeMode
 	FROM RAWcourseCatalog)
 INSERT INTO tempCourses (
 	CourseNumber,
-	CourseTitle,
 	SubjectID,
 	MinCredits,
 	MaxCredits,
@@ -47,7 +45,6 @@ INSERT INTO tempCourses (
 	GradingModeID,
 	CourseDescription)
 SELECT DISTINCT		Course, 
-					CourseDescription, 
 					otherInfo.Subject,	
 					MinCredits, 
 					MaxCredits,		
@@ -69,12 +66,13 @@ UNION
 -- Fix foriegn keys in the table
 
 -- Subject Key Update
+/*
 UPDATE c
 SET c.SubjectID = s.SubjectID
 FROM tempCourses c
 INNER JOIN tempSubjects s
     ON c.SubjectID = s.SubjectAbrev;
-
+*/
 
 -- Course Level Update
 UPDATE tempCourses
@@ -109,7 +107,6 @@ SELECT * FROM tempCourses
 -- Insert missing row from Offerings table
 INSERT INTO tempCourses (
 	CourseNumber,
-	CourseTitle,
 	SubjectID,
 	MinCredits,
 	MaxCredits,
@@ -119,7 +116,6 @@ INSERT INTO tempCourses (
 	CourseDescription)
 	VALUES (
 	999, 
-	'EB Test of Waitlisting',
 	65,
 	0,
 	NULL,
@@ -130,7 +126,7 @@ INSERT INTO tempCourses (
 
 
 -- Add short titles when long title is null and only short exists (run before updating the subjectID to foreign key)
-UPDATE tempCourses
+/*UPDATE tempCourses
 SET courseTitle = Title_Short_Description
 FROM (
 SELECT t.CourseID, Title_Short_Description, t.courseTitle
@@ -138,4 +134,31 @@ FROM tempCourses t
 	INNER JOIN RAWCourseCatalog	
 		ON t.CourseNumber = RAWcourseCatalog.Course_Number
 		AND t.SubjectID = RAWcourseCatalog.Subject) AS tt
-WHERE (tempCourses.courseTitle IS NULL) AND (tt.CourseID = tempCourses.CourseID)
+WHERE (tempCourses.courseTitle IS NULL) AND (tt.CourseID = tempCourses.CourseID)*/
+
+WITH j AS (
+SELECT DISTINCT Course_Number, Subject, Course_Description
+FROM RAWcourseCatalog), j2 AS (
+SELECT t.*, Course_Description
+FROM j	
+	INNER JOIN tempCourses t
+		ON t.CourseNumber = j.Course_Number
+		AND t.SubjectID = j.Subject
+WHERE (Course_Description LIKE '%(%Prereq%)%') OR
+		(Course_Description LIKE '%(%Co-req%)%') OR
+		(Course_Description LIKE '%(%Pre-req%)%') OR
+		(Course_Description LIKE '%(%Coreq%)%')), j3 AS (
+SELECT CourseID, SUBSTRING(
+           Course_Description,
+           CHARINDEX('(', Course_Description) + 1,									-- start: just after the "("
+           CHARINDEX(')', Course_Description, CHARINDEX('(', Course_Description))	-- end: the ")" after the "("
+             - CHARINDEX('(', Course_Description)									-- minus start
+             - 1																	-- minus the "(" itself
+       ) AS PT
+FROM j2)
+UPDATE tempCourses
+SET PrerequesiteDescription = PT
+FROM j3
+WHERE tempCourses.CourseID = j3.CourseID
+
+
