@@ -350,14 +350,14 @@ GO
 CREATE TABLE Courses (
 	CourseID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	CourseNumber VARCHAR(20) NOT NULL,
-	SubjectID INT NOT NULL,
+	SubjectID INT,
 	MinCredits INT NOT NULL,
 	MaxCredits INT NULL,
-	CourseLevelID INT NOT NULL,
+	CourseLevelID INT,
 	CIPCode INT NULL,
-	GradingModeID INT NOT NULL,
+	GradingModeID INT,
 	CourseDescription VARCHAR(4000) NULL,
-	PrerequesiteDescription VARCHAR(4000) NULL,
+	PrereqCoreqDescription VARCHAR(4000) NULL,
 
 	-- Courses references Subjects
 	CONSTRAINT FK_Courses_Subjects

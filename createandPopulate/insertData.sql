@@ -373,14 +373,6 @@ SET IDENTITY_INSERT Majors OFF
 ----------------------------------------------- End Majors Insert -------------------------------------------------
 
 
------------------------------------------------ Roles Insert -------------------------------------------------
-SET IDENTITY_INSERT Roles ON
-INSERT INTO Roles(RoleID, RoleDescription) VALUES (1, 'Student')
-INSERT INTO Roles(RoleID, RoleDescription) VALUES (2, 'Professor')
-INSERT INTO Roles(RoleID, RoleDescription) VALUES (3, 'Alumni')
-SET IDENTITY_INSERT Roles OFF
------------------------------------------------ End Roles Insert -------------------------------------------------
-
 
 ----------------------------------------------- Reasons Insert -------------------------------------------------
 SET IDENTITY_INSERT Reasons ON
