@@ -66,13 +66,13 @@ UNION
 -- Fix foriegn keys in the table
 
 -- Subject Key Update
-/*
+
 UPDATE c
 SET c.SubjectID = s.SubjectID
-FROM tempCourses c
+FROM rawCoursesTable c
 INNER JOIN tempSubjects s
     ON c.SubjectID = s.SubjectAbrev;
-*/
+
 
 -- Course Level Update
 UPDATE tempCourses
@@ -136,6 +136,8 @@ FROM tempCourses t
 		AND t.SubjectID = RAWcourseCatalog.Subject) AS tt
 WHERE (tempCourses.courseTitle IS NULL) AND (tt.CourseID = tempCourses.CourseID)*/
 
+
+-- Rough parse prereq strings out to their description
 WITH j AS (
 SELECT DISTINCT Course_Number, Subject, Course_Description
 FROM RAWcourseCatalog), j2 AS (
@@ -162,3 +164,32 @@ FROM j3
 WHERE tempCourses.CourseID = j3.CourseID
 
 
+-- Roughly parse out the description strings
+WITH j AS (
+SELECT DISTINCT Course_Number, Subject, Course_Description
+FROM RAWcourseCatalog), j2 AS (
+SELECT t.*, Course_Description
+FROM j	
+	INNER JOIN tempCourses t
+		ON t.CourseNumber = j.Course_Number
+		AND t.SubjectID = j.Subject), j3 AS (
+SELECT CourseID, SUBSTRING(
+           Course_Description,
+           CHARINDEX(')', Course_Description) + 1) AS DT
+FROM j2)
+UPDATE tempCourses
+SET CourseDescription = j3.DT
+FROM j3
+WHERE tempCourses.CourseID = j3.courseID
+
+
+SELECT DISTINCT tempcourses.*, REPLACE(Course_Description, '"', '')
+FROM tempCourses
+	INNER JOIN RAWcourseCatalog r
+		ON tempCourses.SubjectID = r.Subject
+		AND tempCourses.CourseNumber = r.Course_Number
+
+
+SELECT * FROM rawCoursesTable
+
+ALTER TABLE rawCoursesTable DROP COLUMN No_column_name
