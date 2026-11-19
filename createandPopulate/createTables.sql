@@ -26,7 +26,8 @@ DROP TABLE IF EXISTS CourseSections
 GO
 DROP TABLE IF EXISTS Courses
 GO
-
+DROP TABLE IF EXISTS Students
+GO
 DROP TABLE IF EXISTS Subjects
 GO
 DROP TABLE IF EXISTS Majors
@@ -314,6 +315,34 @@ CREATE TABLE AcademicPeriods (
 	CONSTRAINT FK_AcademicPeriods_SeasonKeys
 	FOREIGN KEY (SeasonID)
 	REFERENCES SeasonKeys(SeasonID)
+)
+GO
+-- Create Students Table
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE Students (
+	PersonID INT PRIMARY KEY NOT NULL,
+	StartAcademicPeriodID INT NOT NULL,
+	EndAcademicPeriodID INT NULL,
+	EndReasonID INT NULL,
+	-- Students references Persons
+	CONSTRAINT FK_Students_Persons
+	FOREIGN KEY (PersonID)
+	REFERENCES Persons(PersonID),
+	-- Students references AcademicPeriods
+	CONSTRAINT FK_Students_StartAcademicPeriods
+	FOREIGN KEY (StartAcademicPeriodID)
+	REFERENCES AcademicPeriods(AcademicPeriodID),
+	-- Students references AcademicPeriods
+	CONSTRAINT FK_Students_EndAcademicPeriods
+	FOREIGN KEY (EndAcademicPeriodID)
+	REFERENCES AcademicPeriods(AcademicPeriodID),
+	-- Student references Reasons
+	CONSTRAINT FK_Students_Reasons
+	FOREIGN KEY (EndReasonID)
+	REFERENCES Reasons(ReasonID)
 )
 GO
 
