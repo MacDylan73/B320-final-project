@@ -552,7 +552,7 @@ GO
 CREATE TABLE EquivalentCourses (
 	EquivalentCoursesID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	CourseID INT NOT NULL,
-	EquivalentCourseID VARCHAR(15) NOT NULL,
+	EquivalentCourse VARCHAR(15) NOT NULL,
 
 	-- EquivalentCourses references Courses
 	CONSTRAINT FK_EquivalentCourses_Courses

@@ -33,3 +33,5 @@ SELECT * FROM Grades
 SELECT * FROM Persons
 
 SELECT * FROM Courses
+
+SELECT * FROM EquivalentCourses
