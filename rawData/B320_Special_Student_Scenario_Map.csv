@@ -1,0 +1,22 @@
+Scenario,PersonID,When,To populate in,Implementation notes
+Professor also student,617,Spanish I: previous semester; Spanish II: current semester,"PersonRoles, EnrolledStudents","Dr. Ronald Erdei; existing instructor/person, do NOT insert a duplicate Person"
+Professor also student,56,ISAT B104: two years ago; ISAT B320 and ISAT B145: last year,"PersonRoles, EnrolledStudents","Assuming Dr. Pawelek means Lukasz D. Pawelek (ID 56), not Kasia A. Pawelek (ID 220)"
+Annual transfer after first year,651,End of first academic year,"PersonRoles, PersonMajors, EnrolledStudents",Example one per cohort; student must stop enrolling after transferring; older cohort is NOT an alumnus if transferred
+Annual first-semester probation with recovery,652,Semester 1 below 2.0; semester 2 above threshold,"EnrolledStudents, SemesterOnProbation",Example one per cohort; first-year cohort recovery may occur in a future semester
+Annual transfer after first year,721,End of first academic year,"PersonRoles, PersonMajors, EnrolledStudents",Example one per cohort; student must stop enrolling after transferring; older cohort is NOT an alumnus if transferred
+Annual first-semester probation with recovery,722,Semester 1 below 2.0; semester 2 above threshold,"EnrolledStudents, SemesterOnProbation",Example one per cohort; first-year cohort recovery may occur in a future semester
+Annual transfer after first year,791,End of first academic year,"PersonRoles, PersonMajors, EnrolledStudents",Example one per cohort; student must stop enrolling after transferring; older cohort is NOT an alumnus if transferred
+Annual first-semester probation with recovery,792,Semester 1 below 2.0; semester 2 above threshold,"EnrolledStudents, SemesterOnProbation",Example one per cohort; first-year cohort recovery may occur in a future semester
+Annual transfer after first year,861,End of first academic year,"PersonRoles, PersonMajors, EnrolledStudents",Example one per cohort; student must stop enrolling after transferring; older cohort is NOT an alumnus if transferred
+Annual first-semester probation with recovery,862,Semester 1 below 2.0; semester 2 above threshold,"EnrolledStudents, SemesterOnProbation",Example one per cohort; first-year cohort recovery may occur in a future semester
+Annual transfer after first year,752,End of first academic year,"PersonRoles, PersonMajors, EnrolledStudents",Example one per cohort; student must stop enrolling after transferring; older cohort is NOT an alumnus if transferred
+Annual first-semester probation with recovery,753,Semester 1 below 2.0; semester 2 above threshold,"EnrolledStudents, SemesterOnProbation",Example one per cohort; first-year cohort recovery may occur in a future semester
+Annual fifth-semester probation with recovery,731,Semester 5 below 2.0; semester 6 improves,"EnrolledStudents, SemesterOnProbation",Choose a student with at least six completed semesters; cohort labels are planning categories
+Annual fifth-semester probation with recovery,742,Semester 5 below 2.0; semester 6 improves,"EnrolledStudents, SemesterOnProbation",Choose a student with at least six completed semesters; cohort labels are planning categories
+Annual fifth-semester probation with recovery,754,Semester 5 below 2.0; semester 6 improves,"EnrolledStudents, SemesterOnProbation",Choose a student with at least six completed semesters; cohort labels are planning categories
+Annual ISAT major change,732,After semester 5,PersonMajors,ISAT MajorID 2 ends; new MajorID begins following period; choose destination major
+Annual ISAT major change,743,After semester 5,PersonMajors,ISAT MajorID 2 ends; new MajorID begins following period; choose destination major
+Annual ISAT major change,755,After semester 5,PersonMajors,ISAT MajorID 2 ends; new MajorID begins following period; choose destination major
+"ISAT B320 academic misconduct, F",736,Four semesters ago,EnrolledStudents,Must enroll in actual ISAT B320 section for correct academic period and give F
+ISAT B320 second offense and expulsion,744,Two semesters ago,"EnrolledStudents, PersonRoles","Fails every enrolled course that semester, expelled and no subsequent enrollment; avoid treating them as currently active"
+Current name change,750,This semester,Persons,"Axl Heimdallson, fourth-year ISAT; previously Aaron E. Parker in original mock data; preserve prior name only if historical naming is required"
