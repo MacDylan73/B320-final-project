@@ -523,7 +523,7 @@ CREATE TABLE PersonMajors (
 	PersonID INT NOT NULL,
 	MajorID INT NOT NULL,
 	StartAcademicPeriodID INT NOT NULL,
-	EndAcademicPeriodID INT NOT NULL,
+	EndAcademicPeriodID INT NULL,
 
 	-- PersonMajors references Persons
 	CONSTRAINT FK_PersonMajors_Persons
