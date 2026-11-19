@@ -18,8 +18,6 @@ DROP TABLE IF EXISTS EnrolledStudents
 GO
 DROP TABLE IF EXISTS PersonMajors
 GO
-DROP TABLE IF EXISTS PersonRoles
-GO
 DROP TABLE IF EXISTS SemestersOnProbation
 GO
 DROP TABLE IF EXISTS CourseSections
@@ -43,8 +41,6 @@ GO
 DROP TABLE IF EXISTS CourseLevels
 GO
 DROP TABLE IF EXISTS Persons
-GO
-DROP TABLE IF EXISTS Roles
 GO
 DROP TABLE IF EXISTS Grades
 GO
@@ -72,7 +68,7 @@ GO
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * *
 	INDEPENDENT PARENT TABLES
 
-	Departments, CourseLevels, Persons, Roles, Grades, Statuses, Reasons
+	Departments, CourseLevels, Persons, Grades, Statuses, Reasons
 	SeasonKeys, DaysKeys, Campuses, SubAcademicPeriods, MeetingTypesKeys, GradingModes
 * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
@@ -180,16 +176,6 @@ CREATE TABLE SeasonKeys (
 )
 GO
 
--- Create the Roles Table
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE Roles (
-	RoleID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	RoleDescription VARCHAR(100),
-)
-GO
 
 -- Create the Grades Table
 SET ANSI_NULLS ON
@@ -351,7 +337,7 @@ GO
 	JUNCTION TABLES
 
 	Courses, EquivalentCourses, SectionInstructors,
-	CourseSections, CourseSectionMeetings, EnrolledStudents, PersonMajors, PersonRoles,
+	CourseSections, CourseSectionMeetings, EnrolledStudents, PersonMajors,
 	SemestersOnProbation
 * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
@@ -524,42 +510,6 @@ CREATE TABLE EnrolledStudents (
 	CONSTRAINT FK_EnrolledStudents_Grades
 	FOREIGN KEY (StudentGradeID)
 	REFERENCES Grades(GradeID)
-)
-GO
-
--- Create the PersonRoles Table
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE PersonRoles (
-	PersonRolesID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	PersonID INT NOT NULL,
-	RoleID INT NOT NULL,
-	RoleStartAcademicPeriodID INT NULL,
-	RoleEndAcademicPeriodID INT NULL,
-	EndReasonID INT NULL,
-
-	-- PersonRoles references Persons
-	CONSTRAINT FK_PersonRoles_Persons
-	FOREIGN KEY (PersonID)
-	REFERENCES Persons(PersonID),
-	-- PersonRoles references Roles
-	CONSTRAINT FK_PersonRoles_Roles
-	FOREIGN KEY (RoleID)
-	REFERENCES Roles(RoleID),
-	-- PersonRoles references AcademicPeriods
-	CONSTRAINT FK_PersonRoles_AcademicPeriodsStart
-	FOREIGN KEY (RoleStartAcademicPeriodID)
-	REFERENCES AcademicPeriods(AcademicPeriodID),
-	-- PersonRoles references AcademicPeriods
-	CONSTRAINT FK_PersonRoles_AcademicPeriodsEnd
-	FOREIGN KEY (RoleEndAcademicPeriodID)
-	REFERENCES AcademicPeriods(AcademicPeriodID),
-	-- PersonRoles references Reasons
-	CONSTRAINT FK_PersonRoles_Reasons
-	FOREIGN KEY (EndReasonID)
-	REFERENCES Reasons(ReasonID)
 )
 GO
 
