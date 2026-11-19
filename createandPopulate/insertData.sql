@@ -360,7 +360,7 @@ INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (1,'Underg
 INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (2,'Graduate and Undergraduate');
 INSERT INTO CourseLevels(CourseLevelID,CourseLevelDescription) VALUES (3,'Graduate');
 SET IDENTITY_INSERT CourseLevels OFF
------------------------------------------------ End GradingModes Insert -------------------------------------------------
+----------------------------------------------- End CourseLevels Insert -------------------------------------------------
 
 
 ----------------------------------------------- Majors Insert -------------------------------------------------
