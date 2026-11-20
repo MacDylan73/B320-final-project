@@ -74,17 +74,22 @@ WHERE StatusID = 'Fall 2026'
 
 
 -- Fix web
-UPDATE tempCourseSections
-SET IsWeb = 0
-WHERE (IsWeb != 'WEB2') OR (IsWeb != 'WEB') OR (IsWeb != '2WEB')
 
 UPDATE tempCourseSections
-SET IsWeb = 1
-WHERE (IsWeb = 'WEB2') OR (IsWeb = 'WEB') OR (IsWeb = '2WEB') OR (IsWeb = NULL)
+SET IsWeb = '1'
+WHERE (IsWeb = 'WEB2') OR (IsWeb = 'WEB') OR (IsWeb = '2WEB')
+
+UPDATE tempCourseSections
+SET IsWeb = '0'
+WHERE (IsWeb != '1')
 
 
 
-SELECT * FROM tempCourseSections
+
+SELECT * FROM RAWcourseOfferings WHERE Building is null
+
+SELECT *
+FROM tempCourseSections
 
 
 
