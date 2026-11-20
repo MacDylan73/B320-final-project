@@ -4759,6 +4759,7 @@ INSERT INTO EquivalentCourses(EquivalentCoursesID,CourseID,EquivalentCourse) VAL
 SET IDENTITY_INSERT EquivalentCourses OFF
 ----------------------------------------------- End EquivalentCourses Insert -----------------------------------------------------
 
+
 ----------------------------------------------- Students Insert -----------------------------------------------------
 INSERT INTO Students(PersonID,StartAcademicPeriodID,EndAcademicPeriodID,EndReasonID) VALUES (56,33,NULL,NULL);
 INSERT INTO Students(PersonID,StartAcademicPeriodID,EndAcademicPeriodID,EndReasonID) VALUES (617,38,NULL,NULL);
