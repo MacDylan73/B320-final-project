@@ -382,6 +382,7 @@ GO
 CREATE TABLE CourseSections (
 	CourseSectionID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	CourseID INT NOT NULL,
+	CourseTitle VARCHAR(500) NULL,
 	AcademicPeriod INT NOT NULL,
 	SubAcademicPeriod INT NOT NULL,
 	CRN INT,
