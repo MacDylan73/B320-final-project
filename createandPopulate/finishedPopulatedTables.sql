@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	Script Name:	finishedPopulatedTables.sql
+	Purpose:	    Inspection and confirmation that final tables are properly created and populated
+	Created On:	    11/17/2026
+	Course:		    B320 Database Management Systems I - Final Project
+	Authors:	    Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 SELECT * FROM Campuses
 
 SELECT * FROM Buildings
