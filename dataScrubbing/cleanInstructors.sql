@@ -117,7 +117,12 @@ WHERE SUBSTRING(FullNames, CHARINDEX(', ', FullNames) + 2) LIKE '% %.'
 
 
 
--- Old Instructors Insert changing to Persons Table
+-- Old Instructors Insert changing to Persons Table -- testing only
+CREATE TABLE Instructors(
+	InstructorID INT IDENTITY(1,1) NOT NULL,
+	InstructorFName VARCHAR(100) NOT NULL,
+	InstructorMInitial VARCHAR(5) NULL,
+	InstructorLName VARCHAR(100) NOT NULL)
 
 ----------------------------------------------- Instructors -----------------------------------------------
 SET IDENTITY_INSERT Instructors ON
