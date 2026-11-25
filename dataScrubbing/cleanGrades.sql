@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanGrades.sql
+	Purpose:	Cleans and prepares grades data to be inserted into Grades table
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 drop table if exists grades
 go
 

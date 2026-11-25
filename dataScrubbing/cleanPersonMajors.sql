@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanPersonMajors.sql
+	Purpose:	Cleans and prepares student majors data to be inserted into PersonMajors table
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 drop table if exists tempPersonMajors
 go
 
@@ -9,6 +18,8 @@ CREATE TABLE tempPersonMajors (
 	EndAcademicPeriodID INT NULL
 ) 
 GO
+
+
 -- Inserting Person, MajorID, and when they started their Academic Period(start of their work in the major)
 INSERT INTO tempPersonMajors(PersonID, MajorID, StartAcademicPeriodID)
 SELECT PersonID, 1, StartAcademicPeriodID

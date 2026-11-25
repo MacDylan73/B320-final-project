@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanAcademicPeriods.sql
+	Purpose:	Cleans and prepares academic periods data to be inserted into AcademicPeriods tables
+	Created On:	11/13/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 DROP TABLE IF EXISTS tempAcademicPeriods
 GO
 
@@ -21,7 +30,7 @@ FROM tempSeasonKeys
 
 
 select *
-from RAWcourseOfferings
+from RAWcourseOfferings;
 
 INSERT INTO tempAcademicPeriods
 SELECT DISTINCT 

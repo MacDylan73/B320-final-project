@@ -1,10 +1,9 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
-	File Name:	courses.sql
-	Purpose:	Cleans and inserts courses data into Courses table
+	File Name:	cleanCourse.sql
+	Purpose:	Cleans and prepares courses data to be inserted into Courses table
 	Created On:	11/13/2026
 	Course:		B320 Database Management Systems I - Final Project
 	Authors:	Dylan Folscroft, Martin Madrid
-	Notes:		Assumes tables are already created
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 

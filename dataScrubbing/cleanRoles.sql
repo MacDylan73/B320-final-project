@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanRoles.sql
+	Purpose:	Cleans and prepares roles data to be inserted into Roles table
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 drop table if exists roles
 go
 

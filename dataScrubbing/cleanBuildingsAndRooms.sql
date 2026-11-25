@@ -1,11 +1,10 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
 	File Name:	buildingsAndRooms.sql
-	Purpose:	Cleans and inserts buildings and rooms data into Buildings and Rooms tables
+	Purpose:	Cleans and prepares buildings and rooms data to be inserted into Buildings and Rooms tables
 	Created On:	11/13/2026
 	Course:		B320 Database Management Systems I - Final Project
 	Authors:	Dylan Folscroft, Martin Madrid
-	Notes:		Assumes tables are already created
-				Building and room information only available from RAWcourseOfferings data
+	Notes:		Building and room information only available from RAWcourseOfferings data
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
@@ -78,7 +77,7 @@ SELECT * FROM tempBuildings
 
 
 
--- v1 buildings block
+-- v1 buildings block (outdated, no addresses)
 ----------------------------------------------- Buildings Insert -----------------------------------------------
 SET IDENTITY_INSERT Buildings ON
 INSERT INTO Buildings(BuildingID,BuildingName) VALUES (1,'CLIN2');

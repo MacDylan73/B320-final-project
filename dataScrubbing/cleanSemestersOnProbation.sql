@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanSemestersOnProbation.sql
+	Purpose:	Cleans and prepares data about students on academic probation to be inserted into SemestersOnProbation table
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 drop table if exists tempSemestersOnProbation
 go
 

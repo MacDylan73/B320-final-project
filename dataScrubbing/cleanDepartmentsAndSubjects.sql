@@ -1,10 +1,10 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
 	File Name:	departmentsAndSubjects.sql
-	Purpose:	Cleans and inserts departments and subjects data into Departments and Subjects tables
+	Purpose:	Cleans and prepares departments and subjects data to be inserted into Departments and Subjects tables
 	Created On:	11/13/2026
 	Course:		B320 Database Management Systems I - Final Project
 	Authors:	Dylan Folscroft, Martin Madrid
-	Notes:		Assumes tables are already created
+	Notes:		Departments condensed (see documentation why)
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
@@ -35,6 +35,7 @@ Natural Sciences
 Nursing
 Public Health & Human Services
 */
+-- Pull from website
 
 SELECT * FROM tempDepartments
 

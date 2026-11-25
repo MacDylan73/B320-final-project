@@ -1,3 +1,11 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	Script Name:	cleanCourseSections.sql
+	Purpose:	    Cleaning and preparation of CourseSections table data
+	Created On:	    11/20/2026
+	Course:		    B320 Database Management Systems I - Final Project
+	Authors:	    Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
 
 -- Crtte table
 DROP TABLE IF EXISTS tempCourseSections
@@ -16,18 +24,54 @@ CREATE TABLE tempCourseSections(
 
 
 -- Raw populate
+/*
+WITH q1 AS (
+SELECT ACADEMIC_PERIOD, CRN
+FROM RAWcourseOfferings r
+WHERE r.MEETING_TYPE_DESC != 'Exam'
+GROUP BY r.CRN, r.ACADEMIC_PERIOD)
+SELECT *
+FROM Courses c
+	INNER JOIN Subjects s
+		ON c.SubjectID = s.SubjectID
+	INNER JOIN q1 
+		ON c.CourseNumber = r.Course
+		AND */
+
+
 WITH j1 AS (
-SELECT DISTINCT c.CourseID, r.*
+SELECT	c.CourseID, 
+		r.Title,	
+		r.ACADEMIC_PERIOD_DESC, 
+		r.Sub_Academic_Term, 
+		r.CRN, 
+		r.Section,
+		MIN(r.Max_Enrollment) AS maxEnrollment,
+		MIN(r.Actual_Enrolled) AS Actual_Enrolled,
+		MAX(
+			CASE
+				WHEN r.Building IN ('WEB', 'WEB2', '2WEB') 
+				THEN 1
+				ELSE 0
+				END) 
+		AS Building
 FROM Courses c
 	INNER JOIN Subjects s
 		ON c.SubjectID = s.SubjectID
 	INNER JOIN RAWcourseOfferings r
 		ON c.CourseNumber = r.Course
 		AND s.SubjectAbrev = r.Subject
-WHERE r.MEETING_TYPE_DESC != 'Exam')
+WHERE r.MEETING_TYPE_DESC != 'Exam'
+GROUP BY	c.CourseID, 
+			r.Title, 
+			r.ACADEMIC_PERIOD_DESC, 
+			r.Sub_Academic_Term, 
+			r.CRN, 
+			r.Section)
 INSERT INTO tempCourseSections (CourseID, CourseTitle, AcademicPeriod, SubAcademicPeriod, CRN, Section, MaxEnrolled, ActualEnrolled, StatusID, IsWeb)
-SELECT CourseID, Title, ACADEMIC_PERIOD_DESC, Sub_Academic_Term, CRN, Section, Max_Enrollment, Actual_Enrolled, ACADEMIC_PERIOD_DESC, Building 
+SELECT CourseID, Title, ACADEMIC_PERIOD_DESC, Sub_Academic_Term, CRN, Section, maxEnrollment, Actual_Enrolled, ACADEMIC_PERIOD_DESC, Building 
 FROM j1
+
 
 
 SELECT * FROM tempCourseSections
@@ -73,15 +117,15 @@ WHERE StatusID = 'Fall 2026'
 
 
 
--- Fix web
-
+-- Fix web ____Dated, no longer needed
+/*
 UPDATE tempCourseSections
 SET IsWeb = '1'
 WHERE (IsWeb = 'WEB2') OR (IsWeb = 'WEB') OR (IsWeb = '2WEB')
 
 UPDATE tempCourseSections
 SET IsWeb = '0'
-WHERE (IsWeb != '1')
+WHERE (IsWeb != '1') */
 
 
 

@@ -35,3 +35,9 @@ SELECT * FROM Persons
 SELECT * FROM Courses
 
 SELECT * FROM EquivalentCourses
+
+SELECT * FROM Students
+
+SELECT * FROM PersonMajors
+
+SELECT * FROM CourseSections

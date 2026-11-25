@@ -1,10 +1,10 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
 	File Name:	cleanInstructors.sql
-	Purpose:	Cleans and inserts instructor data into Instructors table
+	Purpose:	Cleans and prepares instructor data to be inserted into Instructors table
 	Created On:	11/13/2026
 	Course:		B320 Database Management Systems I - Final Project
 	Authors:	Dylan Folscroft, Martin Madrid
-	Notes:		Assumes tables are already created
+	Notes:		Dated - instructors data migrated into Persons table as of 11/23/2026
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 

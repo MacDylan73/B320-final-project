@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanEquivalentCourses.sql
+	Purpose:	Cleans and prepares equivalent courses data to be inserted into EquivalentCourses tables
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 SELECT Equivalent_Courses 
 FROM RAWcourseCatalog;
 
@@ -24,5 +33,5 @@ SELECT * FROM EquivalentCourses
 
 
 
-
+-- Sources:
 -- https://stackoverflow.com/questions/11018076/splitting-delimited-values-in-a-sql-column-into-multiple-rows

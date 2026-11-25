@@ -1,3 +1,12 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	File Name:	cleanMajors.sql
+	Purpose:	Cleans and prepares majors data to be inserted into Majors table
+	Created On:	11/18/2026
+	Course:		B320 Database Management Systems I - Final Project
+	Authors:	Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
+
 CREATE TABLE Majors (
 	MajorID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	MajorName VARCHAR(200),

@@ -1,5 +1,5 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
-	Script Name:	createAndPopulateScript.sql
+	Script Name:	createTables.sql
 	Purpose:	    Create and populate the Database used for the B320 Final Project
 	Created On:	    11/13/2026
 	Course:		    B320 Database Management Systems I - Final Project
@@ -48,7 +48,7 @@ DROP TABLE IF EXISTS Statuses
 GO
 DROP TABLE IF EXISTS SeasonKeys
 GO
-DROP TABLE IF EXISTS DaysKeys
+DROP TABLE IF EXISTS DayKeys
 GO
 DROP TABLE IF EXISTS Campuses
 GO
@@ -69,7 +69,7 @@ GO
 	INDEPENDENT PARENT TABLES
 
 	Departments, CourseLevels, Persons, Grades, Statuses, Reasons
-	SeasonKeys, DaysKeys, Campuses, SubAcademicPeriods, MeetingTypesKeys, GradingModes
+	SeasonKeys, DayKeys, Campuses, SubAcademicPeriods, MeetingTypesKeys, GradingModes
 * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 -- Create the Departments Table
@@ -79,9 +79,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Departments (
 	DepartmentID INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
-	DepartmentName VARCHAR(200),
-	DepartmentAbrev VARCHAR(50),
-	DepartmentDescription VARCHAR(2000)
+	DepartmentName VARCHAR(200) NOT NULL,
+	DepartmentAbrev VARCHAR(10) NOT NULL,
+	DepartmentDescription VARCHAR(4000)
 )
 GO
 
@@ -92,7 +92,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE CourseLevels (
 	CourseLevelID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	CourseLevelDescription VARCHAR(100),
+	CourseLevelDescription VARCHAR(100) NOT NULL,
 )
 GO
 
@@ -103,7 +103,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Campuses (
 	CampusID INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
-	CampusName VARCHAR(200) NOT NULL,
+	CampusName VARCHAR(100) NOT NULL,
 	CampusSymbol VARCHAR(5) NULL,
 )
 GO
@@ -115,7 +115,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE GradingModes (
 	GradingModeID INT IDENTITY(1, 1) PRIMARY KEY NOT NULL,
-	GradeModeDescription VARCHAR(2000) NOT NULL
+	GradeModeDescription VARCHAR(100) NOT NULL
 )
 GO
 
@@ -137,20 +137,20 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Persons (
 	PersonID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	PersonFName		VARCHAR(100),
+	PersonFName		VARCHAR(100) NOT NULL,
 	PersonMInitial VARCHAR(5),
-	PersonLName VARCHAR(100)
+	PersonLName VARCHAR(100) NOT NULL
 )
 GO
 
--- Create the DaysKeys Table
+-- Create the DayKeys Table
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
-CREATE TABLE DaysKeys (
+CREATE TABLE DayKeys (
 	DayID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	DayOfTheWeek VARCHAR(15)
+	DayOfTheWeek VARCHAR(15) NOT NULL
 )
 GO
 
@@ -161,7 +161,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE MeetingTypesKeys (
 	MeetingTypeID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	MeetingTypeName VARCHAR(50)
+	MeetingTypeName VARCHAR(50) NOT NULL
 )
 GO
 
@@ -172,7 +172,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE SeasonKeys (
 	SeasonID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	SeasonName VARCHAR(15),
+	SeasonName VARCHAR(15) NOT NULL,
 )
 GO
 
@@ -184,9 +184,9 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Grades (
 	GradeID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	Grade VARCHAR(10),
+	Grade VARCHAR(10) NOT NULL,
 	QualityPoints FLOAT(5),
-	GradeDescription VARCHAR(1000)
+	GradeDescription VARCHAR(100) NOT NULL
 )
 GO
 -- Create the Reasons Table
@@ -196,7 +196,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Reasons (
 	ReasonID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	ReasonDescription VARCHAR(1000),
+	ReasonDescription VARCHAR(100) NOT NULL,
 )
 GO
 
@@ -206,8 +206,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE SubAcademicPeriods (
-	SubAcademicPeriodsID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	SubAcademicPeriodDescription VARCHAR(50) NOT NULL
+	SubAcademicPeriodID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
+	SubAcademicPeriodDescription VARCHAR(100) NOT NULL
 )
 GO
 
@@ -226,8 +226,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Subjects (
 	SubjectID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	SubjectName VARCHAR(200),
-	SubjectAbrev VARCHAR(10),
+	SubjectName VARCHAR(200) NOT NULL,
+	SubjectAbrev VARCHAR(10) NOT NULL,
 	DepartmentID INT NULL, 
 	-- Subjects references Departments
 	CONSTRAINT FK_Subjects_Departments
@@ -243,7 +243,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Majors (
 	MajorID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	MajorName VARCHAR(200),
+	MajorName VARCHAR(200) NOT NULL,
 	MajorDepartmentID INT NOT NULL, 
 
 	-- Majors references Departments
@@ -261,11 +261,11 @@ GO
 CREATE TABLE Buildings (
 	BuildingID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	BuildingName VARCHAR(100) NOT NULL,
-	BuildingAddress VARCHAR(1000) NULL,
-	BuildingCampusID INT,
+	BuildingAddress VARCHAR(500) NULL,
+	CampusID INT,
 	-- Buildings References Campuses
 	CONSTRAINT FK_Buildings_Campuses
-	FOREIGN KEY (BuildingCampusID)
+	FOREIGN KEY (CampusID)
 	REFERENCES Campuses(CampusID)
 
 )
@@ -278,7 +278,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Rooms (
 	RoomID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	RoomName VARCHAR(25) NOT NULL,
+	RoomName VARCHAR(100) NOT NULL,
 	BuildingID INT NOT NULL,
 	-- Rooms references Buildings
 	CONSTRAINT FK_Rooms_Buildings
@@ -294,8 +294,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE AcademicPeriods (
 	AcademicPeriodID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	AcademicYear INT,
-	-- Had to create this a int to match foreign key
+	AcademicYear INT NOT NULL,
 	SeasonID INT NOT NULL,
 	-- AcademicPeriods references SeasonKeys
 	CONSTRAINT FK_AcademicPeriods_SeasonKeys
@@ -349,8 +348,8 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE Courses (
 	CourseID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	CourseNumber VARCHAR(20) NOT NULL,
-	SubjectID INT,
+	CourseNumber VARCHAR(10) NOT NULL,
+	SubjectID INT NOT NULL,
 	MinCredits INT NOT NULL,
 	MaxCredits INT NULL,
 	CourseLevelID INT,
@@ -383,14 +382,14 @@ CREATE TABLE CourseSections (
 	CourseSectionID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	CourseID INT NOT NULL,
 	CourseTitle VARCHAR(500) NULL,
-	AcademicPeriod INT NOT NULL,
-	SubAcademicPeriod INT NOT NULL,
-	CRN INT,
-	Section VARCHAR(10),
-	MaxEnrolled INT,
+	AcademicPeriodID INT NOT NULL,
+	SubAcademicPeriodID INT NOT NULL,
+	CRN INT NOT NULL,
+	Section VARCHAR(10) NOT NULL,
+	MaxEnrolled INT NOT NULL,
 	ActualEnrolled INT,
 	StatusID INT NOT NULL,
-	IsWeb BIT,
+	IsWeb BIT NOT NULL,
 
 	-- CourseSections references Courses
 	CONSTRAINT FK_CourseSections_Courses
@@ -398,12 +397,12 @@ CREATE TABLE CourseSections (
 	REFERENCES Courses(CourseID),
 	-- CourseSections references AcademicPeriods
 	CONSTRAINT FK_CourseSections_AcademicPeriods
-	FOREIGN KEY (AcademicPeriod)
+	FOREIGN KEY (AcademicPeriodID)
 	REFERENCES AcademicPeriods(AcademicPeriodID),
 	-- CourseSections references SubAcademicPeriods
 	CONSTRAINT FK_CourseSections_SubAcademicPeriods
-	FOREIGN KEY (SubAcademicPeriod)
-	REFERENCES SubAcademicPeriods(SubAcademicPeriodsID),
+	FOREIGN KEY (SubAcademicPeriodID)
+	REFERENCES SubAcademicPeriods(SubAcademicPeriodID),
 	-- CourseSections references Statuses
 	CONSTRAINT FK_CourseSections_Statuses
 	FOREIGN KEY (StatusID)
@@ -438,11 +437,11 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE CourseSectionMeetings (
-	CourseSectionMeetingsID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
+	CourseSectionMeetingID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	CourseSectionID INT NOT NULL,
 	MeetingTypeID INT NOT NULL,
 	DayID INT NOT NULL,
-	RoomID INT NOT NULL,
+	RoomID INT NULL,
 	MeetingStartTime TIME NOT NULL,
 	MeetingEndTime TIME NOT NULL,
 
@@ -454,10 +453,10 @@ CREATE TABLE CourseSectionMeetings (
 	CONSTRAINT FK_CourseSectionMeetings_MeetingTypesKeys
 	FOREIGN KEY(MeetingTypeID)
 	REFERENCES MeetingTypesKeys(MeetingTypeID),
-	-- CourseSectionMeetings references DaysKeys
-	CONSTRAINT FK_CourseSectionMeetings_DaysKeys
+	-- CourseSectionMeetings references DayKeys
+	CONSTRAINT FK_CourseSectionMeetings_DayKeys
 	FOREIGN KEY(DayID)
-	REFERENCES DaysKeys(DayID),
+	REFERENCES DayKeys(DayID),
 	-- CourseSectionMeetings references Rooms
 	CONSTRAINT FK_CourseSectionMeetings_Rooms
 	FOREIGN KEY (RoomID)
@@ -495,9 +494,9 @@ CREATE TABLE EnrolledStudents (
 	EnrolledStudentID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	StudentID INT NOT NULL,
 	CourseSectionID INT NOT NULL,
-	StudentGradeID INT NULL,
-	CreditHours INT,
-	IsCheating BIT,
+	StudentGradeID INT NOT NULL,
+	CreditHours INT NOT NULL,
+	IsCheating BIT NOT NULL,
 
 	-- EnrolledStudents references Persons
 	CONSTRAINT FK_EnrolledStudents_Persons
@@ -520,7 +519,7 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE PersonMajors (
-	PersonMajorsID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
+	PersonMajorID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
 	PersonID INT NOT NULL,
 	MajorID INT NOT NULL,
 	StartAcademicPeriodID INT NOT NULL,
