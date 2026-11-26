@@ -438,12 +438,12 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE CourseSectionMeetings (
 	CourseSectionMeetingID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	CourseSectionID INT NOT NULL,
 	MeetingTypeID INT NOT NULL,
 	DayID INT NOT NULL,
 	RoomID INT NULL,
 	MeetingStartTime TIME NOT NULL,
 	MeetingEndTime TIME NOT NULL,
+	CourseSectionID INT NOT NULL
 
 	-- CourseSectionMeetings references CourseSections
 	CONSTRAINT FK_CourseSectionMeetings_CourseSections
