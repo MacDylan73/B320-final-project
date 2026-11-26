@@ -47,6 +47,8 @@ SELECT * FROM EquivalentCourses
 
 SELECT * FROM Students
 
+SELECT * FROM SemestersOnProbation
+
 SELECT * FROM PersonMajors
 
 SELECT * FROM CourseSections
