@@ -52,3 +52,5 @@ SELECT * FROM PersonMajors
 SELECT * FROM CourseSections
 
 SELECT * FROM SectionInstructors
+
+SELECT * FROM CourseSectionMeetings
