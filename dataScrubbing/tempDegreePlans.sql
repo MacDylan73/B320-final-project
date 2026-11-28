@@ -295,110 +295,139 @@ CREATE TABLE tempElectiveRequirements (
 )
 GO
 
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+    -- First Year - Fall
+    (2, 1, 'General Education', 2),
+
+    -- First Year - Spring
+    (2, 2, 'General Education', 1),
+
+    -- Second Year - Fall
+    (2, 3, 'Natural Science Lab', 1),
+    (2, 3, 'General Education', 1),
+
+    -- Second Year - Spring
+    (2, 4, 'Natural Science', 1),
+
+    -- Third Year - Fall
+    (2, 5, 'General Education', 1),
+    (2, 5, 'ISAT/CSCI/Free Elective', 1),
+
+    -- Third Year - Spring
+    (2, 6, 'General Education', 1),
+    (2, 6, 'ISAT/CSCI/Free Elective', 1),
+
+    -- Fourth Year - Fall
+    (2, 7, 'General Education', 1),
+    (2, 7, 'ISAT/CSCI/Free Elective', 1),
+
+    -- Fourth Year - Spring
+    (2, 8, 'GE or ISAT/CSCI/Free', 1),
+    (2, 8, 'ISAT/CSCI/Free Elective', 2);
 
 
 INSERT INTO tempElectiveRequirements
     (MajorID, SemesterNumber, ElectiveType, NumberRequired)
 VALUES
--- First Year
-(2, 1, 'General Education', 2),
-(2, 2, 'General Education', 1),
+    -- First Year - Fall
+    (1, 1, 'General Education', 2),
 
--- Second Year
-(2, 3, 'Natural Science Lab', 1),
-(2, 3, 'General Education', 1),
-(2, 4, 'Natural Science', 1),
+    -- First Year - Spring
+    (1, 2, 'General Education', 2),
 
--- Third Year
-(2, 5, 'General Education', 1),
-(2, 5, 'Free Elective', 1),
-(2, 6, 'General Education', 1),
-(2, 6, 'Free Elective', 1),
+    -- Second Year - Fall
+    (1, 3, 'General Education', 1),
 
--- Fourth Year
-(2, 7, 'General Education', 1),
-(2, 7, 'Free Elective', 1),
-(2, 8, 'Free Elective', 3);
+    -- Third Year - Fall
+    (1, 5, 'Natural Science Lab', 1),
+    (1, 5, 'General Education', 1),
+
+    -- Third Year - Spring
+    (1, 6, 'Natural Science', 1),
+
+    -- Fourth Year - Fall
+    (1, 7, 'Advanced Free Elective', 2),
+    (1, 7, 'General Education', 1),
+
+    -- Fourth Year - Spring
+    (1, 8, 'Advanced Free Elective', 1),
+    (1, 8, 'GE or Free Elective', 1),
+    (1, 8, 'Free Elective', 1);
 
 
 INSERT INTO tempElectiveRequirements
     (MajorID, SemesterNumber, ElectiveType, NumberRequired)
 VALUES
--- First Year
-(1, 1, 'General Education', 2),
-(1, 2, 'General Education', 2),
+    -- First Year - Fall
+    (3, 1, 'General Education', 2),
 
--- Second Year
-(1, 3, 'General Education', 1),
+    -- First Year - Spring
+    (3, 2, 'General Education', 2),
 
--- Third Year
-(1, 5, 'Natural Science Lab', 1),
-(1, 5, 'General Education', 1),
-(1, 6, 'Natural Science', 1),
+    -- Second Year - Fall
+    (3, 3, 'General Education', 1),
 
--- Fourth Year
-(1, 7, 'Advanced Free Elective', 2),
-(1, 7, 'General Education', 1),
-(1, 8, 'Advanced Free Elective', 1),
-(1, 8, 'Free Elective', 2);
+    -- Second Year - Spring
+    (3, 4, 'General Education', 2),
+
+    -- Third Year - Fall
+    (3, 5, 'General Education', 2),
+
+    -- Third Year - Spring
+    (3, 6, 'Upper-Level MATH', 1),
+    (3, 6, 'General Education', 1),
+    (3, 6, 'Free Elective', 1),
+
+    -- Fourth Year - Fall
+    (3, 7, 'Upper-Level MATH', 1),
+    (3, 7, 'Free Elective', 3),
+
+    -- Fourth Year - Spring
+    (3, 8, 'Upper-Level MATH', 1),
+    (3, 8, 'Free Elective', 3);
 
 INSERT INTO tempElectiveRequirements
     (MajorID, SemesterNumber, ElectiveType, NumberRequired)
 VALUES
--- First Year
-(3, 1, 'General Education', 2),
-(3, 2, 'General Education', 2),
+    -- Freshman Year - Fall
+    (4, 1, 'Foreign Language I', 1),
+    (4, 1, 'Natural Science Lab', 1),
 
--- Second Year
-(3, 3, 'General Education', 1),
-(3, 4, 'General Education', 2),
+    -- Freshman Year - Spring
+    (4, 2, 'Foreign Language II', 1),
+    (4, 2, 'Natural Science', 1),
+    (4, 2, 'Fine Arts or History', 1),
 
--- Third Year
-(3, 5, 'General Education', 2),
-(3, 6, 'Upper-Level MATH', 1),
-(3, 6, 'General Education', 1),
-(3, 6, 'Free Elective', 1),
+    -- Sophomore Year - Fall
+    (4, 3, 'Fine Arts or History', 1),
 
--- Fourth Year
-(3, 7, 'Upper-Level MATH', 1),
-(3, 7, 'Free Elective', 3),
-(3, 8, 'Upper-Level MATH', 1),
-(3, 8, 'Free Elective', 3);
+    -- Sophomore Year - Spring
+    (4, 4, 'PSYC Elective 204+', 1),
+    (4, 4, 'Liberal Arts', 1),
+    (4, 4, 'Global Citizenship or PSYC B380', 1),
+
+    -- Junior Year - Fall
+    (4, 5, 'PSYC Elective 204+', 1),
+    (4, 5, 'Liberal Arts', 1),
+    (4, 5, 'Cognate or Minor', 2),
+
+    -- Junior Year - Spring
+    (4, 6, 'PSYC Elective 400+', 1),
+    (4, 6, 'Liberal Arts', 1),
+    (4, 6, 'Cognate or Minor', 2),
+
+    -- Senior Year - Fall
+    (4, 7, 'PSYC Elective 400+', 1),
+    (4, 7, 'General Elective/Cognate/Minor', 2),
+    (4, 7, 'Psychology or General Elective', 1),
+
+    -- Senior Year - Spring
+    (4, 8, 'Psychology or General Elective', 5);
 
 
--- Psychology Elective Requirements
-INSERT INTO tempElectiveRequirements
-    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
-VALUES
--- First Year
-(4, 1, 'Foreign Language I', 1),
-(4, 1, 'Natural Science Lab', 1),
 
-(4, 2, 'Foreign Language II', 1),
-(4, 2, 'Natural Science', 1),
-(4, 2, 'Fine Arts or History', 1),
-
--- Second Year
-(4, 3, 'Fine Arts or History', 1),
-
-(4, 4, 'PSYC Elective 204+', 1),
-(4, 4, 'Liberal Arts', 1),
-(4, 4, 'Global Citizenship', 1),
-
--- Third Year
-(4, 5, 'PSYC Elective 204+', 1),
-(4, 5, 'Liberal Arts', 1),
-(4, 5, 'Cognate or Minor', 2),
-
-(4, 6, 'PSYC Elective 400+', 1),
-(4, 6, 'Liberal Arts', 1),
-(4, 6, 'Cognate or Minor', 2),
-
--- Fourth Year
-(4, 7, 'PSYC Elective 400+', 1),
-(4, 7, 'Cognate or Minor', 2),
-(4, 7, 'Free Elective', 1),
-(4, 8, 'Free Elective', 5);
 
 SELECT
     MajorID,
@@ -411,7 +440,6 @@ ORDER BY MajorID;
 select *
 from tempElectiveRequirements
 
-
 select *
 from Majors
 
@@ -419,6 +447,76 @@ select *
 from courses
 inner join subjects
 on courses.SubjectID = subjects.subjectid
+
+
+DROP TABLE IF EXISTS tempElectivePool;
+GO
+
+CREATE TABLE tempElectivePool (
+    ElectivePoolID INT IDENTITY(1,1) PRIMARY KEY,
+    CourseID INT NOT NULL,
+    ElectiveType VARCHAR(50) NOT NULL,
+
+    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID),
+
+    UNIQUE (CourseID, ElectiveType)
+);
+GO
+
+SELECT *
+FROM Courses
+
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(17, 'General Education'),   -- HIST B101
+(25, 'General Education'),   -- PSYC B101
+(27, 'General Education'),   -- SOCY B101
+(109, 'General Education'),  -- GEOG B121
+(121, 'General Education'),  -- COMM B140
+(101, 'General Education');  -- HIST B115
+
+
+select *
+from tempElectivePool
+SELECT *
+FROM Courses
+
+-- Check and see if these courses are available as sections
+SELECT
+    ep.CourseID,
+    ep.ElectiveType,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM tempElectivePool ep
+LEFT JOIN CourseSections cs
+    ON ep.CourseID = cs.CourseID
+GROUP BY ep.CourseID, ep.ElectiveType
+ORDER BY ep.ElectiveType, ep.CourseID;
+
+
+-- Looking for sections of electives that are available, if they are in the catalog but there are no sections the class might be no longer offered
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+INNER JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev IN (
+    'ARTH', 'HIST', 'PHIL',
+    'ANTH', 'ENGL', 'GEOG'
+)
+AND c.MinCredits = 3
+AND c.CourseNumber LIKE 'B1%'
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits
+ORDER BY s.SubjectAbrev, c.CourseNumber;
 
 
 
