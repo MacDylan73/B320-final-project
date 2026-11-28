@@ -283,16 +283,142 @@ from courses
 select *
 from majors
 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-DROP TABLE IF EXISTS tempElectivePool;
+DROP TABLE IF EXISTS tempElectiveRequirements;
 GO
 
-CREATE TABLE tempElectivePool (
-    ElectivePoolID INT IDENTITY(1,1) PRIMARY KEY,
-    CourseID INT NOT NULL,
-    ElectiveType VARCHAR(30) NOT NULL,
-    FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
-);
+
+CREATE TABLE tempElectiveRequirements (
+    MajorID INT NOT NULL,
+    SemesterNumber INT NOT NULL,
+    ElectiveType VARCHAR(50) NOT NULL,
+    NumberRequired INT NOT NULL
+)
 GO
+
+
+
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+-- First Year
+(2, 1, 'General Education', 2),
+(2, 2, 'General Education', 1),
+
+-- Second Year
+(2, 3, 'Natural Science Lab', 1),
+(2, 3, 'General Education', 1),
+(2, 4, 'Natural Science', 1),
+
+-- Third Year
+(2, 5, 'General Education', 1),
+(2, 5, 'Free Elective', 1),
+(2, 6, 'General Education', 1),
+(2, 6, 'Free Elective', 1),
+
+-- Fourth Year
+(2, 7, 'General Education', 1),
+(2, 7, 'Free Elective', 1),
+(2, 8, 'Free Elective', 3);
+
+
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+-- First Year
+(1, 1, 'General Education', 2),
+(1, 2, 'General Education', 2),
+
+-- Second Year
+(1, 3, 'General Education', 1),
+
+-- Third Year
+(1, 5, 'Natural Science Lab', 1),
+(1, 5, 'General Education', 1),
+(1, 6, 'Natural Science', 1),
+
+-- Fourth Year
+(1, 7, 'Advanced Free Elective', 2),
+(1, 7, 'General Education', 1),
+(1, 8, 'Advanced Free Elective', 1),
+(1, 8, 'Free Elective', 2);
+
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+-- First Year
+(3, 1, 'General Education', 2),
+(3, 2, 'General Education', 2),
+
+-- Second Year
+(3, 3, 'General Education', 1),
+(3, 4, 'General Education', 2),
+
+-- Third Year
+(3, 5, 'General Education', 2),
+(3, 6, 'Upper-Level MATH', 1),
+(3, 6, 'General Education', 1),
+(3, 6, 'Free Elective', 1),
+
+-- Fourth Year
+(3, 7, 'Upper-Level MATH', 1),
+(3, 7, 'Free Elective', 3),
+(3, 8, 'Upper-Level MATH', 1),
+(3, 8, 'Free Elective', 3);
+
+
+-- Psychology Elective Requirements
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+-- First Year
+(4, 1, 'Foreign Language I', 1),
+(4, 1, 'Natural Science Lab', 1),
+
+(4, 2, 'Foreign Language II', 1),
+(4, 2, 'Natural Science', 1),
+(4, 2, 'Fine Arts or History', 1),
+
+-- Second Year
+(4, 3, 'Fine Arts or History', 1),
+
+(4, 4, 'PSYC Elective 204+', 1),
+(4, 4, 'Liberal Arts', 1),
+(4, 4, 'Global Citizenship', 1),
+
+-- Third Year
+(4, 5, 'PSYC Elective 204+', 1),
+(4, 5, 'Liberal Arts', 1),
+(4, 5, 'Cognate or Minor', 2),
+
+(4, 6, 'PSYC Elective 400+', 1),
+(4, 6, 'Liberal Arts', 1),
+(4, 6, 'Cognate or Minor', 2),
+
+-- Fourth Year
+(4, 7, 'PSYC Elective 400+', 1),
+(4, 7, 'Cognate or Minor', 2),
+(4, 7, 'Free Elective', 1),
+(4, 8, 'Free Elective', 5);
+
+SELECT
+    MajorID,
+    COUNT(*) AS RequirementRows,
+    SUM(NumberRequired) AS TotalElectiveSlots
+FROM tempElectiveRequirements
+GROUP BY MajorID
+ORDER BY MajorID;
+                                                                                    
+select *
+from tempElectiveRequirements
+
+
+select *
+from Majors
+
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
 
 
 
