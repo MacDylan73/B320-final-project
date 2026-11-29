@@ -516,7 +516,7 @@ ORDER BY s.SubjectAbrev, c.CourseNumber;
 -------------------------------------------- AFTER CHECKING BULLETIN FOR REQUIRED GE's ------------------------------------------------------------------------------------------------------
 
 -- I added the bulletin to our courseStudies folder, and I figured out that b331 is in the bulletin but not in the degree plan? so I am just going to add it and remove
--- a cognate or minor from their degree plan
+-- a cognate or minor from their degree plan(psych)
 SELECT
     c.CourseID,
     s.SubjectAbrev,
@@ -787,3 +787,473 @@ ORDER BY
 
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 -- Ending off here 11/28/2026, its 8pm and I cannot think clearly enough atm. Next thing to be completed is to insert these somehow.
+
+-- Natural Science Lab Electives, these are integrated labs
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(9, 'Natural Science Lab'),    -- BIOL B101
+(34, 'Natural Science Lab'),   -- BIOL B102
+(71, 'Natural Science Lab'),   -- BIOL B110
+(209, 'Natural Science Lab'),  -- MSCI B210
+(68, 'Natural Science Lab'),   -- CHEM B109
+(82, 'Natural Science Lab');   -- CHEM B111
+
+
+-- Natural Science Electives, these are non lab natural sciences
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(5, 'Natural Science'),    -- ANTH B101
+(107, 'Natural Science'),  -- BIOL B120
+(151, 'Natural Science'),  -- BIOL B200
+(24, 'Natural Science'),   -- PHYS B101
+(81, 'Natural Science');   -- ASTR B111
+
+
+-- Foreign Languages
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev IN (
+    'SPAN', 'FREN', 'GERM'
+)
+AND c.CourseNumber IN (
+    'B101', 'B102',
+    'B109', 'B110',
+    'B121', 'B122'
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription
+ORDER BY
+    s.SubjectAbrev,
+    c.CourseNumber;
+
+-- FREN B101 and B102, GERM B101 and B102, SPAN B101 and B102
+-- Foreign Language I
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(15, 'Foreign Language I'),  -- FREN B101
+(16, 'Foreign Language I'),  -- GERM B101
+(28, 'Foreign Language I');  -- SPAN B101
+
+-- Foreign Language II
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+    (38, 'Foreign Language II'), -- FREN B102
+    (39, 'Foreign Language II'), -- GERM B102
+    (47, 'Foreign Language II'); -- SPAN B102
+
+-- Math
+SELECT SubjectAbrev, CourseNumber, CourseID, MinCredits, CourseDescription
+from Courses
+inner join Subjects
+on Courses.SubjectID = Subjects.SubjectID
+WHERE SubjectAbrev = 'MATH' AND CourseNumber LIKE 'B4%'
+
+SELECT SubjectAbrev, CourseNumber, CourseID, MinCredits, CourseDescription
+from Courses
+inner join Subjects
+on Courses.SubjectID = Subjects.SubjectID
+WHERE SubjectAbrev = 'MATH' AND CourseNumber LIKE 'B3%'
+-- B300, B331, B401, B411, B451, B480, B450, B410 are in the degree plan already
+
+-- I think B427, B452, B419, B421, B460 are good for the elective pool
+
+-- Potential Upper-Level MATH Electives
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections,
+    c.PrereqCoreqDescription
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE c.CourseID IN (
+    868,    -- MATH B419
+    883,    -- MATH B421
+    909,    -- MATH B427
+    1004,   -- MATH B452
+    1014    -- MATH B460
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription,
+    c.PrereqCoreqDescription
+ORDER BY c.CourseNumber;
+
+-- Think these work considering the prereqs as well. Most of these classes get covered early in the degree plan
+
+-- Upper-Level MATH Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(868, 'Upper-Level MATH'),   -- MATH B419
+(883, 'Upper-Level MATH'),   -- MATH B421
+(909, 'Upper-Level MATH'),   -- MATH B427
+(1004, 'Upper-Level MATH'),  -- MATH B452
+(1014, 'Upper-Level MATH');  -- MATH B460
+
+-- Psych upper level
+SELECT SubjectAbrev, CourseNumber, CourseID, MinCredits, CourseDescription
+from Courses
+inner join Subjects
+on Courses.SubjectID = Subjects.SubjectID
+WHERE SubjectAbrev = 'PSYC' AND CourseNumber LIKE 'B2%'
+
+SELECT SubjectAbrev, CourseNumber, CourseID, MinCredits, CourseDescription
+from Courses
+inner join Subjects
+on Courses.SubjectID = Subjects.SubjectID
+WHERE SubjectAbrev = 'PSYC' AND CourseNumber LIKE 'B4%'
+-- 209, 201, 212, 214, 216, 218, 220, 224, 229, 401, 403, 404, 406, 409, 411, 413, 415, 418, 425, 441, 451, 462, 465 are all options
+
+-- Check Psychology elective candidates
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE c.CourseID IN (
+    -- PSYC Elective 204+
+    200, 210, 228, 230, 238,
+    240, 246, 259, 265,
+
+    -- PSYC Elective 400+
+    786, 800, 806, 819, 827,
+    845, 850, 855, 864, 898,
+    969, 1001, 1024, 1033
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+ORDER BY c.CourseNumber;
+
+
+-- Can choose from a LOT here, 209 doesnt have a section so I think its safe to exclude
+
+-- for semesters 4 and 5: 210, 212, 214, 216, 218, 220, 224, 229 are all candidates
+
+-- for semesters 6 and 7: 401, 406, 409, 411, 413, 415, 418, 425, 441, 451, 462, 465 are all candidates
+
+-- please save me lord
+
+-- Psychology Electives (204+)
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(210, 'PSYC Elective 204+'),  -- PSYC B210
+(228, 'PSYC Elective 204+'),  -- PSYC B212
+(230, 'PSYC Elective 204+'),  -- PSYC B214
+(238, 'PSYC Elective 204+'),  -- PSYC B216
+(240, 'PSYC Elective 204+'),  -- PSYC B218
+(246, 'PSYC Elective 204+'),  -- PSYC B220
+(259, 'PSYC Elective 204+'),  -- PSYC B224
+(265, 'PSYC Elective 204+');  -- PSYC B229
+
+-- Psychology Electives (400+)
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(786, 'PSYC Elective 400+'),   -- PSYC B401
+(819, 'PSYC Elective 400+'),   -- PSYC B406
+(827, 'PSYC Elective 400+'),   -- PSYC B409
+(845, 'PSYC Elective 400+'),   -- PSYC B411
+(850, 'PSYC Elective 400+'),   -- PSYC B413
+(855, 'PSYC Elective 400+'),   -- PSYC B415
+(864, 'PSYC Elective 400+'),   -- PSYC B418
+(898, 'PSYC Elective 400+'),   -- PSYC B425
+(969, 'PSYC Elective 400+'),   -- PSYC B441
+(1001, 'PSYC Elective 400+'),  -- PSYC B451
+(1024, 'PSYC Elective 400+'),  -- PSYC B462
+(1033, 'PSYC Elective 400+');  -- PSYC B465
+
+
+SELECT
+    ElectiveType,
+    COUNT(*) AS AvailableCourses
+FROM tempElectivePool
+WHERE ElectiveType IN (
+    'PSYC Elective 204+',
+    'PSYC Elective 400+'
+)
+GROUP BY ElectiveType;
+
+
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- Advanced Electives for CSCI
+
+/* According to the degree plan:
+    * The “advanced free elective” requirement of the B.S. CSCI major constitutes a minimum of 9 credit hours in advanced-level (normally 200+ level) courses on any topic. These courses
+are intended to support the coursework in the major and may be drawn from one or more departments, depending on the student’s individual interests and career plans as determined in
+consultation and collaboration with the student’s major advisor. 
+*/ 
+-- I am doing ISAT, CSCI, and MATH courses because they will have prior experience in these classes and it just makes more sense for them to take it as this requirement.
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev IN (
+    'CSCI', 'ISAT', 'MATH', 'STAT'
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+HAVING COUNT(DISTINCT cs.CourseSectionID) > 0
+ORDER BY
+    s.SubjectAbrev,
+    c.CourseNumber;
+
+-- CSCI: 201, 202, 211, 250, 255, 317, 321(not required by csci but 320 is? crazy), rest are too many requirements
+-- ISAT: 207, 420, these ones are annoying because CSCI and ISAT overlap a crazy amount, and some of them might have the same course number so I just added 2 only
+-- MATH: 230, 242, 401, 419, 421, 452                           
+-- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+-- These all need to be rechecked again, its very annoying looking at prereqs then looking back at degree plans then looking at prereqs, I could've made an mistake easily.
+-- here we go...
+
+-- Advanced Free Electives (Computational Science)
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(163, 'Advanced Free Elective'),  -- CSCI B201
+(181, 'Advanced Free Elective'),  -- CSCI B202
+(215, 'Advanced Free Elective'),  -- CSCI B211
+(293, 'Advanced Free Elective'),  -- CSCI B250
+(301, 'Advanced Free Elective'),  -- CSCI B255
+(496, 'Advanced Free Elective'),  -- CSCI B321
+(197, 'Advanced Free Elective'),  -- ISAT B207
+(875, 'Advanced Free Elective'),  -- ISAT B420
+(269, 'Advanced Free Elective'),  -- MATH B230
+(283, 'Advanced Free Elective'),  -- MATH B242
+(783, 'Advanced Free Elective'),  -- MATH B401
+(868, 'Advanced Free Elective'),  -- MATH B419
+(883, 'Advanced Free Elective'),  -- MATH B421
+(1004, 'Advanced Free Elective'), -- MATH B452
+(281, 'Advanced Free Elective'); -- STAT B240
+
+-- ISAT/CSCI/Free Elective ------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+-- Reused a lot from the CSCI advanced free electives, they are very similar
+-- Potential ISAT/CSCI Electives
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE c.CourseID IN (
+    163,  -- CSCI B201
+    181,  -- CSCI B202
+    215,  -- CSCI B211
+    293,  -- CSCI B250
+    301,  -- CSCI B255
+    469,  -- CSCI B317
+    471,  -- ISAT B317
+    474,  -- ISAT B318
+    269,  -- MATH B230
+    283,  -- MATH B242
+    783,  -- MATH B401
+    883   -- MATH B421
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+ORDER BY
+    s.SubjectAbrev,
+    c.CourseNumber;
+
+-- Big problem here is that these require a lot of prereqs, 202 looks okay, 250 is okay, 255 looks fine, 317 is okay, 318, is okay, 230 is okay, 401 is okay, 421 is good
+-- This will be what I use
+
+-- ISAT/CSCI/Free Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(181, 'ISAT/CSCI/Free Elective'),  -- CSCI B202
+(293, 'ISAT/CSCI/Free Elective'),  -- CSCI B250
+(301, 'ISAT/CSCI/Free Elective'),  -- CSCI B255
+(471, 'ISAT/CSCI/Free Elective'),  -- ISAT B317
+(474, 'ISAT/CSCI/Free Elective'),  -- ISAT B318
+(269, 'ISAT/CSCI/Free Elective'),  -- MATH B230
+(783, 'ISAT/CSCI/Free Elective'),  -- MATH B401
+(883, 'ISAT/CSCI/Free Elective');  -- MATH B421
+
+
+-- Free Electives
+-- we can reuse courses here, this will just select from every subject and change their elective type to free elective as these can all be used 
+-- to generate.
+
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+SELECT DISTINCT
+    ep.CourseID,
+    'Free Elective'
+FROM tempElectivePool ep
+INNER JOIN Courses c
+    ON ep.CourseID = c.CourseID
+WHERE ep.ElectiveType IN (
+    'History',
+    'Fine Arts',
+    'Speech',
+    'Social/Behavioral Sciences',
+    'Liberal Arts',
+    'Natural Science',
+    'Advanced Free Elective',
+    'ISAT/CSCI/Free Elective',
+    'Upper-Level MATH',
+    'PSYC Elective 204+',
+    'PSYC Elective 400+'
+)
+AND c.MinCredits >= 3
+AND NOT EXISTS (
+    SELECT 1
+    FROM tempElectivePool existing
+    WHERE existing.CourseID = ep.CourseID
+        AND existing.ElectiveType = 'Free Elective'
+);
+
+SELECT
+    ElectiveType,
+    COUNT(*) AS AvailableCourses
+FROM tempElectivePool
+WHERE ElectiveType = 'Free Elective'
+GROUP BY ElectiveType;
+
+-- Next is the psychology cognate and minor
+-- idk how im gonna do this tbh, I think I just start with majors that I think they would minor in and just make our mock students only minor in those?
+-- ill start with anthropology https://www.uscb.edu/registrar/programs_of_study/pdfs/2026_2027Minors.pdf
+
+-- Potential Anthropology Cognate Courses
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev = 'ANTH'
+    AND c.MinCredits = 3
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+HAVING COUNT(DISTINCT cs.CourseSectionID) > 0
+ORDER BY c.CourseNumber;
+
+-- only exclude 399 and 490
+
+-- Potential Anthropology Cognate Courses
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(5, 'ANTH Cognate'),      -- ANTH B101
+(32, 'ANTH Cognate'),     -- ANTH B102
+(443, 'ANTH Cognate'),    -- ANTH B312
+(475, 'ANTH Cognate'),    -- ANTH B319
+(604, 'ANTH Cognate'),    -- ANTH B351
+(609, 'ANTH Cognate'),    -- ANTH B352
+(1002, 'ANTH Cognate');   -- ANTH B452
+
+
+
+-- ahh made mistake, so the classes have to be advanced according to this:
+/*
+        IV. Cognate (12) or Minor (18) (each with a grade of “C” or higher) ................................................ 12-18
+    The cognate is a minimum of 12 hours in advanced-level courses related to, but outside, the major. It is
+    intended to support the course work in the major. Cognate courses may be drawn from one or more
+    departments, depending on the individual interests and requirements of the student as judged by the
+    departmental advisor. A cognate differs from a minor in that the courses must be above prerequisite level
+    and may be distributed over more than one subject area. Completion of any Certificate may also fulfill the
+    cognate requirement. 
+*/
+DELETE FROM tempElectivePool
+WHERE ElectiveType = 'ANTH Cognate'
+    AND CourseID IN (5, 32);
+
+-- These 5 courses look fine for cognate anthroplogy
+SELECT
+    ep.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    ep.ElectiveType
+FROM tempElectivePool ep
+INNER JOIN Courses c
+    ON ep.CourseID = c.CourseID
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+WHERE ep.ElectiveType = 'ANTH Cognate'
+ORDER BY c.CourseNumber;
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- I am done for now 11/29/2026
+
+-- 
+
+
+SELECT TOP 1
+    cs.CourseSectionID,
+    cs.CourseID
+FROM tempElectivePool ep
+INNER JOIN CourseSections cs
+    ON ep.CourseID = cs.CourseID
+WHERE ep.ElectiveType = 'Natural Science Lab'
+    AND cs.AcademicPeriodID = 33 -- Fall 2024
+ORDER BY NEWID();
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+/* Sources for Randomization and Generating
+
+https://learn.microsoft.com/en-us/sql/t-sql/functions/newid-transact-sql?view=sql-server-ver17
+
+https://learn.microsoft.com/en-us/sql/t-sql/functions/rand-transact-sql?view=sql-server-ver16
+
+https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql?view=sql-server-ver17 */
