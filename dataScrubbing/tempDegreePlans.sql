@@ -282,7 +282,9 @@ from courses
 
 select *
 from majors
---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------- DEGREE PLAN STUDY DONE -------------------------------------------------------------------------------------------------------------------
+
+
 DROP TABLE IF EXISTS tempElectiveRequirements;
 GO
 
@@ -447,7 +449,7 @@ select *
 from courses
 inner join subjects
 on courses.SubjectID = subjects.subjectid
-
+--------------------------------------- ELECTIVE REQUIREMENTS DONE ----------------------------------------------------------------------------------
 
 DROP TABLE IF EXISTS tempElectivePool;
 GO
@@ -465,15 +467,6 @@ GO
 
 SELECT *
 FROM Courses
-
-INSERT INTO tempElectivePool (CourseID, ElectiveType)
-VALUES
-(17, 'General Education'),   -- HIST B101
-(25, 'General Education'),   -- PSYC B101
-(27, 'General Education'),   -- SOCY B101
-(109, 'General Education'),  -- GEOG B121
-(121, 'General Education'),  -- COMM B140
-(101, 'General Education');  -- HIST B115
 
 
 select *
@@ -520,4 +513,277 @@ ORDER BY s.SubjectAbrev, c.CourseNumber;
 
 
 
+-------------------------------------------- AFTER CHECKING BULLETIN FOR REQUIRED GE's ------------------------------------------------------------------------------------------------------
 
+-- I added the bulletin to our courseStudies folder, and I figured out that b331 is in the bulletin but not in the degree plan? so I am just going to add it and remove
+-- a cognate or minor from their degree plan
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+WHERE s.SubjectAbrev = 'PSYC'
+    AND c.CourseNumber = 'B331';
+
+-- Add PSYC B331 to the Psychology degree plan
+INSERT INTO tempDegreePlans
+    (MajorID, SemesterNumber, CourseID)
+VALUES
+    (4, 5, 549);  -- PSYC B331 Social Psychology
+
+
+-- This replaces a cognate or minor, so I am going to have to update the requirements table
+
+select *
+from tempElectiveRequirements
+
+UPDATE tempElectiveRequirements
+SET NumberRequired = 1
+WHERE MajorID = 4
+    AND SemesterNumber = 5
+    AND ElectiveType = 'Cognate or Minor';
+
+-- According to the official USCB Mathematics Bulletin, students must complete PHYS B211 and B211L plus one additional natural science course.
+
+-- I am going to use the free elective slot in semester 6 to fufill it.
+UPDATE tempElectiveRequirements
+SET ElectiveType = 'Natural Science'
+WHERE MajorID = 3
+    AND SemesterNumber = 6
+    AND ElectiveType = 'Free Elective';
+
+select *
+from tempElectiveRequirements
+
+
+-- this is going to be awful to do, going through courses and each individual course matching them and adding to the elective pool, I still dont know how we are going to generate them but oml -----
+
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'HIST' and CourseNumber = 'B116'
+
+/* History Electives
+    HIST B101, B102, B111, B112, B115, or B116 .................................................................3
+*/
+
+
+-- History Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+    (17, 'History'),      -- HIST B101
+    (40, 'History'),      -- HIST B102
+    (84, 'History'),      -- HIST B111
+    (95, 'History'),      -- HIST B112
+    (101, 'History'),     -- HIST B115
+    (103, 'History');     -- HIST B116
+
+/*  Fine Arts Electives
+    2
+    Courses from: ARTH, ARTS, MUSC, or THEA. ENGL B180 also approved. One-hour credits in MUSC
+    and THEA may not be used to fulfill this requirement.
+*/ 
+
+-- 105, 106, 180 (recommended from bulletin)
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'ARTH' or SubjectAbrev = 'ENGL' 
+order by SubjectAbrev
+
+-- Fine Arts Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+    (55, 'Fine Arts'),    -- ARTH B105
+    (61, 'Fine Arts'),    -- ARTH B106
+    (143, 'Fine Arts');   -- ENGL B180
+
+/* Speech Electives
+    COMM B140 or B201 ......................................................................................................3
+*/
+
+-- 140 recommended from bulletin
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'COMM'
+
+-- Speech Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+    (121, 'Speech');      -- COMM B140
+
+
+
+/*  Social/Behavioral Science
+    3
+    Courses from: ANTH, ECON, GEOG, GLST, LING, POLI, PSYC, and SOCY.
+*/
+
+-- ANTH B101, ANTH B102, PSYC B101, SOCY B101, GEOG B121(I am just picking the early classes, there are probably some other options but I dont know)
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'ANTH' OR SubjectAbrev = 'PSYC' OR SubjectAbrev = 'SOCY' OR SubjectAbrev = 'GEOG'
+order by SubjectAbrev, CourseID
+
+-- Social/Behavioral Sciences
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(5, 'Social/Behavioral Sciences'),    -- ANTH B101
+(32, 'Social/Behavioral Sciences'),   -- ANTH B102
+(25, 'Social/Behavioral Sciences'),   -- PSYC B101
+(27, 'Social/Behavioral Sciences'),   -- SOCY B101
+(109, 'Social/Behavioral Sciences');  -- GEOG B121
+
+
+/*  Liberal Arts Electives
+    1
+    Courses from the following disciplines: AFAM, ANTH, ARTH, ARTS, ECON, ENGL, FREN, GEOG, GERM,
+    HIST, MUSC, PHIL, POLI, PSYC, RELG, SOCY, SPAN, COMM, THEA. IDST B260 may be used to fulfill
+    this requirement. One-hour credits in MUSC and THEA may not be used to fulfill this requirement.
+*/
+-- ANTH B101, ANTH B102, ARTH B105, ARTH B106, ENGL B180, HIST B101, HIST B102, HIST B111, HIST B112, HIST B115, HIST B116(hist from history bulletin)
+-- PHIL B102, PHIL B110, PHIL B111, PSYC B101, SOCY B101, GEOG B121, COMM B140
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'ANTH' OR SubjectAbrev = 'ENGL' OR SubjectAbrev = 'HIST' 
+      OR SubjectAbrev = 'PHIL' OR SubjectAbrev = 'PSYC' OR SubjectAbrev = 'SOCY' OR SubjectAbrev = 'GEOG' OR SubjectAbrev = 'COMM'
+order by SubjectAbrev, CourseID
+
+-- Liberal Arts Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(5, 'Liberal Arts'),      -- ANTH B101
+(32, 'Liberal Arts'),     -- ANTH B102
+(55, 'Liberal Arts'),     -- ARTH B105
+(61, 'Liberal Arts'),     -- ARTH B106
+(143, 'Liberal Arts'),    -- ENGL B180
+(17, 'Liberal Arts'),     -- HIST B101
+(40, 'Liberal Arts'),     -- HIST B102
+(84, 'Liberal Arts'),     -- HIST B111
+(95, 'Liberal Arts'),     -- HIST B112
+(101, 'Liberal Arts'),    -- HIST B115
+(103, 'Liberal Arts'),    -- HIST B116
+(45, 'Liberal Arts'),     -- PHIL B102
+(76, 'Liberal Arts'),     -- PHIL B110
+(87, 'Liberal Arts'),     -- PHIL B111
+(25, 'Liberal Arts'),     -- PSYC B101
+(27, 'Liberal Arts'),     -- SOCY B101
+(109, 'Liberal Arts'),    -- GEOG B121
+(121, 'Liberal Arts');    -- COMM B140
+
+/* Global Citizenship
+    The following courses have been approved for this requirement: ANTH B102, ANTH B312,
+    ANTH B317, ANTH B351, ANTH B352, ANTH B452, COMM B285, EDCI B322, ENGL B270,
+    ENGL B291, ENGL B441, GEOG B121, GLST B301, GLST B398, HIST B109, HIST B115, HIST
+    B116, HRTM B360, NURS B330, PSYC B380, PUBH B300, PUBH B324, RELG B203, SOCY B315
+    and SPAN B380. Non-equivalent transfer credits may be evaluated for approval on a case
+    by case basis by the Director of General Education.
+*/
+
+select *
+from courses
+inner join subjects
+on courses.SubjectID = subjects.subjectid
+where SubjectAbrev = 'ANTH' OR SubjectAbrev = 'GEOG' OR SubjectAbrev = 'HIST' 
+order by CourseID
+
+-- Global Citizenship Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(32, 'Global Citizenship'),   -- ANTH B102
+(109, 'Global Citizenship'),  -- GEOG B121
+(69, 'Global Citizenship'),   -- HIST B109
+(101, 'Global Citizenship'),  -- HIST B115
+(103, 'Global Citizenship');  -- HIST B116
+
+
+/* REACH Act “Founding Documents”
+    The following courses, as taught at USCB, have been approved for this requirement: HIST B111, HIST
+    B430, HIST B442, HIST B469, AFAM B201, POLI B201. 
+*/
+
+-- REACH Act Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(84, 'REACH Act');    -- HIST B111
+
+
+-- Checking natural sciences offered in sections(non labs seperated via credits because you know labs will only have 1 credit)
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.MaxCredits,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+INNER JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev IN (
+    'ASTR', 'BIOL', 'CHEM', 'MSCI', 'PHYS'
+)
+AND c.MinCredits BETWEEN 3 AND 4
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.MaxCredits
+ORDER BY
+    s.SubjectAbrev,
+    c.CourseNumber
+-- Checks to see which course has a lab(ends in L on the course number), I also wanted to see B101 B102 B110 B120 B200 B210 B215 because I think those are
+-- the best choices for electives for our mock students.
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev IN (
+    'ASTR', 'BIOL', 'CHEM', 'MSCI', 'PHYS'
+)
+AND (
+    c.CourseNumber LIKE '%L'
+    OR c.CourseNumber IN (
+        'B101', 'B102', 'B110', 'B120',
+        'B200', 'B210', 'B215'
+    )
+)
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.CourseDescription
+ORDER BY
+    s.SubjectAbrev,
+    c.CourseNumber;
+
+-- BIOL B101, BIOL B102, BIOL B110, MSCI B210, CHEM B109, CHEM B111, are integrated labs, they are full 4 credits
+
+-- BIOL B120 + B120L, BIOL B200 + B200L, PHYS B101 + B101L, ASTR B111 + B111L, MSCI B215 + B215L, 3 credits with a seperate lab class
+
+-- ANTH B101, BIOL B120, BIOL B200, PHYS B101, ASTR B111, can be taken as additional natural science
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-- Ending off here 11/28/2026, its 8pm and I cannot think clearly enough atm. Next thing to be completed is to insert these somehow.
