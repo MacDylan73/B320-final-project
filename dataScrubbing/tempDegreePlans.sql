@@ -1700,7 +1700,7 @@ FROM tempStudentSemesters ss
 INNER JOIN tempDegreePlans dp
     ON ss.MajorID = dp.MajorID
     AND ss.SemesterNumber = dp.SemesterNumber
-WHERE NOT EXISTS (
+WHERE NOT EXISTS ( -- prevents assigning the same course to one student more than once
     SELECT 1
     FROM tempStudentCourseSelections existing
     WHERE existing.StudentID = ss.StudentID
