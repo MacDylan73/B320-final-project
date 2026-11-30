@@ -1651,12 +1651,12 @@ StudentPeriods AS (
     LEFT JOIN OrderedPeriods endAP                            --  Matches the end academicperiodid in students to the corresponding academicperiod with the unique chronological PeriodOrder identifier
         ON s.EndAcademicPeriodID = endAP.AcademicPeriodID
     INNER JOIN OrderedPeriods ap
-        ON ap.PeriodOrder >= startAP.PeriodOrder
+        ON ap.PeriodOrder >= startAP.PeriodOrder -- This checks for when the student started via the PeriodOrder identifier, this will get its starting period and every PeriodOrder identifier
         AND (
-            endAP.AcademicPeriodID IS NULL
-            OR ap.PeriodOrder <= endAP.PeriodOrder
+            endAP.AcademicPeriodID IS NULL -- the student has no end academicperiod, so they are still enrolled
+            OR ap.PeriodOrder <= endAP.PeriodOrder -- this finishes the range, the startAP looks for when the student starts, endAP looks for when the student ends.
         )
-    WHERE ap.SeasonID IN (1, 8)
+    WHERE ap.SeasonID IN (1, 8) -- we only want spring and fall semesters
 )
 INSERT INTO tempStudentSemesters
     (StudentID, AcademicPeriodID, SemesterNumber, MajorID)
@@ -1666,7 +1666,7 @@ SELECT
     sp.SemesterNumber,
     pm.MajorID
 FROM StudentPeriods sp
-CROSS APPLY (
+CROSS APPLY ( -- this cross apply grabs a individual student and student's major, then joins on when they started their major, and joins on when they ended their major.
     SELECT TOP (1)
         p.MajorID
     FROM PersonMajors p
