@@ -150,7 +150,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE DayKeys (
 	DayID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
-	DayOfTheWeek VARCHAR(15) NOT NULL
+	DayOfTheWeek VARCHAR(15) NOT NULL UNIQUE
 )
 GO
 
@@ -327,7 +327,10 @@ CREATE TABLE Students (
 	-- Student references Reasons
 	CONSTRAINT FK_Students_Reasons
 	FOREIGN KEY (EndReasonID)
-	REFERENCES Reasons(ReasonID)
+	REFERENCES Reasons(ReasonID),
+	-- Check academic periods being in correct order
+	CONSTRAINT CH_StartAcademicPeriodID_EndAcademicPeriodID_Students
+	CHECK(StartAcademicPeriodID <= EndAcademicPeriodID)
 )
 GO
 
@@ -370,6 +373,9 @@ CREATE TABLE Courses (
 	CONSTRAINT FK_Courses_GradingModes
 	FOREIGN KEY(GradingModeID)
 	REFERENCES GradingModes(GradingModeID),
+	-- Check min and max credits being in correct order
+	CONSTRAINT CH_MinCredits_MaxCredits
+	CHECK(MinCredits <= MaxCredits)
 )
 GO
 
@@ -441,9 +447,9 @@ CREATE TABLE CourseSectionMeetings (
 	MeetingTypeID INT NOT NULL,
 	DayID INT NOT NULL,
 	RoomID INT NULL,
-	MeetingStartTime TIME NOT NULL,
-	MeetingEndTime TIME NOT NULL,
-	CourseSectionID INT NOT NULL
+	MeetingStartTime TIME(0) NOT NULL,
+	MeetingEndTime TIME(0) NOT NULL,
+	CourseSectionID INT NOT NULL,
 
 	-- CourseSectionMeetings references CourseSections
 	CONSTRAINT FK_CourseSectionMeetings_CourseSections
@@ -460,7 +466,10 @@ CREATE TABLE CourseSectionMeetings (
 	-- CourseSectionMeetings references Rooms
 	CONSTRAINT FK_CourseSectionMeetings_Rooms
 	FOREIGN KEY (RoomID)
-	REFERENCES Rooms(RoomID)
+	REFERENCES Rooms(RoomID),
+	-- Checks for meeting times being in correct order
+	CONSTRAINT CH_MeetingStartTime_MeetingEndTime
+	CHECK(MeetingStartTime < MeetingEndTime)
 )
 GO
 
@@ -540,7 +549,10 @@ CREATE TABLE PersonMajors (
 	-- PersonMajors references AcademicPeriods
 	CONSTRAINT FK_PersonMajors_AcademicPeriodsEnd
 	FOREIGN KEY (EndAcademicPeriodID)
-	REFERENCES AcademicPeriods(AcademicPeriodID)
+	REFERENCES AcademicPeriods(AcademicPeriodID),
+	-- Checks for academic periods being in correct order
+	CONSTRAINT CH_StartAcademicPeriodID_EndAcademicPeriodID_PersonMajors
+	CHECK(StartAcademicPeriodID <= EndAcademicPeriodID)
 )
 GO
 
