@@ -1711,3 +1711,1187 @@ select *
 from tempStudentCourseSelections
 
 -- BIG PROBLEM, I need to fix the major swappers 732, 743, 755. They need to take the earlier psych courses(b102 etc), but this does not account for that
+
+
+SELECT
+    ss.StudentID,
+    dp.SemesterNumber AS OriginalSemester,
+    dp.CourseID
+FROM (
+    SELECT DISTINCT StudentID
+    FROM tempStudentSemesters
+    WHERE StudentID IN (732, 743, 755)
+) ss
+INNER JOIN tempDegreePlans dp
+    ON dp.MajorID = 4
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM tempStudentCourseSelections sc
+    WHERE sc.StudentID = ss.StudentID
+        AND sc.CourseID = dp.CourseID
+)
+ORDER BY ss.StudentID, dp.SemesterNumber;
+
+-- They are missing UNIV B101, PSYC B101, MATH B101, PSYC B321, PSYC B311, PSYC B200, 	PSYC B341, PSYC B202, 	PSYC B331, PSYC B302
+-- The plan is to add additional semesters to complete their new major.
+
+
+SELECT
+    AcademicPeriodID,
+    AcademicYear,
+    SeasonID
+FROM AcademicPeriods
+WHERE AcademicYear >= 2027
+ORDER BY
+    AcademicYear,
+    CASE SeasonID
+        WHEN 1 THEN 1
+        WHEN 5 THEN 2
+        WHEN 8 THEN 3
+    END;
+-- Our academic periods do not account for students who need to go as far as 2028 to complete their degrees
+-- Next best option is to leave their degrees incomplete.
+
+DELETE FROM tempStudentCourseSelections
+WHERE StudentID IN (732, 743, 755)
+    AND SemesterNumber IN (6, 7)
+    AND CourseID IN (642, 1104);
+
+INSERT INTO tempStudentCourseSelections
+    (StudentID, SemesterNumber, CourseID, RequirementType)
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    dp.CourseID,
+    'Required'
+FROM tempStudentSemesters ss
+INNER JOIN tempDegreePlans dp
+    ON dp.MajorID = 4
+    AND (
+        (ss.SemesterNumber = 6 AND dp.CourseID IN (25, 20, 29))
+        OR
+        (ss.SemesterNumber = 7 AND dp.CourseID = 156)
+    )
+WHERE ss.StudentID IN (732, 743, 755)
+    AND NOT EXISTS (
+        SELECT 1
+        FROM tempStudentCourseSelections existing
+        WHERE existing.StudentID = ss.StudentID
+            AND existing.CourseID = dp.CourseID
+    );
+SELECT
+    StudentID,
+    SemesterNumber,
+    CourseID,
+    RequirementType
+FROM tempStudentCourseSelections
+WHERE StudentID IN (732, 743, 755)
+    AND SemesterNumber >= 6
+ORDER BY StudentID, SemesterNumber, CourseID;
+
+-- still has the ones that are according to the psych year as a class? 
+DELETE FROM tempStudentCourseSelections
+WHERE StudentID IN (732, 743, 755)
+    AND SemesterNumber >= 6
+    AND RequirementType <> 'Required';
+
+
+SELECT
+    StudentID,
+    SemesterNumber,
+    CourseID,
+    RequirementType
+FROM tempStudentCourseSelections
+WHERE StudentID IN (732, 743, 755)
+    AND SemesterNumber >= 6
+ORDER BY StudentID, SemesterNumber, CourseID;
+
+select *
+from courses
+-- Good
+
+
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @AcademicPeriodID INT,
+    @TotalCourses INT,
+    @CourseID INT;
+
+DECLARE FillCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT StudentID, SemesterNumber, AcademicPeriodID
+FROM tempStudentSemesters
+WHERE StudentID IN (732, 743, 755)
+    AND SemesterNumber >= 6;
+
+OPEN FillCursor;
+
+FETCH NEXT FROM FillCursor
+INTO @StudentID, @SemesterNumber, @AcademicPeriodID;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SELECT @TotalCourses = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber;
+
+    WHILE @TotalCourses < 5
+    BEGIN
+        SET @CourseID = NULL;
+
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        INNER JOIN Courses c
+            ON ep.CourseID = c.CourseID
+        WHERE ep.ElectiveType = 'Free Elective'
+            AND c.CourseNumber LIKE 'B1%'
+            AND EXISTS (
+                SELECT 1
+                FROM CourseSections cs
+                WHERE cs.CourseID = ep.CourseID
+                    AND cs.AcademicPeriodID = @AcademicPeriodID
+            )
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections sc
+                WHERE sc.StudentID = @StudentID
+                    AND sc.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @CourseID IS NULL
+            BREAK;
+
+        INSERT INTO tempStudentCourseSelections
+            (StudentID, SemesterNumber, CourseID, RequirementType)
+        VALUES
+            (@StudentID, @SemesterNumber, @CourseID, 'Free Elective');
+
+        SET @TotalCourses = @TotalCourses + 1;
+    END;
+
+    FETCH NEXT FROM FillCursor
+    INTO @StudentID, @SemesterNumber, @AcademicPeriodID;
+END;
+
+CLOSE FillCursor;
+DEALLOCATE FillCursor;
+
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    ss.AcademicPeriodID,
+    ap.AcademicYear,
+    ap.SeasonID
+FROM tempStudentSemesters ss
+INNER JOIN AcademicPeriods ap
+    ON ss.AcademicPeriodID = ap.AcademicPeriodID
+WHERE ss.StudentID = 732
+ORDER BY ss.SemesterNumber;
+
+
+SELECT
+    ss.SemesterNumber,
+    ss.AcademicPeriodID,
+    COUNT(cs.CourseSectionID) AS AvailableSections
+FROM tempStudentSemesters ss
+LEFT JOIN CourseSections cs
+    ON ss.AcademicPeriodID = cs.AcademicPeriodID
+WHERE ss.StudentID = 732
+    AND ss.SemesterNumber >= 6
+GROUP BY
+    ss.SemesterNumber,
+    ss.AcademicPeriodID
+ORDER BY ss.SemesterNumber;
+
+select *
+from tempStudentCourseSelections
+
+-- We are leaving student 732's future schedule incomplete and move on to matching course selections with actual course sections
+IF COL_LENGTH('tempStudentCourseSelections', 'FilledFromPool') IS NULL
+BEGIN
+    ALTER TABLE tempStudentCourseSelections
+    ADD FilledFromPool VARCHAR(50) NULL;
+END;
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @ElectiveType VARCHAR(50),
+    @NumberRequired INT,
+    @AlreadyAssigned INT,
+    @TotalCourses INT,
+    @CourseID INT;
+
+DECLARE ElectiveCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    er.ElectiveType,
+    er.NumberRequired
+FROM tempStudentSemesters ss
+INNER JOIN tempElectiveRequirements er
+    ON ss.MajorID = er.MajorID
+    AND ss.SemesterNumber = er.SemesterNumber
+WHERE NOT (
+    ss.StudentID IN (732, 743, 755)
+    AND ss.SemesterNumber >= 6
+)
+ORDER BY
+    ss.StudentID,
+    ss.SemesterNumber,
+    CASE
+        WHEN er.ElectiveType = 'Foreign Language I' THEN 0
+        ELSE 1
+    END,
+    er.ElectiveType;
+
+OPEN ElectiveCursor;
+
+FETCH NEXT FROM ElectiveCursor
+INTO @StudentID, @SemesterNumber,
+     @ElectiveType, @NumberRequired;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SELECT @AlreadyAssigned = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber
+        AND RequirementType = @ElectiveType;
+
+    SELECT @TotalCourses = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber;
+
+    WHILE @AlreadyAssigned < @NumberRequired
+        AND @TotalCourses < 5
+    BEGIN
+        SET @CourseID = NULL;
+
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        WHERE ep.ElectiveType = @ElectiveType
+
+            -- Foreign Language II must match Language I
+            AND (
+                @ElectiveType <> 'Foreign Language II'
+                OR EXISTS (
+                    SELECT 1
+                    FROM tempStudentCourseSelections previous
+                    WHERE previous.StudentID = @StudentID
+                        AND previous.RequirementType = 'Foreign Language I'
+                        AND (
+                            (previous.CourseID = 15 AND ep.CourseID = 38)
+                            OR
+                            (previous.CourseID = 16 AND ep.CourseID = 39)
+                            OR
+                            (previous.CourseID = 28 AND ep.CourseID = 47)
+                        )
+                )
+            )
+
+            -- Never assign the same course twice
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        -- No eligible course found
+        IF @CourseID IS NULL
+            BREAK;
+
+        INSERT INTO tempStudentCourseSelections
+            (
+                StudentID,
+                SemesterNumber,
+                CourseID,
+                RequirementType,
+                FilledFromPool
+            )
+        VALUES
+            (
+                @StudentID,
+                @SemesterNumber,
+                @CourseID,
+                @ElectiveType,
+                @ElectiveType
+            );
+
+        SET @AlreadyAssigned = @AlreadyAssigned + 1;
+        SET @TotalCourses = @TotalCourses + 1;
+    END;
+
+    FETCH NEXT FROM ElectiveCursor
+    INTO @StudentID, @SemesterNumber,
+         @ElectiveType, @NumberRequired;
+END;
+
+CLOSE ElectiveCursor;
+DEALLOCATE ElectiveCursor;
+
+
+SELECT
+    RequirementType,
+    COUNT(*) AS TotalAssignments
+FROM tempStudentCourseSelections
+GROUP BY RequirementType
+ORDER BY RequirementType;
+
+SELECT
+    StudentID,
+    SemesterNumber,
+    COUNT(*) AS TotalCourses
+FROM tempStudentCourseSelections
+GROUP BY StudentID, SemesterNumber
+ORDER BY StudentID, SemesterNumber;
+-- Worked
+
+
+-- Unmatched requirements because they have different names and we need to assign cognates, specifically for psych
+SELECT
+    er.MajorID,
+    er.SemesterNumber,
+    er.ElectiveType,
+    er.NumberRequired,
+    COUNT(DISTINCT ep.CourseID) AS AvailablePoolCourses
+FROM tempElectiveRequirements er
+LEFT JOIN tempElectivePool ep
+    ON er.ElectiveType = ep.ElectiveType
+GROUP BY
+    er.MajorID,
+    er.SemesterNumber,
+    er.ElectiveType,
+    er.NumberRequired
+HAVING COUNT(DISTINCT ep.CourseID) = 0
+ORDER BY
+    er.MajorID,
+    er.SemesterNumber,
+    er.ElectiveType;
+
+DROP TABLE IF EXISTS tempPsychologyCognates;
+GO
+
+CREATE TABLE tempPsychologyCognates (
+    StudentID INT PRIMARY KEY,
+    CognateType VARCHAR(50) NOT NULL
+);
+GO
+
+-- Randomly assign one cognate track per Psychology student
+INSERT INTO tempPsychologyCognates (StudentID, CognateType)
+SELECT
+    StudentID,
+    CASE ABS(CHECKSUM(NEWID())) % 3
+        WHEN 0 THEN 'ANTH Cognate'
+        WHEN 1 THEN 'SOCY Cognate'
+        ELSE 'COMM Cognate'
+    END
+FROM (
+    SELECT DISTINCT StudentID
+    FROM tempStudentSemesters
+    WHERE MajorID = 4
+        AND StudentID NOT IN (732, 743, 755)
+) students;
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @CognateType VARCHAR(50),
+    @NumberRequired INT,
+    @AlreadyAssigned INT,
+    @TotalCourses INT,
+    @CourseID INT;
+
+DECLARE CognateCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    pc.CognateType,
+    er.NumberRequired
+FROM tempStudentSemesters ss
+INNER JOIN tempPsychologyCognates pc
+    ON ss.StudentID = pc.StudentID
+INNER JOIN tempElectiveRequirements er
+    ON ss.MajorID = er.MajorID
+    AND ss.SemesterNumber = er.SemesterNumber
+WHERE er.ElectiveType = 'Cognate or Minor';
+
+OPEN CognateCursor;
+
+FETCH NEXT FROM CognateCursor
+INTO @StudentID, @SemesterNumber,
+     @CognateType, @NumberRequired;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SELECT @AlreadyAssigned = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber
+        AND RequirementType = 'Cognate or Minor';
+
+    SELECT @TotalCourses = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber;
+
+    WHILE @AlreadyAssigned < @NumberRequired
+        AND @TotalCourses < 5
+    BEGIN
+        SET @CourseID = NULL;
+
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        WHERE ep.ElectiveType = @CognateType
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @CourseID IS NULL
+            BREAK;
+
+        INSERT INTO tempStudentCourseSelections
+            (
+                StudentID,
+                SemesterNumber,
+                CourseID,
+                RequirementType,
+                FilledFromPool
+            )
+        VALUES
+            (
+                @StudentID,
+                @SemesterNumber,
+                @CourseID,
+                'Cognate or Minor',
+                @CognateType
+            );
+
+        SET @AlreadyAssigned = @AlreadyAssigned + 1;
+        SET @TotalCourses = @TotalCourses + 1;
+    END;
+
+    FETCH NEXT FROM CognateCursor
+    INTO @StudentID, @SemesterNumber,
+         @CognateType, @NumberRequired;
+END;
+
+CLOSE CognateCursor;
+DEALLOCATE CognateCursor;
+
+
+SELECT
+    sc.StudentID,
+    sc.SemesterNumber,
+    sc.CourseID,
+    sc.RequirementType,
+    sc.FilledFromPool
+FROM tempStudentCourseSelections sc
+WHERE sc.RequirementType = 'Cognate or Minor'
+ORDER BY sc.StudentID, sc.SemesterNumber;
+
+
+
+DECLARE
+    @StudentID INT,
+    @CognateType VARCHAR(50),
+    @CourseID INT;
+
+DECLARE FourthCognateCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    ss.StudentID,
+    pc.CognateType
+FROM tempStudentSemesters ss
+INNER JOIN tempPsychologyCognates pc
+    ON ss.StudentID = pc.StudentID
+WHERE ss.MajorID = 4
+    AND ss.SemesterNumber = 7;
+
+OPEN FourthCognateCursor;
+
+FETCH NEXT FROM FourthCognateCursor
+INTO @StudentID, @CognateType;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SET @CourseID = NULL;
+
+    IF (
+        SELECT COUNT(*)
+        FROM tempStudentCourseSelections
+        WHERE StudentID = @StudentID
+            AND SemesterNumber = 7
+    ) < 5
+    AND (
+        SELECT COUNT(*)
+        FROM tempStudentCourseSelections
+        WHERE StudentID = @StudentID
+            AND FilledFromPool = @CognateType
+    ) = 3
+    BEGIN
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        WHERE ep.ElectiveType = @CognateType
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @CourseID IS NOT NULL
+        BEGIN
+            INSERT INTO tempStudentCourseSelections
+                (
+                    StudentID,
+                    SemesterNumber,
+                    CourseID,
+                    RequirementType,
+                    FilledFromPool
+                )
+            VALUES
+                (
+                    @StudentID,
+                    7,
+                    @CourseID,
+                    'General Elective/Cognate/Minor',
+                    @CognateType
+                );
+        END;
+    END;
+
+    FETCH NEXT FROM FourthCognateCursor
+    INTO @StudentID, @CognateType;
+END;
+
+CLOSE FourthCognateCursor;
+DEALLOCATE FourthCognateCursor;
+
+
+
+
+SELECT
+    pc.StudentID,
+    pc.CognateType,
+    COUNT(sc.CourseID) AS TotalCognateCourses,
+    SUM(c.MinCredits) AS TotalCognateCredits
+FROM tempPsychologyCognates pc
+INNER JOIN tempStudentCourseSelections sc
+    ON pc.StudentID = sc.StudentID
+    AND pc.CognateType = sc.FilledFromPool
+INNER JOIN Courses c
+    ON sc.CourseID = c.CourseID
+GROUP BY
+    pc.StudentID,
+    pc.CognateType
+ORDER BY pc.StudentID;
+
+
+
+
+
+
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @ElectiveType VARCHAR(50),
+    @NumberRequired INT,
+    @AlreadyAssigned INT,
+    @TotalCourses INT,
+    @CourseID INT;
+
+DECLARE PsychElectiveCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    er.ElectiveType,
+    er.NumberRequired
+FROM tempStudentSemesters ss
+INNER JOIN tempElectiveRequirements er
+    ON ss.MajorID = er.MajorID
+    AND ss.SemesterNumber = er.SemesterNumber
+WHERE ss.MajorID = 4
+    AND er.ElectiveType IN (
+        'General Elective/Cognate/Minor',
+        'Psychology or General Elective'
+    )
+    AND ss.StudentID NOT IN (732, 743, 755)
+ORDER BY
+    ss.StudentID,
+    ss.SemesterNumber,
+    er.ElectiveType;
+
+OPEN PsychElectiveCursor;
+
+FETCH NEXT FROM PsychElectiveCursor
+INTO @StudentID, @SemesterNumber,
+     @ElectiveType, @NumberRequired;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SELECT @AlreadyAssigned = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber
+        AND RequirementType = @ElectiveType;
+
+    SELECT @TotalCourses = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber;
+
+    WHILE @AlreadyAssigned < @NumberRequired
+        AND @TotalCourses < 5
+    BEGIN
+        SET @CourseID = NULL;
+
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        INNER JOIN Courses c
+            ON ep.CourseID = c.CourseID
+        WHERE ep.ElectiveType = 'Free Elective'
+
+            -- Avoid advanced courses in earlier semesters
+            AND (
+                @SemesterNumber >= 7
+                OR c.CourseNumber LIKE 'B1%'
+            )
+
+            -- Never repeat a course for the same student
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @CourseID IS NULL
+            BREAK;
+
+        INSERT INTO tempStudentCourseSelections
+            (
+                StudentID,
+                SemesterNumber,
+                CourseID,
+                RequirementType,
+                FilledFromPool
+            )
+        VALUES
+            (
+                @StudentID,
+                @SemesterNumber,
+                @CourseID,
+                @ElectiveType,
+                'Free Elective'
+            );
+
+        SET @AlreadyAssigned = @AlreadyAssigned + 1;
+        SET @TotalCourses = @TotalCourses + 1;
+    END;
+
+    FETCH NEXT FROM PsychElectiveCursor
+    INTO @StudentID, @SemesterNumber,
+         @ElectiveType, @NumberRequired;
+END;
+
+CLOSE PsychElectiveCursor;
+DEALLOCATE PsychElectiveCursor;
+
+
+
+
+
+SELECT
+    StudentID,
+    SemesterNumber,
+    COUNT(*) AS TotalCourses
+FROM tempStudentCourseSelections
+WHERE StudentID BETWEEN 821 AND 880
+GROUP BY StudentID, SemesterNumber
+ORDER BY StudentID, SemesterNumber;
+
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @AcademicPeriodID INT,
+    @TotalCourses INT,
+    @CourseID INT;
+
+DECLARE FillCursor CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    StudentID,
+    SemesterNumber,
+    AcademicPeriodID
+FROM tempStudentSemesters
+WHERE MajorID IN (1, 2, 3)
+ORDER BY StudentID, SemesterNumber;
+
+OPEN FillCursor;
+
+FETCH NEXT FROM FillCursor
+INTO @StudentID, @SemesterNumber, @AcademicPeriodID;
+
+WHILE @@FETCH_STATUS = 0
+BEGIN
+    SELECT @TotalCourses = COUNT(*)
+    FROM tempStudentCourseSelections
+    WHERE StudentID = @StudentID
+        AND SemesterNumber = @SemesterNumber;
+
+    WHILE @TotalCourses < 5
+    BEGIN
+        SET @CourseID = NULL;
+
+        SELECT TOP (1)
+            @CourseID = ep.CourseID
+        FROM tempElectivePool ep
+        INNER JOIN Courses c
+            ON ep.CourseID = c.CourseID
+        WHERE ep.ElectiveType = 'Free Elective'
+
+            AND (
+                @SemesterNumber >= 5
+                OR c.CourseNumber LIKE 'B1%'
+            )
+
+            AND EXISTS (
+                SELECT 1
+                FROM CourseSections cs
+                WHERE cs.CourseID = ep.CourseID
+                    AND cs.AcademicPeriodID = @AcademicPeriodID
+            )
+
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @CourseID IS NULL
+            BREAK;
+
+        INSERT INTO tempStudentCourseSelections
+            (
+                StudentID,
+                SemesterNumber,
+                CourseID,
+                RequirementType,
+                FilledFromPool
+            )
+        VALUES
+            (
+                @StudentID,
+                @SemesterNumber,
+                @CourseID,
+                'Free Elective',
+                'Free Elective'
+            );
+
+        SET @TotalCourses = @TotalCourses + 1;
+    END;
+
+    FETCH NEXT FROM FillCursor
+    INTO @StudentID, @SemesterNumber, @AcademicPeriodID;
+END;
+
+CLOSE FillCursor;
+DEALLOCATE FillCursor;
+
+
+
+SELECT
+    ss.MajorID,
+    ss.SemesterNumber,
+    COUNT(*) AS IncompleteSemesters
+FROM tempStudentSemesters ss
+LEFT JOIN (
+    SELECT
+        StudentID,
+        SemesterNumber,
+        COUNT(*) AS CourseCount
+    FROM tempStudentCourseSelections
+    GROUP BY StudentID, SemesterNumber
+) sc
+    ON ss.StudentID = sc.StudentID
+    AND ss.SemesterNumber = sc.SemesterNumber
+WHERE ISNULL(sc.CourseCount, 0) < 5
+GROUP BY ss.MajorID, ss.SemesterNumber
+ORDER BY ss.MajorID, ss.SemesterNumber;
+
+
+
+WITH CourseCounts AS (
+    SELECT
+        StudentID,
+        SemesterNumber,
+        COUNT(*) AS TotalCourses
+    FROM tempStudentCourseSelections
+    GROUP BY StudentID, SemesterNumber
+)
+SELECT
+    ss.StudentID,
+    ss.MajorID,
+    ss.SemesterNumber,
+    ss.AcademicPeriodID,
+    ap.AcademicYear,
+    ap.SeasonID,
+    ISNULL(cc.TotalCourses, 0) AS TotalCourses,
+
+    -- Total actual sections in that academic period
+    (
+        SELECT COUNT(*)
+        FROM CourseSections cs
+        WHERE cs.AcademicPeriodID = ss.AcademicPeriodID
+    ) AS AvailableSections,
+
+    -- Unused free electives offered in that period
+    (
+        SELECT COUNT(DISTINCT ep.CourseID)
+        FROM tempElectivePool ep
+        INNER JOIN Courses c
+            ON ep.CourseID = c.CourseID
+        WHERE ep.ElectiveType = 'Free Elective'
+            AND (
+                ss.SemesterNumber >= 5
+                OR c.CourseNumber LIKE 'B1%'
+            )
+            AND EXISTS (
+                SELECT 1
+                FROM CourseSections cs
+                WHERE cs.CourseID = ep.CourseID
+                    AND cs.AcademicPeriodID = ss.AcademicPeriodID
+            )
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = ss.StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+    ) AS EligibleFreeElectives
+
+FROM tempStudentSemesters ss
+
+LEFT JOIN CourseCounts cc
+    ON ss.StudentID = cc.StudentID
+    AND ss.SemesterNumber = cc.SemesterNumber
+
+INNER JOIN AcademicPeriods ap
+    ON ss.AcademicPeriodID = ap.AcademicPeriodID
+
+WHERE ISNULL(cc.TotalCourses, 0) < 5
+
+ORDER BY
+    ss.MajorID,
+    ss.StudentID,
+    ss.SemesterNumber;
+
+
+DROP TABLE IF EXISTS tempStudentSectionAssignments;
+GO
+
+CREATE TABLE tempStudentSectionAssignments (
+    StudentID INT NOT NULL,
+    SemesterNumber INT NOT NULL,
+    AcademicPeriodID INT NOT NULL,
+    CourseID INT NOT NULL,
+    CourseSectionID INT NULL,
+    RequirementType VARCHAR(50) NOT NULL,
+
+    PRIMARY KEY (StudentID, SemesterNumber, CourseID)
+);
+GO
+
+
+INSERT INTO tempStudentSectionAssignments (
+    StudentID,
+    SemesterNumber,
+    AcademicPeriodID,
+    CourseID,
+    CourseSectionID,
+    RequirementType
+)
+SELECT
+    sc.StudentID,
+    sc.SemesterNumber,
+    ss.AcademicPeriodID,
+    sc.CourseID,
+    matched.CourseSectionID,
+    sc.RequirementType
+FROM tempStudentCourseSelections sc
+INNER JOIN tempStudentSemesters ss
+    ON sc.StudentID = ss.StudentID
+    AND sc.SemesterNumber = ss.SemesterNumber
+
+OUTER APPLY (
+    SELECT TOP (1)
+        cs.CourseSectionID
+    FROM CourseSections cs
+    WHERE cs.CourseID = sc.CourseID
+        AND cs.AcademicPeriodID = ss.AcademicPeriodID
+    ORDER BY NEWID()
+) matched;
+
+SELECT
+    COUNT(*) AS TotalSelections,
+    COUNT(CourseSectionID) AS MatchedSections,
+    COUNT(*) - COUNT(CourseSectionID) AS UnmatchedSelections
+FROM tempStudentSectionAssignments;
+
+
+SELECT
+    ap.AcademicYear,
+    ap.SeasonID,
+    COUNT(*) AS TotalSelections,
+    COUNT(a.CourseSectionID) AS MatchedSections,
+    COUNT(*) - COUNT(a.CourseSectionID) AS UnmatchedSelections
+FROM tempStudentSectionAssignments a
+INNER JOIN AcademicPeriods ap
+    ON a.AcademicPeriodID = ap.AcademicPeriodID
+GROUP BY
+    ap.AcademicYear,
+    ap.SeasonID
+ORDER BY
+    ap.AcademicYear,
+    ap.SeasonID;
+
+
+SELECT
+    a.RequirementType,
+    COUNT(*) AS TotalSelections,
+    COUNT(a.CourseSectionID) AS Matched,
+    COUNT(*) - COUNT(a.CourseSectionID) AS Unmatched
+FROM tempStudentSectionAssignments a
+INNER JOIN AcademicPeriods ap
+    ON a.AcademicPeriodID = ap.AcademicPeriodID
+WHERE ap.AcademicYear < 2027
+GROUP BY a.RequirementType
+ORDER BY Unmatched DESC;
+
+
+
+SELECT
+    s.SubjectAbrev,
+    c.CourseNumber,
+    ap.AcademicYear,
+    ap.SeasonID,
+    COUNT(*) AS UnmatchedStudents
+FROM tempStudentSectionAssignments a
+INNER JOIN Courses c
+    ON a.CourseID = c.CourseID
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+INNER JOIN AcademicPeriods ap
+    ON a.AcademicPeriodID = ap.AcademicPeriodID
+WHERE a.CourseSectionID IS NULL
+    AND a.RequirementType = 'Required'
+    AND ap.AcademicYear < 2027
+GROUP BY
+    s.SubjectAbrev,
+    c.CourseNumber,
+    ap.AcademicYear,
+    ap.SeasonID
+ORDER BY
+    UnmatchedStudents DESC,
+    s.SubjectAbrev,
+    c.CourseNumber;
+
+DECLARE
+    @StudentID INT,
+    @SemesterNumber INT,
+    @AcademicPeriodID INT,
+    @OldCourseID INT,
+    @NewCourseID INT,
+    @NewSectionID INT,
+    @PoolType VARCHAR(50),
+    @Replaced INT = 0;
+
+DECLARE ReplaceElectives CURSOR LOCAL FAST_FORWARD FOR
+SELECT
+    a.StudentID,
+    a.SemesterNumber,
+    a.AcademicPeriodID,
+    a.CourseID,
+    COALESCE(sc.FilledFromPool, sc.RequirementType)
+FROM tempStudentSectionAssignments a
+INNER JOIN tempStudentCourseSelections sc
+    ON a.StudentID = sc.StudentID
+    AND a.SemesterNumber = sc.SemesterNumber
+    AND a.CourseID = sc.CourseID
+INNER JOIN AcademicPeriods ap
+    ON a.AcademicPeriodID = ap.AcademicPeriodID
+WHERE a.CourseSectionID IS NULL
+    AND ap.AcademicYear < 2027
+    AND a.RequirementType <> 'Required'
+ORDER BY a.StudentID, a.SemesterNumber;
+
+BEGIN TRY
+    BEGIN TRANSACTION;
+
+    OPEN ReplaceElectives;
+
+    FETCH NEXT FROM ReplaceElectives
+    INTO
+        @StudentID,
+        @SemesterNumber,
+        @AcademicPeriodID,
+        @OldCourseID,
+        @PoolType;
+
+    WHILE @@FETCH_STATUS = 0
+    BEGIN
+        SET @NewCourseID = NULL;
+        SET @NewSectionID = NULL;
+
+        -- Find a replacement offered that semester
+        SELECT TOP (1)
+            @NewCourseID = ep.CourseID,
+            @NewSectionID = cs.CourseSectionID
+        FROM tempElectivePool ep
+        INNER JOIN CourseSections cs
+            ON ep.CourseID = cs.CourseID
+        WHERE ep.ElectiveType = @PoolType
+            AND cs.AcademicPeriodID = @AcademicPeriodID
+
+            -- Do not repeat a course
+            AND NOT EXISTS (
+                SELECT 1
+                FROM tempStudentCourseSelections existing
+                WHERE existing.StudentID = @StudentID
+                    AND existing.CourseID = ep.CourseID
+            )
+        ORDER BY NEWID();
+
+        IF @NewCourseID IS NOT NULL
+        BEGIN
+            -- Update the original course selection
+            UPDATE tempStudentCourseSelections
+            SET CourseID = @NewCourseID
+            WHERE StudentID = @StudentID
+                AND SemesterNumber = @SemesterNumber
+                AND CourseID = @OldCourseID;
+
+            -- Update its matching section assignment
+            UPDATE tempStudentSectionAssignments
+            SET
+                CourseID = @NewCourseID,
+                CourseSectionID = @NewSectionID
+            WHERE StudentID = @StudentID
+                AND SemesterNumber = @SemesterNumber
+                AND CourseID = @OldCourseID;
+
+            SET @Replaced = @Replaced + 1;
+        END;
+
+        FETCH NEXT FROM ReplaceElectives
+        INTO
+            @StudentID,
+            @SemesterNumber,
+            @AcademicPeriodID,
+            @OldCourseID,
+            @PoolType;
+    END;
+
+    CLOSE ReplaceElectives;
+    DEALLOCATE ReplaceElectives;
+
+    COMMIT TRANSACTION;
+
+    SELECT @Replaced AS ReplacedElectives;
+END TRY
+BEGIN CATCH
+    IF @@TRANCOUNT > 0
+        ROLLBACK TRANSACTION;
+
+    IF CURSOR_STATUS('local', 'ReplaceElectives') >= 0
+        CLOSE ReplaceElectives;
+
+    IF CURSOR_STATUS('local', 'ReplaceElectives') >= -1
+        DEALLOCATE ReplaceElectives;
+
+    THROW;
+END CATCH;
+
+
+SELECT
+    COUNT(*) AS TotalSelections,
+    COUNT(CourseSectionID) AS MatchedSections,
+    COUNT(*) - COUNT(CourseSectionID) AS UnmatchedSelections
+FROM tempStudentSectionAssignments;
+
+
+SELECT
+    a.RequirementType,
+    COUNT(*) AS UnmatchedSelections
+FROM tempStudentSectionAssignments a
+INNER JOIN AcademicPeriods ap
+    ON a.AcademicPeriodID = ap.AcademicPeriodID
+WHERE a.CourseSectionID IS NULL
+    AND ap.AcademicYear < 2027
+GROUP BY a.RequirementType
+ORDER BY UnmatchedSelections DESC;
+
+
+SELECT
+    StudentID,
+    CourseID,
+    COUNT(*) AS TimesAssigned
+FROM tempStudentCourseSelections
+GROUP BY StudentID, CourseID
+HAVING COUNT(*) > 1;
+
+
+
+SELECT
+    a.CourseSectionID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    ap.AcademicYear,
+    ap.SeasonID,
+    COUNT(*) AS AssignedStudents
+FROM tempStudentSectionAssignments a
+INNER JOIN CourseSections cs
+    ON a.CourseSectionID = cs.CourseSectionID
+INNER JOIN Courses c
+    ON cs.CourseID = c.CourseID
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+INNER JOIN AcademicPeriods ap
+    ON cs.AcademicPeriodID = ap.AcademicPeriodID
+WHERE a.CourseSectionID IS NOT NULL
+GROUP BY
+    a.CourseSectionID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    ap.AcademicYear,
+    ap.SeasonID
+ORDER BY AssignedStudents DESC;
+
+
+SELECT
+    COLUMN_NAME,
+    DATA_TYPE
+FROM INFORMATION_SCHEMA.COLUMNS
+WHERE TABLE_NAME = 'CourseSections'
+ORDER BY ORDINAL_POSITION;
