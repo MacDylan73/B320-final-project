@@ -65555,3 +65555,13 @@ INSERT INTO CourseSectionMeetings(CourseSectionMeetingID,MeetingTypeID,DayID,Roo
 SET IDENTITY_INSERT CourseSectionMeetings OFF
 GO
 --------------------------------------------- End CourseSectionMeetings Insert ---------------------------------------------
+
+
+----------------------------------------------- HistoricalNames Insert -------------------------------------------------
+SET IDENTITY_INSERT HistoricalNames ON
+INSERT INTO HistoricalNames(HistoricalNameID,PersonID,HistoricFName,HistoricMInitial,HistoricLName,LastUsedAcademicPeriodID) VALUES (1,7,'Sasha','S.','Horne',37);
+INSERT INTO HistoricalNames(HistoricalNameID,PersonID,HistoricFName,HistoricMInitial,HistoricLName,LastUsedAcademicPeriodID) VALUES (2,245,'Emma','M.','Barnes',37);
+INSERT INTO HistoricalNames(HistoricalNameID,PersonID,HistoricFName,HistoricMInitial,HistoricLName,LastUsedAcademicPeriodID) VALUES (3,750,'Aaron','E.','Parker',38);
+SET IDENTITY_INSERT HistoricalNames OFF
+GO
+----------------------------------------------- End HistoricalNames Insert -------------------------------------------------

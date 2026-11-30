@@ -56,3 +56,5 @@ SELECT * FROM CourseSections
 SELECT * FROM SectionInstructors
 
 SELECT * FROM CourseSectionMeetings
+
+SELECT * FROM HistoricalNames

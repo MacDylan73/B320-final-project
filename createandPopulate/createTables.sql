@@ -18,6 +18,8 @@ DROP TABLE IF EXISTS EnrolledStudents
 GO
 DROP TABLE IF EXISTS PersonMajors
 GO
+DROP TABLE IF EXISTS HistoricalNames
+GO
 DROP TABLE IF EXISTS SemestersOnProbation
 GO
 DROP TABLE IF EXISTS CourseSections
@@ -519,6 +521,30 @@ CREATE TABLE EnrolledStudents (
 	CONSTRAINT FK_EnrolledStudents_Grades
 	FOREIGN KEY (StudentGradeID)
 	REFERENCES Grades(GradeID)
+)
+GO
+
+-- Create the HistoricalNames Table
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE HistoricalNames (
+	HistoricalNameID INT IDENTITY (1, 1) PRIMARY KEY NOT NULL,
+	PersonID INT NOT NULL,
+	HistoricFName	VARCHAR(100) NOT NULL,
+	HistoricMInitial VARCHAR(5),
+	HistoricLName	VARCHAR(100) NOT NULL,
+	LastUsedAcademicPeriodID INT NOT NULL,
+
+	-- HistoricalNames references Persons
+	CONSTRAINT FK_HistoricalNames_Persons
+	FOREIGN KEY (PersonID)
+	REFERENCES Persons(PersonID),
+	-- HistoricalNames references AcademicPeriods
+	CONSTRAINT FK_HistoricalNames_AcademicPeriods
+	FOREIGN KEY (LastUsedAcademicPeriodID)
+	REFERENCES AcademicPeriods(AcademicPeriodID)
 )
 GO
 
