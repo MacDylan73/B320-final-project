@@ -91,3 +91,8 @@ FROM SemestersOnProbation
 		ON AcademicPeriods.AcademicYear = transitionPeriods.AcademicYear 
 		AND AcademicPeriods.SeasonID = transitionPeriods.SeasonID
 
+
+SELECT * FROM CourseSections
+SELECT * FROM Students
+SELECT * FROM PersonMajors
+SELECT * FROM SemestersOnProbation
