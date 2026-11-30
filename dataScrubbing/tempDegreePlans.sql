@@ -1683,3 +1683,31 @@ CROSS APPLY ( -- this cross apply grabs a individual student and student's major
     ORDER BY majorStart.PeriodOrder DESC, p.PersonMajorID DESC
 ) pm
 WHERE sp.SemesterNumber <= 8;
+
+
+select *
+from tempStudentSemesters
+
+
+INSERT INTO tempStudentCourseSelections
+    (StudentID, SemesterNumber, CourseID, RequirementType)
+SELECT
+    ss.StudentID,
+    ss.SemesterNumber,
+    dp.CourseID,
+    'Required'
+FROM tempStudentSemesters ss
+INNER JOIN tempDegreePlans dp
+    ON ss.MajorID = dp.MajorID
+    AND ss.SemesterNumber = dp.SemesterNumber
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM tempStudentCourseSelections existing
+    WHERE existing.StudentID = ss.StudentID
+        AND existing.CourseID = dp.CourseID
+);
+
+select *
+from tempStudentCourseSelections
+
+-- BIG PROBLEM, I need to fix the major swappers 732, 743, 755. They need to take the earlier psych courses(b102 etc), but this does not account for that
