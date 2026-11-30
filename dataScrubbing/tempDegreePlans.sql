@@ -1059,13 +1059,13 @@ VALUES
 (496, 'Advanced Free Elective'),  -- CSCI B321
 (197, 'Advanced Free Elective'),  -- ISAT B207
 (875, 'Advanced Free Elective'),  -- ISAT B420
-(269, 'Advanced Free Elective'),  -- MATH B230
-(283, 'Advanced Free Elective'),  -- MATH B242
+(269, 'Advanced Free Elective'),  -- MATH B230 ------------------------ DROP 
+(283, 'Advanced Free Elective'),  -- MATH B242 ------------------------ DROP
 (783, 'Advanced Free Elective'),  -- MATH B401
 (868, 'Advanced Free Elective'),  -- MATH B419
 (883, 'Advanced Free Elective'),  -- MATH B421
 (1004, 'Advanced Free Elective'), -- MATH B452
-(281, 'Advanced Free Elective'); -- STAT B240
+(281, 'Advanced Free Elective'); -- STAT B240 ----------------------- DROP
 
 -- ISAT/CSCI/Free Elective ------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -1248,7 +1248,6 @@ INNER JOIN CourseSections cs
 WHERE ep.ElectiveType = 'Natural Science Lab'
     AND cs.AcademicPeriodID = 33 -- Fall 2024
 ORDER BY NEWID();
-
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 /* Sources for Randomization and Generating
 
@@ -1257,3 +1256,29 @@ https://learn.microsoft.com/en-us/sql/t-sql/functions/newid-transact-sql?view=sq
 https://learn.microsoft.com/en-us/sql/t-sql/functions/rand-transact-sql?view=sql-server-ver16
 
 https://learn.microsoft.com/en-us/sql/t-sql/functions/row-number-transact-sql?view=sql-server-ver17 */
+
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev = 'SOCY'
+    AND c.MinCredits = 3
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+HAVING COUNT(DISTINCT cs.CourseSectionID) > 0
+ORDER BY c.CourseNumber;
