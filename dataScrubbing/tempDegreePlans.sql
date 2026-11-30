@@ -1282,3 +1282,404 @@ GROUP BY
     c.PrereqCoreqDescription
 HAVING COUNT(DISTINCT cs.CourseSectionID) > 0
 ORDER BY c.CourseNumber;
+ -- 301, 303, 305, 309, 313, 315, 320, 323, 325, 340, 341, 349, 353, 355, 360 are the ones I choose
+
+ -- Sociology Cognate Electives
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+(373, 'SOCY Cognate'),  -- SOCY B301
+(397, 'SOCY Cognate'),  -- SOCY B303
+(406, 'SOCY Cognate'),  -- SOCY B305
+(416, 'SOCY Cognate'),  -- SOCY B309
+(452, 'SOCY Cognate'),  -- SOCY B313
+(462, 'SOCY Cognate'),  -- SOCY B315
+(492, 'SOCY Cognate'),  -- SOCY B320
+(511, 'SOCY Cognate'),  -- SOCY B323
+(521, 'SOCY Cognate'),  -- SOCY B325
+(570, 'SOCY Cognate'),  -- SOCY B340
+(577, 'SOCY Cognate'),  -- SOCY B341
+(592, 'SOCY Cognate'),  -- SOCY B349
+(617, 'SOCY Cognate'),  -- SOCY B353
+(625, 'SOCY Cognate'),  -- SOCY B355
+(640, 'SOCY Cognate');  -- SOCY B360
+
+
+
+
+
+SELECT
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription,
+    COUNT(DISTINCT cs.CourseSectionID) AS AvailableSections
+FROM Courses c
+INNER JOIN Subjects s
+    ON c.SubjectID = s.SubjectID
+LEFT JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
+WHERE s.SubjectAbrev = 'COMM'
+    AND c.MinCredits = 3
+GROUP BY
+    c.CourseID,
+    s.SubjectAbrev,
+    c.CourseNumber,
+    c.MinCredits,
+    c.PrereqCoreqDescription
+HAVING COUNT(DISTINCT cs.CourseSectionID) > 0
+ORDER BY c.CourseNumber;
+
+-- 305, 306, 307, 308, 325, 342, 345, 350, 390, 398, 400 , 402, 450 is what I chose with next to no prereqs
+
+-- Communication Studies Cognate
+INSERT INTO tempElectivePool (CourseID, ElectiveType)
+VALUES
+    (401, 'COMM Cognate'),  -- COMM B305
+    (407, 'COMM Cognate'),  -- COMM B306
+    (409, 'COMM Cognate'),  -- COMM B307
+    (412, 'COMM Cognate'),  -- COMM B308
+    (517, 'COMM Cognate'),  -- COMM B325
+    (579, 'COMM Cognate'),  -- COMM B342
+    (586, 'COMM Cognate'),  -- COMM B345
+    (594, 'COMM Cognate'),  -- COMM B350
+    (709, 'COMM Cognate'),  -- COMM B390
+    (731, 'COMM Cognate'),  -- COMM B398
+    (767, 'COMM Cognate'),  -- COMM B400
+    (790, 'COMM Cognate'),  -- COMM B402
+    (985, 'COMM Cognate');  -- COMM B450
+
+
+----------------------------------------------------------------- POOLS ARE DONE -----------------------------------------------------------------------------------------------------------
+
+-- Now we need to fix requirements, since I used the degree plan originally, we gotta change it to the requirement of the bulletin.
+
+SELECT *
+from tempElectiveRequirements
+WHERE MajorID = 2
+
+select *
+from Majors
+
+-- ISAT degree plan does not cover:
+-- Speech
+-- Liberal Arts
+-- Foreign Languages
+-- Global Citizenship and Multicultural Understanding
+-- REACH act
+
+select *
+from tempElectivePool
+inner join courses
+on tempElectivePool.CourseID = courses.CourseID
+
+-- ISAT General Education Requirements (MajorID = 2)
+
+-- Remove generic General Education slots
+DELETE FROM tempElectiveRequirements
+WHERE MajorID = 2
+    AND ElectiveType = 'General Education';
+
+-- Replace one flexible semester 8 slot
+DELETE FROM tempElectiveRequirements
+WHERE MajorID = 2
+    AND SemesterNumber = 8
+    AND ElectiveType = 'GE or ISAT/CSCI/Free';
+
+-- Insert specific requirements
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+    (2, 1, 'History', 1),
+    (2, 1, 'Foreign Language I', 1),
+    (2, 2, 'Foreign Language II', 1),
+    (2, 3, 'Fine Arts', 1),
+    (2, 5, 'Speech', 1),
+    (2, 6, 'Social/Behavioral Sciences', 1),
+    (2, 7, 'Liberal Arts', 1),
+    (2, 8, 'Liberal Arts', 1);
+
+SELECT *
+from tempElectiveRequirements
+WHERE MajorID = 1
+
+-- CSCI degree plan does not cover:
+-- Speech
+-- Liberal Arts
+-- Foreign Languages
+-- Global Citizenship and Multicultural Understanding
+-- REACH act
+
+
+-- Computational Science General Education (MajorID = 1)
+
+DELETE FROM tempElectiveRequirements
+WHERE MajorID = 1
+    AND ElectiveType = 'General Education';
+
+DELETE FROM tempElectiveRequirements
+WHERE MajorID = 1
+    AND SemesterNumber = 8
+    AND ElectiveType = 'GE or Free Elective';
+
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+(1, 1, 'History', 1),
+(1, 1, 'Foreign Language I', 1),
+
+(1, 2, 'Foreign Language II', 1),
+(1, 2, 'Fine Arts', 1),
+
+(1, 3, 'Speech', 1),
+
+(1, 5, 'Social/Behavioral Sciences', 1),
+
+(1, 7, 'Liberal Arts', 1),
+
+(1, 8, 'Liberal Arts', 1);
+
+SELECT
+    SemesterNumber,
+    ElectiveType,
+    NumberRequired
+FROM tempElectiveRequirements
+WHERE MajorID = 1
+ORDER BY SemesterNumber, ElectiveType;
+
+
+SELECT *
+from tempElectiveRequirements
+WHERE MajorID = 3
+
+
+-- Mathematics General Education Requirements (MajorID = 3)
+
+DELETE FROM tempElectiveRequirements
+WHERE MajorID = 3
+    AND ElectiveType = 'General Education';
+
+INSERT INTO tempElectiveRequirements
+    (MajorID, SemesterNumber, ElectiveType, NumberRequired)
+VALUES
+    (3, 1, 'History', 1),
+    (3, 1, 'Foreign Language I', 1),
+
+    (3, 2, 'Foreign Language II', 1),
+    (3, 2, 'Fine Arts', 1),
+
+    (3, 3, 'Speech', 1),
+
+    (3, 4, 'Social/Behavioral Sciences', 1),
+    (3, 4, 'Liberal Arts', 1),
+
+    (3, 5, 'Liberal Arts', 1),
+    (3, 5, 'Free Elective', 1),
+
+    (3, 6, 'Free Elective', 1);
+
+SELECT
+    SemesterNumber,
+    ElectiveType,
+    NumberRequired
+FROM tempElectiveRequirements
+WHERE MajorID = 3
+ORDER BY SemesterNumber, ElectiveType;
+
+
+SELECT *
+from tempElectiveRequirements
+WHERE MajorID = 4
+
+-- Psychology General Education adjustments (MajorID = 4)
+
+-- Separate History and Fine Arts
+UPDATE tempElectiveRequirements
+SET ElectiveType = 'History'
+WHERE MajorID = 4
+    AND SemesterNumber = 2
+    AND ElectiveType = 'Fine Arts or History';
+
+UPDATE tempElectiveRequirements
+SET ElectiveType = 'Fine Arts'
+WHERE MajorID = 4
+    AND SemesterNumber = 3
+    AND ElectiveType = 'Fine Arts or History';
+
+-- PSYC B101 already fulfills 3 Liberal Arts elective credits.
+-- Keep one additional Liberal Arts course.
+-- Make the other two slots flexible.
+UPDATE tempElectiveRequirements
+SET ElectiveType = 'Free Elective'
+WHERE MajorID = 4
+    AND SemesterNumber IN (5, 6)
+    AND ElectiveType = 'Liberal Arts';
+
+-- Explicit Global Citizenship requirement
+UPDATE tempElectiveRequirements
+SET ElectiveType = 'Global Citizenship'
+WHERE MajorID = 4
+    AND SemesterNumber = 4
+    AND ElectiveType = 'Global Citizenship or PSYC B380';
+
+
+    SELECT
+    SemesterNumber,
+    ElectiveType,
+    NumberRequired
+FROM tempElectiveRequirements
+WHERE MajorID = 4
+ORDER BY SemesterNumber, ElectiveType;
+
+-- REACH Act is very annoying, when we start enrolling if they are taking B111 REACH gets satisfied
+-- if they arent, then we need to use a Free Elective slot to assign a reach-approved course.
+----------------------------------------------------------------------------------------------------------------------
+
+-- we need to verify that every required elective category has available courses
+-- so when we match them we are able to
+WITH RequirementCounts AS (
+    SELECT
+        MajorID,
+        ElectiveType,
+        SUM(NumberRequired) AS NumberRequired
+    FROM tempElectiveRequirements
+    GROUP BY MajorID, ElectiveType
+), -- Adds the number required of each elective type via the bulletin
+PoolCounts AS (
+    SELECT
+        ElectiveType,
+        COUNT(DISTINCT CourseID) AS AvailableCourses
+    FROM tempElectivePool
+    GROUP BY ElectiveType
+) -- Gets the count of the number of available courses in that elective type
+SELECT
+    r.MajorID,
+    r.ElectiveType,
+    r.NumberRequired,
+    ISNULL(p.AvailableCourses, 0) AS AvailableCourses -- this ISNULL is for the psych courses that are "subject cognate"
+FROM RequirementCounts r
+LEFT JOIN PoolCounts p
+    ON r.ElectiveType = p.ElectiveType
+ORDER BY
+    r.MajorID,
+    r.ElectiveType;
+
+-- Psych has 0 for available courses because I labeled them as "Subject Cognate", we need to handle those individually
+
+
+-- Enrollment staging table
+
+DROP TABLE IF EXISTS tempStudentCourseSelections;
+GO
+
+CREATE TABLE tempStudentCourseSelections (
+    StudentID INT NOT NULL,
+    SemesterNumber INT NOT NULL,
+    CourseID INT NOT NULL,
+    RequirementType VARCHAR(50) NOT NULL,
+
+    PRIMARY KEY (StudentID, SemesterNumber, CourseID)
+);
+GO
+
+
+-- The problem here is that the tempDegreePlans tells us which class should be taken in each semester, but since we have various years of students(first, second, third) you have to
+-- map each student to the academic period they take/took the class, I think we need another table here for that. We can probably do something different, but another table organizes it nicely.
+
+DROP TABLE IF EXISTS tempStudentSemesters;
+GO
+
+CREATE TABLE tempStudentSemesters (
+    StudentID INT NOT NULL,
+    AcademicPeriodID INT NOT NULL,
+    SemesterNumber INT NOT NULL,
+    MajorID INT NOT NULL,
+
+    PRIMARY KEY (StudentID, AcademicPeriodID)
+);
+GO
+
+
+select *
+from SeasonKeys
+
+
+SELECT
+    AcademicPeriodID,
+    AcademicYear,
+    SeasonID
+FROM AcademicPeriods
+ORDER BY
+    AcademicYear,
+    CASE SeasonID
+        WHEN 1 THEN 1  -- Spring
+        WHEN 5 THEN 2  -- Summer
+        WHEN 8 THEN 3  -- Fall
+    END;
+-- This gives us the correct chronological ordering starting at fall 2013 and in order to 2027, fall -> spring -> summer
+
+WITH OrderedPeriods AS (
+    SELECT
+        AcademicPeriodID,
+        AcademicYear,
+        SeasonID,
+        AcademicYear * 10 +
+            CASE SeasonID
+                WHEN 1 THEN 1  -- Spring
+                WHEN 5 THEN 2  -- Summer
+                WHEN 8 THEN 3  -- Fall
+            END AS PeriodOrder -- creates a number called PeriodOrder that makes it explicit which order the academic period occurs
+                               -- this number is the year * 10 + the corresponding season key
+                               -- we do not use a primary key here, because academicperiodid is not in chronological order, but period order is.
+    FROM AcademicPeriods
+),
+StudentPeriods AS (
+    SELECT
+        s.PersonID AS StudentID,
+        ap.AcademicPeriodID,
+        ap.PeriodOrder,
+        ROW_NUMBER() OVER (
+            PARTITION BY s.PersonID -- This is numbering in sequential order from the first semester the
+                                    -- student has enrolled in, this is EXTREMELY useful to find
+                                    -- the corresponding semester they should take the class in
+                                    -- via the degree plan.
+            ORDER BY ap.PeriodOrder
+        ) AS SemesterNumber
+    FROM Students s
+    INNER JOIN OrderedPeriods startAP
+        ON s.StartAcademicPeriodID = startAP.AcademicPeriodID -- Matches the start academicperiodid in students to the corresponding academicperiod with the unique chronological PeriodOrder identifier
+    LEFT JOIN OrderedPeriods endAP                            --  Matches the end academicperiodid in students to the corresponding academicperiod with the unique chronological PeriodOrder identifier
+        ON s.EndAcademicPeriodID = endAP.AcademicPeriodID
+    INNER JOIN OrderedPeriods ap
+        ON ap.PeriodOrder >= startAP.PeriodOrder
+        AND (
+            endAP.AcademicPeriodID IS NULL
+            OR ap.PeriodOrder <= endAP.PeriodOrder
+        )
+    WHERE ap.SeasonID IN (1, 8)
+)
+INSERT INTO tempStudentSemesters
+    (StudentID, AcademicPeriodID, SemesterNumber, MajorID)
+SELECT
+    sp.StudentID,
+    sp.AcademicPeriodID,
+    sp.SemesterNumber,
+    pm.MajorID
+FROM StudentPeriods sp
+CROSS APPLY (
+    SELECT TOP (1)
+        p.MajorID
+    FROM PersonMajors p
+    INNER JOIN OrderedPeriods majorStart
+        ON p.StartAcademicPeriodID = majorStart.AcademicPeriodID
+    LEFT JOIN OrderedPeriods majorEnd
+        ON p.EndAcademicPeriodID = majorEnd.AcademicPeriodID
+    WHERE p.PersonID = sp.StudentID
+        AND majorStart.PeriodOrder <= sp.PeriodOrder
+        AND (
+            majorEnd.AcademicPeriodID IS NULL
+            OR majorEnd.PeriodOrder >= sp.PeriodOrder
+        )
+    ORDER BY majorStart.PeriodOrder DESC, p.PersonMajorID DESC
+) pm
+WHERE sp.SemesterNumber <= 8;
