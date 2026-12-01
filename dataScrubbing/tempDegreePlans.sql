@@ -1,3 +1,11 @@
+/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
+	Script Name:	tempDegreePlans.sql
+	Purpose:	    Mock students 
+	Created On:	    11/28/2026
+	Course:		    B320 Database Management Systems I - Final Project
+	Authors:	    Dylan Folscroft, Martin Madrid
+* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+
 DROP TABLE IF EXISTS tempDegreePlans;
 GO
 
@@ -29,7 +37,7 @@ ORDER BY SubjectAbrev, CourseNumber
 
 select *
 from majors
-
+SELECT * FROM tempDegreePlans
 
 INSERT INTO tempDegreePlans(MajorID, SemesterNumber, CourseID)
 VALUES 

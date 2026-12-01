@@ -58,3 +58,7 @@ SELECT * FROM SectionInstructors
 SELECT * FROM CourseSectionMeetings
 
 SELECT * FROM HistoricalNames
+
+SELECT * FROM EnrolledStudents
+
+SELECT * FROM ConfigSettings

@@ -36,6 +36,8 @@ DROP TABLE IF EXISTS Rooms
 GO
 DROP TABLE IF EXISTS Buildings
 GO
+DROP TABLE IF EXISTS ConfigSettings
+GO
 DROP TABLE IF EXISTS AcademicPeriods
 GO
 DROP TABLE IF EXISTS Departments
@@ -304,6 +306,38 @@ CREATE TABLE AcademicPeriods (
 	REFERENCES SeasonKeys(SeasonID)
 )
 GO
+
+-- Create the ConfigSettings Table
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE TABLE ConfigSettings (
+	ConfigSettingID INT PRIMARY KEY NOT NULL,
+	CurrentAcademicPeriodID INT NOT NULL,
+	FullTimeCreditMinimum INT NOT NULL,
+	MaxCreditLoadPerSemester INT NOT NULL,
+	AcademicProbationGPAThreshold DECIMAL(3,2) NOT NULL,
+	ChancellorsHonorListMinimumGPA DECIMAL(3,2) NOT NULL,
+	PresidentsHonorListMinimumGPA DECIMAL(3,2) NOT NULL,
+	CumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
+	MagnaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
+	SummaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
+	FreshmanCreditHoursMax INT NOT NULL,
+	SophmoreCreditHoursMax INT NOT NULL,
+	JuniorCreditHoursMax INT NOT NULL,
+	GraduationCreditsRequirement INT NOT NULL,
+
+	-- Only one settings row may ever exist
+	CONSTRAINT CH_ConfigSettingID_ConfigSettings
+	CHECK (ConfigSettingID = 1),
+	-- ConfigSettings references AcademicPeriods
+	CONSTRAINT FK_ConfigSettings_AcademicPeriods
+	FOREIGN KEY (CurrentAcademicPeriodID)
+	REFERENCES AcademicPeriods(AcademicPeriodID)
+)
+GO
+
 -- Create Students Table
 SET ANSI_NULLS ON
 GO

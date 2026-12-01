@@ -65565,3 +65565,9 @@ INSERT INTO HistoricalNames(HistoricalNameID,PersonID,HistoricFName,HistoricMIni
 SET IDENTITY_INSERT HistoricalNames OFF
 GO
 ----------------------------------------------- End HistoricalNames Insert -------------------------------------------------
+
+
+----------------------------------------------- ConfigSettings Insert -------------------------------------------------
+INSERT INTO ConfigSettings(ConfigSettingID,CurrentAcademicPeriodID,FullTimeCreditMinimum,MaxCreditLoadPerSemester,AcademicProbationGPAThreshold,ChancellorsHonorListMinimumGPA,PresidentsHonorListMinimumGPA,CumLaudeMinimumGPA,MagnaCumLaudeMinimumGPA,SummaCumLaudeMinimumGPA,FreshmanCreditHoursMax,SophmoreCreditHoursMax,JuniorCreditHoursMax,GraduationCreditsRequirement) VALUES (1,40,12,18,2.00,3.50,4.00,3.50,3.75,3.95,29,59,89,120);
+GO
+----------------------------------------------- End ConfigSettings Insert -------------------------------------------------
