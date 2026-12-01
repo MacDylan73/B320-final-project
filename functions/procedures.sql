@@ -311,7 +311,7 @@ AS BEGIN
          Req4Type, Req4Value, Req5Type, Req5Value)
     VALUES
         -- First Year - Fall:   ISAT B102, MATH B115, ENGL B101, History, Foreign Language I
-        (2, 1, 'COURSE', 41,   'COURSE', 102,  'COURSE', 13,  'POOL', 9,   'COURSE', @Lang1),
+        (2, 1, 'COURSE', 41,   'COURSE', 102,  'COURSE', 13,  'POOL', 21,   'COURSE', @Lang1),
         -- First Year - Spring: ISAT B104, MATH B141, ISAT B150, ENGL B102, Foreign Language II
         (2, 2, 'COURSE', 53,   'COURSE', 123,  'COURSE', 135, 'COURSE', 37, 'COURSE', @Lang2),
         -- Second Year - Fall:  ISAT B145, ISAT B201, ISAT B211, Natural Science Lab, Fine Arts
@@ -324,7 +324,7 @@ AS BEGIN
         --                      Social/Behavioral Sciences, ISAT/CSCI/Free Elective
         (2, 6, 'COURSE', 500,  'COURSE', 858,  'COURSE', 308, 'POOL', 17,  'POOL', 10),
         -- Fourth Year - Fall:  ISAT B401, ISAT B437, Liberal Arts, ISAT/CSCI/Free Elective
-        (2, 7, 'COURSE', 782,  'COURSE', 950,  'POOL', 11,    'POOL', 10,  NULL, NULL),
+        (2, 7, 'COURSE', 782,  'COURSE', 950,  'POOL', 11,    'POOL', 21,  NULL, NULL),
         -- Fourth Year - Spring: ISAT B470, ISAT B499, Liberal Arts, ISAT/CSCI/Free Elective x2
         (2, 8, 'COURSE', 1048, 'COURSE', 1132, 'POOL', 11,    'POOL', 10,  'POOL', 10);
     
@@ -462,11 +462,11 @@ AS BEGIN
          Req4Type, Req4Value, Req5Type, Req5Value)
     VALUES
         -- First Year - Fall:   CSCI B104, MATH B115, ENGL B101, History, Foreign Language I
-        (1, 1, 'COURSE', 52,   'COURSE', 102,  'COURSE', 13,  'POOL', 9,     'COURSE', @Lang1),
+        (1, 1, 'COURSE', 52,   'COURSE', 102,  'COURSE', 13,  'POOL', 21,     'COURSE', @Lang1),
         -- First Year - Spring: CSCI B150, MATH B141, ENGL B102, Foreign Language II, Fine Arts
         (1, 2, 'COURSE', 134,  'COURSE', 123,  'COURSE', 37,  'COURSE', @Lang2,     'POOL', 4),
         -- Second Year - Fall:  CSCI B145, MATH B142, CSCI B102, Speech
-        (1, 3, 'COURSE', 126,  'COURSE', 124,  'COURSE', 36,  'POOL', 19,    NULL, NULL),
+        (1, 3, 'COURSE', 126,  'COURSE', 124,  'COURSE', 36,  'POOL', 19,    'POOL',21),
         -- Second Year - Spring: CSCI B146, MATH B240, CSCI B240, CSCI B280
         (1, 4, 'COURSE', 129,  'COURSE', 280,  'COURSE', 277, 'COURSE', 321, NULL, NULL),
         -- Third Year - Fall:   CSCI B350, CSCI B320, STAT B340, Natural Science Lab, Social/Behavioral Sciences
@@ -623,7 +623,7 @@ AS BEGIN
          Req4Type, Req4Value, Req5Type, Req5Value)
     VALUES
         -- First Year - Fall:    ENGL B101, MATH B115, CSCI B104, History, Foreign Language I
-        (3, 1, 'COURSE', 13,   'COURSE', 102,  'COURSE', 52,  'POOL', 9,       'COURSE', @Lang1),
+        (3, 1, 'COURSE', 13,   'COURSE', 102,  'COURSE', 52,  'POOL', 21,       'COURSE', @Lang1),
         -- First Year - Spring:  ENGL B102, MATH B141, MATH B174, Foreign Language II, Fine Arts
         (3, 2, 'COURSE', 37,   'COURSE', 123,  'COURSE', 142, 'COURSE', @Lang2, 'POOL', 4),
         -- Second Year - Fall:   MATH B142, PHYS B211, PHYS B211L, MATH B230, Speech
@@ -635,7 +635,7 @@ AS BEGIN
         -- Third Year - Spring:  MATH B410, MATH B450, Upper-Level MATH, Natural Science, Free Elective
         (3, 6, 'COURSE', 834,  'COURSE', 992,  'POOL', 20,    'POOL', 12,       'POOL', 7),
         -- Fourth Year - Fall:   MATH B411, Upper-Level MATH, Free Elective x3
-        (3, 7, 'COURSE', 843,  'POOL', 20,     'POOL', 7,     'POOL', 7,        'POOL', 7),
+        (3, 7, 'COURSE', 843,  'POOL', 20,     'POOL', 21,     'POOL', 7,        'POOL', 7),
         -- Fourth Year - Spring: MATH B480, Upper-Level MATH, Free Elective x3
         (3, 8, 'COURSE', 1076, 'POOL', 20,     'POOL', 7,     'POOL', 7,        'POOL', 7);
     
