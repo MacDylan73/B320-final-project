@@ -111,31 +111,19 @@ VALUES
     (7, 107),   -- BIOL B120
     (7, 151),   -- BIOL B200
     (7, 121),   -- COMM B140
-    (7, 163),   -- CSCI B201
-    (7, 181),   -- CSCI B202
-    (7, 215),   -- CSCI B211
     (7, 293),   -- CSCI B250
     (7, 301),   -- CSCI B255
-    (7, 496),   -- CSCI B321
     (7, 143),   -- ENGL B180
     (7, 109),   -- GEOG B121
     (7, 17),    -- HIST B101
     (7, 40),    -- HIST B102
-    (7, 84),    -- HIST B111
     (7, 95),    -- HIST B112
     (7, 101),   -- HIST B115
-    (7, 103),   -- HIST B116
-    (7, 197),   -- ISAT B207
     (7, 471),   -- ISAT B317
-    (7, 474),   -- ISAT B318
-    (7, 875),   -- ISAT B420
     (7, 269),   -- MATH B230
     (7, 283),   -- MATH B242
-    (7, 783),   -- MATH B401
     (7, 868),   -- MATH B419
     (7, 883),   -- MATH B421
-    (7, 909),   -- MATH B427
-    (7, 1004),  -- MATH B452
     (7, 1014),  -- MATH B460
     (7, 45),    -- PHIL B102
     (7, 76),    -- PHIL B110
@@ -151,7 +139,6 @@ VALUES
     (7, 259),   -- PSYC B224
     (7, 265),   -- PSYC B229
     (7, 27),    -- SOCY B101
-    (7, 281),   -- STAT B240
     -- 8 Global Citizenship
     (8, 32),    -- ANTH B102
     (8, 109),   -- GEOG B121
@@ -188,7 +175,6 @@ VALUES
     (11, 109),  -- GEOG B121
     (11, 17),   -- HIST B101
     (11, 40),   -- HIST B102
-    (11, 84),   -- HIST B111
     (11, 95),   -- HIST B112
     (11, 101),  -- HIST B115
     (11, 45),   -- PHIL B102
@@ -778,7 +764,7 @@ AS BEGIN
         WHEN 1 THEN 18 
         ELSE 3 END  
 
-    -- PSYCH (MajorID 2)
+    -- PSYCH (MajorID 4)
     INSERT INTO tempDegreePlanTemplate
         (MajorID, SemesterNumber,
          Req1Type, Req1Value, Req2Type, Req2Value, Req3Type, Req3Value,
@@ -796,8 +782,8 @@ AS BEGIN
         (4, 5, 'COURSE', 384,  'POOL', 11,  'POOL', 17, 'POOL', @CogPoolID,  'POOL', @CogPoolID),
         -- Third Year - Spring: PSYCH B361, PSYCH Elective 400+, Liberal Arts, Cognate, Cognate
         (4, 6, 'COURSE', 642,  'POOL', 15,  'POOL', 11, 'POOL', @CogPoolID,  'POOL', @CogPoolID),
-        -- Fourth Year - Fall:  PSYCH B494, PSYCH Elective 400+, Free Elective, Free Elective, Free Elective
-        (4, 7, 'COURSE', 1104,  'POOL', 15,  'POOL', 7,    'POOL', 7,  'POOL', 14),
+        -- Fourth Year - Fall:  PSYCH B494, PSYCH Elective 400+, PSYCH B331, Free Elective, Free Elective
+        (4, 7, 'COURSE', 1104,  'POOL', 15,  'COURSE', 549,    'COURSE',85,  'POOL', 14),
         -- Fourth Year - Spring: Only electives
         (4, 8, 'POOL', 7, 'POOL', 15, 'POOL', 14,    'POOL', 15,  'POOL', 7);
     
@@ -1176,6 +1162,13 @@ BEGIN
             @MajorID = @MajorID
     ELSE IF @MajorID = 3
         EXEC CreateMATHStudent
+            @PersonFName = @FName,
+            @PersonMInitial = @MInit,
+            @PersonLName = @LName,
+	        @AcademicPeriodCounter = @StartAcademicPeriod,
+            @MajorID = @MajorID
+    ELSE IF @MajorID = 4
+        EXEC CreatePSYCHStudent
             @PersonFName = @FName,
             @PersonMInitial = @MInit,
             @PersonLName = @LName,

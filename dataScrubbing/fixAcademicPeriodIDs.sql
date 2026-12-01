@@ -8,7 +8,6 @@
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
-
 DROP TABLE IF EXISTS transitionPeriods;
 GO
 CREATE TABLE transitionPeriods (

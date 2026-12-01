@@ -647,4 +647,26 @@ GO
 */
 
 
+-- Persons Update Trigger
+CREATE TRIGGER UpdateNameTrigger
+ON Persons
+AFTER UPDATE 
+AS
+BEGIN
+	SET NOCOUNT ON;
 
+	INSERT INTO HistoricalNames (PersonID, HistoricFName, HistoricMInitial, HistoricLName, LastUsedAcademicPeriodID)
+	SELECT	d.PersonID,
+			d.PersonFName,
+			d.PersonMInitial,
+			d.PersonLName,
+			CurrentAcademicPeriodID
+	FROM DELETED d
+		CROSS JOIN ConfigSettings
+		CROSS JOIN INSERTED i
+	WHERE	((d.PersonID = i.PersonID) AND
+			((d.PersonFName != i.PersonFName) OR
+			(d.PersonMInitial != i.PersonMInitial) OR
+			(d.PersonLName != i.PersonLName)))
+END
+GO
