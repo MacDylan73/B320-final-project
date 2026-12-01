@@ -158,7 +158,6 @@ VALUES
     -- 9 History
     (9, 17),    -- HIST B101
     (9, 40),    -- HIST B102
-    (9, 84),    -- HIST B111
     (9, 95),    -- HIST B112
     (9, 101),   -- HIST B115
     (9, 103),   -- HIST B116
@@ -261,7 +260,10 @@ VALUES
     (20, 883),  -- MATH B421
     (20, 909),  -- MATH B427
     (20, 1004), -- MATH B452
-    (20, 1014); -- MATH B460
+    (20, 1014), -- MATH B460
+    -- 21 REACH and global ande HIST
+    (21, 103), -- HIST 116
+    (21, 84); -- HIST 111
 GO
 ------------------- End Elective Pool Tables (Needed by create students Procedures) ----------------------
 
@@ -992,7 +994,7 @@ CREATE PROCEDURE createStudent
     @MInit VARCHAR(5) = NULL,
     @LName VARCHAR(100),
     @StartAcademicPeriod INT,
-    @MajorID INT
+    @MajorID INT 
 AS
 BEGIN
     IF @MajorID = 1
