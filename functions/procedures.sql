@@ -191,7 +191,6 @@ VALUES
     (11, 84),   -- HIST B111
     (11, 95),   -- HIST B112
     (11, 101),  -- HIST B115
-    (11, 103),  -- HIST B116
     (11, 45),   -- PHIL B102
     (11, 76),   -- PHIL B110
     (11, 87),   -- PHIL B111
@@ -889,7 +888,9 @@ AS BEGIN
     -- Done inserting     
                
 END
+GO
 ---------------------------------------- END PSYCH Student Generator -------------------------------------------
+
 
 --------------------------------- Find Courses Procedure ----------------------------------------------------
 DROP PROCEDURE IF EXISTS FindCourse
