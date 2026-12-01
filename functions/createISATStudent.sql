@@ -48,7 +48,7 @@ AS BEGIN
          Req1Type, Req1Value, Req2Type, Req2Value, Req3Type, Req3Value,
          Req4Type, Req4Value, Req5Type, Req5Value)
     VALUES
-        -- First Year - Fall:   ISAT B102, MATH B115, ENGL B101, History, Foreign Language I
+        -- First Year - Fall:   ISAT B102, MATH B115, ENGL B101, History+reach or global, Foreign Language I
         (2, 1, 'COURSE', 41,   'COURSE', 102,  'COURSE', 13,  'POOL', 21,   'COURSE', @Lang1),
         -- First Year - Spring: ISAT B104, MATH B141, ISAT B150, ENGL B102, Foreign Language II
         (2, 2, 'COURSE', 53,   'COURSE', 123,  'COURSE', 135, 'COURSE', 37, 'COURSE', @Lang2),
