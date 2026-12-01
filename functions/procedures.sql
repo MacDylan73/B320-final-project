@@ -107,24 +107,15 @@ VALUES
     (7, 32),    -- ANTH B102
     (7, 55),    -- ARTH B105
     (7, 61),    -- ARTH B106
-    (7, 81),    -- ASTR B111
     (7, 107),   -- BIOL B120
     (7, 151),   -- BIOL B200
     (7, 121),   -- COMM B140
-    (7, 293),   -- CSCI B250
-    (7, 301),   -- CSCI B255
     (7, 143),   -- ENGL B180
     (7, 109),   -- GEOG B121
     (7, 17),    -- HIST B101
     (7, 40),    -- HIST B102
     (7, 95),    -- HIST B112
     (7, 101),   -- HIST B115
-    (7, 471),   -- ISAT B317
-    (7, 269),   -- MATH B230
-    (7, 283),   -- MATH B242
-    (7, 868),   -- MATH B419
-    (7, 883),   -- MATH B421
-    (7, 1014),  -- MATH B460
     (7, 45),    -- PHIL B102
     (7, 76),    -- PHIL B110
     (7, 87),    -- PHIL B111
@@ -184,7 +175,6 @@ VALUES
     (11, 27),   -- SOCY B101
     -- 12 Natural Science
     (12, 5),    -- ANTH B101
-    (12, 81),   -- ASTR B111
     (12, 107),  -- BIOL B120
     (12, 151),  -- BIOL B200
     (12, 24),   -- PHYS B101
@@ -192,8 +182,6 @@ VALUES
     (13, 9),    -- BIOL B101
     (13, 34),   -- BIOL B102
     (13, 71),   -- BIOL B110
-    (13, 68),   -- CHEM B109
-    (13, 82),   -- CHEM B111
     (13, 209),  -- MSCI B210
     -- 14 PSYC Elective 204+
     (14, 210),  -- PSYC B210
@@ -779,11 +767,11 @@ AS BEGIN
         -- Second Year - Spring: PSYCH STAT group, PSYCH B341, PSYCH Elective 200+, Liberal arts, Global/Reach
         (4, 4, 'POOL', 22,  'COURSE', 576,  'POOL', 14, 'POOL', 11, 'POOL', 21),
         -- Third Year - Fall:   PSYCH 302, PSYCH Elective 200+, Social Behavioral Group, Cognate, Cognate
-        (4, 5, 'COURSE', 384,  'POOL', 11,  'POOL', 17, 'POOL', @CogPoolID,  'POOL', @CogPoolID),
+        (4, 5, 'COURSE', 384,  'POOL', 14,  'POOL', 17, 'POOL', @CogPoolID,  'POOL', @CogPoolID),
         -- Third Year - Spring: PSYCH B361, PSYCH Elective 400+, Liberal Arts, Cognate, Cognate
         (4, 6, 'COURSE', 642,  'POOL', 15,  'POOL', 11, 'POOL', @CogPoolID,  'POOL', @CogPoolID),
         -- Fourth Year - Fall:  PSYCH B494, PSYCH Elective 400+, PSYCH B331, Free Elective, Free Elective
-        (4, 7, 'COURSE', 1104,  'POOL', 15,  'COURSE', 549,    'COURSE',85,  'POOL', 14),
+        (4, 7, 'COURSE', 1104,  'POOL', 15,  'COURSE', 549,    'POOL', 14,  'POOL', 14),
         -- Fourth Year - Spring: Only electives
         (4, 8, 'POOL', 7, 'POOL', 15, 'POOL', 14,    'POOL', 15,  'POOL', 7);
     
