@@ -10,6 +10,7 @@
 
 ------------------- Elective Pool Tables (Needed by create students procedures) ----------------------
 DROP TABLE IF EXISTS tempPoolCourses;
+GO
 DROP TABLE IF EXISTS tempPools;
 GO
 CREATE TABLE tempPools (
@@ -39,7 +40,8 @@ VALUES
     (17, 'Social/Behavioral Sciences'),
     (18, 'SOCY Cognate'),
     (19, 'Speech'),
-    (20, 'Upper-Level MATH');
+    (20, 'Upper-Level MATH'),
+    (21, 'REACH-HIST-Global');
 GO
 
 CREATE TABLE tempPoolCourses (
