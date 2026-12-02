@@ -380,43 +380,34 @@ ORDER BY StudentID, AcademicPeriodID;
 -------------------------------------------------------------------- GPA CALCULATION DONE ----------------------------------------------------------------------------------------
 
 
-select *
-from EnrolledStudents
-WHERE StudentID = 731
-ORDER BY StudentGradeID DESC
-
 SELECT
     es.StudentID,
     c.CourseID,
+    sub.SubjectAbrev,
     c.CourseNumber,
     cs.AcademicPeriodID,
-    subjects.subjectabrev,
-    Personmajors.MajorID
+    cs.CourseSectionID
 FROM EnrolledStudents es
-JOIN CourseSections cs
-    ON es.CourseSectionID = cs.CourseSectionID
+JOIN CourseSections oldcs
+    ON es.CourseSectionID = oldcs.CourseSectionID
 JOIN Courses c
-    ON cs.CourseID = c.CourseID
-INNER JOIN PersonMajors
-    ON es.studentid = personmajors.PersonID
-INNER JOIN Subjects
-ON c.subjectid = subjects.subjectid
+    ON oldcs.CourseID = c.CourseID
+JOIN Subjects sub
+    ON c.SubjectID = sub.SubjectID
+JOIN CourseSections cs
+    ON c.CourseID = cs.CourseID
 WHERE es.StudentGradeID = 7
-  AND es.StudentID IN (652, 722, 753, 792, 862, 731, 742, 754)
-ORDER BY cs.AcademicPeriodID;
+    AND es.StudentID IN (753, 754, 742)
+    AND cs.AcademicPeriodID > oldcs.AcademicPeriodID
+    AND cs.AcademicPeriodID <= CASE
+        WHEN es.StudentID IN (753, 754) THEN 35
+        WHEN es.StudentID = 742 THEN 38
+    END
+ORDER BY
+    es.StudentID,
+    c.CourseID,
+    cs.AcademicPeriodID;
 
 
-
-
-SELECT TOP 1
-    652,
-    cs.CourseSectionID,
-    3, -- B grade
-    3, -- Credit hours
-    0
-FROM CourseSections cs
-WHERE cs.CourseID = 52
-    AND cs.AcademicPeriodID = 40
-ORDER BY cs.CourseSectionID;
 
 
