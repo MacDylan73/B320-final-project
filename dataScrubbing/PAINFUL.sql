@@ -368,8 +368,51 @@ SELECT * FROM tempDegreePlanTemplate
 SELECT * FROM courseSections WHERE CourseSectionID = 2342
 
 
+-------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+/*
 
 
+AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
+
+                    copy paste into all
+
+*/
+
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------------
+-- v2
 DROP PROCEDURE IF EXISTS FindCourse
 GO
 CREATE PROCEDURE FindCourse
@@ -385,9 +428,30 @@ BEGIN
             FROM CourseSections 
             WHERE CourseSections.CourseID = tempDegreePlanTemplate.Req1Value 
                 AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
             ORDER BY NEWID())
         WHERE Req1Type = 'COURSE' AND Req1Section IS NULL
             AND SemesterNumber = @SemesterNumber
+            
+
+            
         -- Pool
         UPDATE tempDegreePlanTemplate 
         SET Req1Section = (
@@ -397,6 +461,24 @@ BEGIN
                     ON CourseSections.CourseID = tempPoolCourses.CourseID
             WHERE tempPoolCourses.PoolID = tempDegreePlanTemplate.Req1Value
                   AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                  AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
                   AND CourseSections.CourseID NOT IN (
                                     SELECT CourseID
                                     FROM tempDegreePlanTemplate
@@ -434,6 +516,24 @@ BEGIN
             FROM CourseSections 
             WHERE CourseSections.CourseID = tempDegreePlanTemplate.Req2Value 
                 AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
             ORDER BY NEWID())
         WHERE Req2Type = 'COURSE' AND Req2Section IS NULL
             AND SemesterNumber = @SemesterNumber
@@ -446,6 +546,24 @@ BEGIN
                     ON CourseSections.CourseID = tempPoolCourses.CourseID
             WHERE tempPoolCourses.PoolID = tempDegreePlanTemplate.Req2Value
                   AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                  AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
                   AND CourseSections.CourseID NOT IN (
                                     SELECT CourseID
                                     FROM tempDegreePlanTemplate
@@ -483,6 +601,24 @@ BEGIN
             FROM CourseSections 
             WHERE CourseSections.CourseID = tempDegreePlanTemplate.Req3Value 
                 AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
             ORDER BY NEWID())
         WHERE Req3Type = 'COURSE' AND Req3Section IS NULL
             AND SemesterNumber = @SemesterNumber
@@ -495,6 +631,24 @@ BEGIN
                     ON CourseSections.CourseID = tempPoolCourses.CourseID
             WHERE tempPoolCourses.PoolID = tempDegreePlanTemplate.Req3Value
                   AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                  AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
                   AND CourseSections.CourseID NOT IN (
                                     SELECT CourseID
                                     FROM tempDegreePlanTemplate
@@ -532,6 +686,24 @@ BEGIN
             FROM CourseSections 
             WHERE CourseSections.CourseID = tempDegreePlanTemplate.Req4Value 
                 AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
             ORDER BY NEWID())
         WHERE Req4Type = 'COURSE' AND Req4Section IS NULL
             AND SemesterNumber = @SemesterNumber
@@ -544,6 +716,24 @@ BEGIN
                     ON CourseSections.CourseID = tempPoolCourses.CourseID
             WHERE tempPoolCourses.PoolID = tempDegreePlanTemplate.Req4Value
                   AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                  AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
                   AND CourseSections.CourseID NOT IN (
                                     SELECT CourseID
                                     FROM tempDegreePlanTemplate
@@ -581,6 +771,24 @@ BEGIN
             FROM CourseSections 
             WHERE CourseSections.CourseID = tempDegreePlanTemplate.Req5Value 
                 AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
             ORDER BY NEWID())
         WHERE Req5Type = 'COURSE' AND Req5Section IS NULL
             AND SemesterNumber = @SemesterNumber
@@ -593,6 +801,24 @@ BEGIN
                     ON CourseSections.CourseID = tempPoolCourses.CourseID
             WHERE tempPoolCourses.PoolID = tempDegreePlanTemplate.Req5Value
                   AND CourseSections.AcademicPeriodID = @AcademicPeriodID
+                  AND NOT EXISTS (
+                SELECT *
+                FROM CourseSectionMeetings csm
+                    INNER JOIN CourseSectionMeetings csm2
+                        ON csm.DayID = csm2.DayID
+                        AND csm.MeetingTypeiD = csm2.MeetingTypeID
+                        AND csm.MeetingStartTime < csm2.MeetingEndTime -- meetings times collide
+                        AND csm.MeetingEndTime > csm2.MeetingStartTime
+                    INNER JOIN CourseSections cs2
+                        ON cs2.CourseSectionID = csm2.CourseSectionID
+                    INNER JOIN tempDegreePlanTemplate t
+                        ON cs2.CourseSectionID = t.Req1Section 
+                        OR cs2.CourseSectionID = t.Req2Section
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req4Section
+                        OR cs2.CourseSectionID = t.Req5Section
+                WHERE csm.CourseSectionID = CourseSections.CourseSectionID
+                    AND cs2.AcademicPeriodID = @AcademicPeriodID)
                   AND CourseSections.CourseID NOT IN (
                                     SELECT CourseID
                                     FROM tempDegreePlanTemplate
@@ -660,3 +886,4 @@ SELECT *
                     (SELECT 4)
             END
 */
+

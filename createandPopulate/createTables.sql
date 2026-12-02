@@ -650,9 +650,10 @@ GO
 -- Persons Update Trigger
 CREATE TRIGGER UpdateNameTrigger
 ON Persons
-AFTER UPDATE 
+AFTER UPDATE
 AS
 BEGIN
+	-- Stops from sending the ___ rows affected
 	SET NOCOUNT ON;
 
 	INSERT INTO HistoricalNames (PersonID, HistoricFName, HistoricMInitial, HistoricLName, LastUsedAcademicPeriodID)
@@ -662,11 +663,12 @@ BEGIN
 			d.PersonLName,
 			CurrentAcademicPeriodID
 	FROM DELETED d
+		INNER JOIN INSERTED i
+			ON i.PersonID = d.PersonID
 		CROSS JOIN ConfigSettings
-		CROSS JOIN INSERTED i
 	WHERE	((d.PersonID = i.PersonID) AND
 			((d.PersonFName != i.PersonFName) OR
-			(d.PersonMInitial != i.PersonMInitial) OR
+			(ISNULL(d.PersonMInitial, '') != ISNULL(i.PersonMInitial, '')) OR
 			(d.PersonLName != i.PersonLName)))
 END
 GO

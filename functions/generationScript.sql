@@ -1,35 +1,35 @@
----- Delete student majors
---DELETE FROM PersonMajors
---WHERE PersonID >= 641;
+-- Delete student majors
+DELETE FROM PersonMajors
+WHERE PersonID >= 641;
 
----- Delete student records
---DELETE FROM Students
---WHERE PersonID >= 641;
+-- Delete student records
+DELETE FROM Students
+WHERE PersonID >= 641;
 
---DELETE FROM SemestersOnProbation
---WHERE PersonID BETWEEN 641 AND 880;
+DELETE FROM SemestersOnProbation
+WHERE PersonID BETWEEN 641 AND 880;
 
---DELETE FROM HistoricalNames
---WHERE PersonID BETWEEN 641 AND 880;
+DELETE FROM HistoricalNames
+WHERE PersonID BETWEEN 641 AND 880;
 
---DELETE FROM EnrolledStudents
---WHERE StudentID BETWEEN 641 AND 880;
+DELETE FROM EnrolledStudents
+WHERE StudentID BETWEEN 641 AND 880;
 
----- Delete people
---DELETE FROM Persons
---WHERE PersonID >= 641;
+-- Delete people
+DELETE FROM Persons
+WHERE PersonID >= 641;
 
 
----- Original 640 people remain
---DBCC CHECKIDENT ('dbo.Persons', RESEED, 640);
----- All old PersonMajors records were deleted
---DBCC CHECKIDENT ('dbo.PersonMajors', RESEED, 0);
----- All probation records were deleted
---DBCC CHECKIDENT ('dbo.SemestersOnProbation', RESEED, 0);
----- HistoricalNames still has IDs 1 and 2
---DBCC CHECKIDENT ('dbo.HistoricalNames', RESEED, 2);
----- Enrolledstudents
---DBCC CHECKIDENT ('dbo.EnrolledStudents', RESEED, 0);
+-- Original 640 people remain
+DBCC CHECKIDENT ('dbo.Persons', RESEED, 640);
+-- All old PersonMajors records were deleted
+DBCC CHECKIDENT ('dbo.PersonMajors', RESEED, 0);
+-- All probation records were deleted
+DBCC CHECKIDENT ('dbo.SemestersOnProbation', RESEED, 0);
+-- HistoricalNames still has IDs 1 and 2
+DBCC CHECKIDENT ('dbo.HistoricalNames', RESEED, 2);
+-- Enrolledstudents
+DBCC CHECKIDENT ('dbo.EnrolledStudents', RESEED, 0);
 
 
 DECLARE @Counter INT = 1;
@@ -77,6 +77,11 @@ BEGIN
             WHEN 4 THEN 28  -- Fall 2022
             WHEN 5 THEN 25  -- Fall 2021
         END;
+    -- 6 group of 10 math starting at academic id 4 
+    -- math starts earlier so they will all graduate 
+    IF @MajorID = 3
+        SET @StartAcademicPeriod = 1 + (((@Counter - 1) % 60) / 10) * 3;
+ 
 
     -- Generate student
     EXEC createStudent
@@ -89,9 +94,36 @@ BEGIN
     SET @Counter = @Counter + 1;
 END;
 
+SELECT * FROM Students ORDER BY StartAcademicPeriodID
+SELECT * FROM PersonMajors
+------------------------------------------------------------------------- PROFESSORES -------------------------------------------
+INSERT INTO EnrolledStudents
+    (StudentID, CourseSectionID, StudentGradeID, CreditHours, IsCheating)
+SELECT
+    v.StudentID,
+    cs.CourseSectionID,
+    v.StudentGradeID,
+    c.MinCredits,
+    0
+FROM (VALUES
+    (56, 2660, 3),   -- ISAT B104
+    (56, 4653, 3),   -- ISAT B145
+    (56, 9501, 3),   -- ISAT B320
+    (617, 1518, 3),  -- SPAN B101
+    (617, 2415, 20)  -- SPAN B102 (current semester)
+) v(StudentID, CourseSectionID, StudentGradeID)
+inner JOIN CourseSections cs
+    ON v.CourseSectionID = cs.CourseSectionID
+inner JOIN Courses c
+    ON cs.CourseID = c.CourseID
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM EnrolledStudents es
+    WHERE es.StudentID = v.StudentID
+      AND es.CourseSectionID = v.CourseSectionID
+);
 
-
-
+SELECT * FROM ENROLLEDSTUDENTS WHERE STUDENTID IN (56, 617)
 ------------------------------------------------------------------------------------- TRANSFER STUDENTS ---------------------------------------------------------------------------------
 --651
 DECLARE @TransferReasonID INT = 2;
@@ -116,8 +148,6 @@ WHERE PersonID = 651;
 
 
 --721
-DECLARE @TransferReasonID INT = 2;
-
 DELETE es
 FROM EnrolledStudents es
 INNER JOIN CourseSections cs
@@ -135,28 +165,24 @@ SET EndAcademicPeriodID = 35
 WHERE PersonID = 721;
 
 -- 791
-DECLARE @TransferReasonID INT = 2;
-
 DELETE es
 FROM EnrolledStudents es
 INNER JOIN CourseSections cs
     ON es.CourseSectionID = cs.CourseSectionID
 WHERE es.StudentID = 791
-  AND cs.AcademicPeriodID > 32;
+  AND cs.AcademicPeriodID > 11;
 
 UPDATE Students
-SET EndAcademicPeriodID = 32,
+SET EndAcademicPeriodID = 11,
     EndReasonID = @TransferReasonID
 WHERE PersonID = 791;
 
 UPDATE PersonMajors
-SET EndAcademicPeriodID = 32
+SET EndAcademicPeriodID = 11
 WHERE PersonID = 791;
 
 
 -- 861
-DECLARE @TransferReasonID INT = 2;
-
 DELETE es
 FROM EnrolledStudents es
 INNER JOIN CourseSections cs
@@ -176,8 +202,6 @@ WHERE PersonID = 861;
 
 
 -- 752
-DECLARE @TransferReasonID INT = 2;
-
 DELETE es
 FROM EnrolledStudents es
 INNER JOIN CourseSections cs
@@ -194,17 +218,28 @@ UPDATE PersonMajors
 SET EndAcademicPeriodID = 26
 WHERE PersonID = 752;
 
+SELECT * FROM Students WHERE PersonID IN (752, 651, 721, 791, 861)
+---------------------------------------------------------------- AXL NAME CHANGE PERSON
+SELECT * FROM PERsonMajors WHERE PersonID = 750
+UPDATE Persons
+SET PersonFName = 'Axl', PersonLName = 'Heimdallson'
+WHERE PersonID = 750
+SELECT * FROM Persons
+SELECT * FROM HistoricalNames
+
 -------------------------------------------------------------------------------------- PROBATION STUDENTS ----------------------------------------------------------------------------
 
 
 -- 652 : 37, 38 1st sem
 -- 722 : 34, 35 1st sem
--- 792 : 31, 32 1st sem
+-- 792 : 10, 11 1st sem 
 -- 862 : 28, 29 1st sem
 -- 753 : 25, 26 1st sem
+
 -- 731 : 37, 38 5th sem
 -- 742 : 34, 35 5th sem
 -- 754 : 31, 32 5th sem
+-- 767 : 7, 8   5th sem
 
 SELECT *
 FROM PersonMajors
@@ -213,10 +248,9 @@ WHERE PersonID IN ('652', '722', '792', '862', '753', '731', '742', '754')
 select *
 from grades
 
-
-DECLARE @PersonID INT = 754;
-DECLARE @ProblemPeriod INT = 31;
-DECLARE @RecoveryPeriod INT = 32;
+DECLARE @PersonID INT = 767;
+DECLARE @ProblemPeriod INT = 7;
+DECLARE @RecoveryPeriod INT = 8;
 
 -- Problem semester: all D grades
 UPDATE es
@@ -227,9 +261,9 @@ JOIN CourseSections cs
 WHERE es.StudentID = @PersonID
     AND cs.AcademicPeriodID = @ProblemPeriod;
 
--- Recovery semester: all B grades
+-- Recovery semester: all B+ grades
 UPDATE es
-SET StudentGradeID = 3
+SET StudentGradeID = 2
 FROM EnrolledStudents es
 JOIN CourseSections cs
     ON es.CourseSectionID = cs.CourseSectionID
@@ -241,6 +275,9 @@ INSERT INTO SemestersOnProbation
     (PersonID, AcademicPeriodID)
 VALUES
     (@PersonID, @RecoveryPeriod);
+
+SELECT * FROM SemestersOnProbation
+
 
 
 SELECT
@@ -255,6 +292,8 @@ INNER JOIN PersonMajors pm ON s.PersonID = pm.PersonID
 INNER JOIN Majors m ON pm.MajorID = m.MajorID
 WHERE s.PersonID IN (652, 722, 792, 862, 753, 731, 742, 754)
 ORDER BY p.PersonID;
+
+SELECT * FROM SemestersOnProbation
 
 
 
@@ -271,8 +310,7 @@ WITH SemesterGrades AS (
     INNER JOIN Grades g
         ON es.StudentGradeID = g.GradeID
     WHERE es.StudentID IN (
-        652, 722, 792, 862,
-        753, 731, 742, 754
+        731, 742, 754, 767
     )
     AND g.QualityPoints IS NOT NULL
     GROUP BY es.StudentID, cs.AcademicPeriodID
@@ -296,6 +334,51 @@ SELECT
     ) AS CumulativeGPA
 FROM SemesterGrades
 ORDER BY StudentID, AcademicPeriodID;
+
+-- Courses failed
+SELECT StudentID, CourseSections.CourseSectionID, CourseID, AcademicPeriodID, StudentGradeID
+FROM EnrolledStudents
+    INNER JOIN CourseSections
+        ON EnrolledStudents.CourseSectionID = CourseSections.CourseSectionID
+WHERE StudentGradeID = 7
+
+SELECT * FROM Students WHERE StartAcademicPeriodID = 1
+
+-- See the student schedule for a semester 
+SELECT StudentID, CourseSections.CourseSectionID, CourseID, AcademicPeriodID, SubAcademicPeriodID, DayID, MeetingStartTime, MeetingEndTime, MeetingTypeID
+FROM EnrolledStudents
+    INNER JOIN CourseSections
+        ON EnrolledStudents.CourseSectionID = CourseSections.CourseSectionID
+    INNER JOIN CourseSectionMeetings
+        ON CourseSections.CourseSectionID = CourseSectionMeetings.CourseSectionID
+WHERE AcademicPeriodiD = 37 AND StudentID = 748
+ORDER BY DayID, MeetingStartTime
+
+-- See avaiable sections after the failure
+select CourseSections.*, MeetingStartTime, MeetingEndTime, DayID, MeetingTypeID from CourseSections INNER JOIN CourseSectionMeetings ON CourseSections.CourseSectionID = CourseSectionMeetings.CourseSectionID WHERE CourseID = 15 AND AcademicPeriodID > 37 order by AcademicPeriodID, DayID
+
+SELECT * FROM Students WHERE PersonID = 767
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 -- PROBLEM, A student may be in Good Standing with a cumulative average of 2.0 or higher, on Academic Probation with a cumulative average below a 2.0. 
 -- There are some students with a cumulative gpa of higher than 2.0 here, so they never went on probation, there are also students here who are still on probation after recovering.
@@ -323,16 +406,18 @@ WHERE
     OR
     (es.StudentID = 742 AND cs.AcademicPeriodID IN (28,29,31,32))
     OR
-    (es.StudentID = 754 AND cs.AcademicPeriodID IN (25,26,28,29));
+    (es.StudentID = 754 AND cs.AcademicPeriodID IN (25,26,28,29))
+    OR
+    (es.StudentID = 767 AND cs.AcademicPeriodID IN (1,2,4,5));
 
 -- Change recovery semester to B+
 UPDATE es
-SET StudentGradeID = 2
+SET StudentGradeID = 1
 FROM EnrolledStudents es
 JOIN CourseSections cs
     ON es.CourseSectionID = cs.CourseSectionID
 WHERE
-    (es.StudentID = 731 AND cs.AcademicPeriodID = 38)
+    (es.StudentID = 767 AND cs.AcademicPeriodID = 8)
     OR
     (es.StudentID = 742 AND cs.AcademicPeriodID = 35)
     OR
@@ -376,6 +461,7 @@ SELECT
         AS DECIMAL(4,2)
     ) AS CumulativeGPA
 FROM SemesterGPA
+WHERE StudentID IN (652, 722, 792, 862, 753)
 ORDER BY StudentID, AcademicPeriodID;
 -------------------------------------------------------------------- GPA CALCULATION DONE ----------------------------------------------------------------------------------------
 
