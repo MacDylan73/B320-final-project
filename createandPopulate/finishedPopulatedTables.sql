@@ -62,3 +62,5 @@ SELECT * FROM HistoricalNames
 SELECT * FROM EnrolledStudents
 
 SELECT * FROM ConfigSettings
+
+SELECT * FROM EnrolledStudents
