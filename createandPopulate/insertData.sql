@@ -8,6 +8,7 @@
 
 
 SET NOCOUNT ON;
+BEGIN TRAN;
 GO
 ----------------------------------------------- Campuses Insert -----------------------------------------------------
 SET IDENTITY_INSERT Campuses ON
@@ -65574,4 +65575,5 @@ INSERT INTO ConfigSettings(ConfigSettingID,CurrentAcademicPeriodID,FullTimeCredi
 GO
 ----------------------------------------------- End ConfigSettings Insert -------------------------------------------------
 SET NOCOUNT OFF;
+COMMIT;
 GO
