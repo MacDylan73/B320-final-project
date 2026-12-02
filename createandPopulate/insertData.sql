@@ -7,6 +7,8 @@
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
+SET NOCOUNT ON;
+GO
 ----------------------------------------------- Campuses Insert -----------------------------------------------------
 SET IDENTITY_INSERT Campuses ON
 INSERT INTO Campuses(CampusID,CampusName,CampusSymbol) VALUES (1,'University of South Carolina Beaufort', '2A');
@@ -65571,3 +65573,5 @@ GO
 INSERT INTO ConfigSettings(ConfigSettingID,CurrentAcademicPeriodID,FullTimeCreditMinimum,MaxCreditLoadPerSemester,AcademicProbationGPAThreshold,ChancellorsHonorListMinimumGPA,PresidentsHonorListMinimumGPA,CumLaudeMinimumGPA,MagnaCumLaudeMinimumGPA,SummaCumLaudeMinimumGPA,FreshmanCreditHoursMax,SophmoreCreditHoursMax,JuniorCreditHoursMax,GraduationCreditsRequirement) VALUES (1,40,12,18,2.00,3.50,4.00,3.50,3.75,3.95,29,59,89,120);
 GO
 ----------------------------------------------- End ConfigSettings Insert -------------------------------------------------
+SET NOCOUNT OFF;
+GO
