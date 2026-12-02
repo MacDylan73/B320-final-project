@@ -331,7 +331,7 @@ CREATE TABLE ConfigSettings (
 	MagnaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
 	SummaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
 	FreshmanCreditHoursMax INT NOT NULL,
-	SophmoreCreditHoursMax INT NOT NULL,
+	SophomoreCreditHoursMax INT NOT NULL,
 	JuniorCreditHoursMax INT NOT NULL,
 	GraduationCreditsRequirement INT NOT NULL,
 
@@ -66331,7 +66331,7 @@ GO
 
 
 ----------------------------------------------- ConfigSettings Insert -------------------------------------------------
-INSERT INTO ConfigSettings(ConfigSettingID,CurrentAcademicPeriodID,FullTimeCreditMinimum,MaxCreditLoadPerSemester,AcademicProbationGPAThreshold,ChancellorsHonorListMinimumGPA,PresidentsHonorListMinimumGPA,CumLaudeMinimumGPA,MagnaCumLaudeMinimumGPA,SummaCumLaudeMinimumGPA,FreshmanCreditHoursMax,SophmoreCreditHoursMax,JuniorCreditHoursMax,GraduationCreditsRequirement) VALUES (1,40,12,18,2.00,3.50,4.00,3.50,3.75,3.95,29,59,89,120);
+INSERT INTO ConfigSettings(ConfigSettingID,CurrentAcademicPeriodID,FullTimeCreditMinimum,MaxCreditLoadPerSemester,AcademicProbationGPAThreshold,ChancellorsHonorListMinimumGPA,PresidentsHonorListMinimumGPA,CumLaudeMinimumGPA,MagnaCumLaudeMinimumGPA,SummaCumLaudeMinimumGPA,FreshmanCreditHoursMax,SophomoreCreditHoursMax,JuniorCreditHoursMax,GraduationCreditsRequirement) VALUES (1,40,12,18,2.00,3.50,4.00,3.50,3.75,3.95,29,59,89,120);
 GO
 ----------------------------------------------- End ConfigSettings Insert -------------------------------------------------
 
@@ -73474,7 +73474,6 @@ INSERT INTO EnrolledStudents(EnrolledStudentID,StudentID,CourseSectionID,Student
 INSERT INTO EnrolledStudents(EnrolledStudentID,StudentID,CourseSectionID,StudentGradeID,CreditHours,IsCheating) VALUES (7300,911,14412,3,3,0);
 INSERT INTO EnrolledStudents(EnrolledStudentID,StudentID,CourseSectionID,StudentGradeID,CreditHours,IsCheating) VALUES (7301,911,14565,3,3,0);
 INSERT INTO EnrolledStudents(EnrolledStudentID,StudentID,CourseSectionID,StudentGradeID,CreditHours,IsCheating) VALUES (7302,911,15425,3,1,0);
-
 SET IDENTITY_INSERT EnrolledStudents OFF
 GO
 -------------------------------------------------- End EnrolledStudents Insert ------------------------------------------------------------------------------

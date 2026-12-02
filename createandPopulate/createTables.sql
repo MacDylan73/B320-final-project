@@ -324,7 +324,7 @@ CREATE TABLE ConfigSettings (
 	MagnaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
 	SummaCumLaudeMinimumGPA DECIMAL(3,2) NOT NULL,
 	FreshmanCreditHoursMax INT NOT NULL,
-	SophmoreCreditHoursMax INT NOT NULL,
+	SophomoreCreditHoursMax INT NOT NULL,
 	JuniorCreditHoursMax INT NOT NULL,
 	GraduationCreditsRequirement INT NOT NULL,
 
