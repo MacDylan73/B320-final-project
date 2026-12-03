@@ -919,7 +919,7 @@ BEGIN
                     INNER JOIN tempDegreePlanTemplate t
                         ON cs2.CourseSectionID = t.Req1Section 
                         OR cs2.CourseSectionID = t.Req2Section
-                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the tempalte
+                        OR cs2.CourseSectionID = t.Req3Section   -- check all of the columns in the template
                         OR cs2.CourseSectionID = t.Req4Section
                         OR cs2.CourseSectionID = t.Req5Section
                 WHERE csm.CourseSectionID = CourseSections.CourseSectionID
