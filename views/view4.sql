@@ -49,6 +49,8 @@ RETURN
 GO
 -------------------------------------------------------- END FUNCTION --------------------------------------------------------------------------------------------------------
 
+/* The purpose of the classification CTEs is to determine whether a student was a freshman, sophomore, junior, or senior at the beginning of a specific semester, 
+  based on the credit hours they had earned before that semester. */
 
 DROP VIEW IF EXISTS v4_Student_Academic_Probation_Report
 GO
