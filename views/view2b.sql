@@ -259,7 +259,8 @@ WITH Freshmen AS (
     )
 )
 SELECT
-    AcademicPeriodID,
+    AllStudents.AcademicPeriodID,
+    SeasonName + ' ' + CAST(AcademicPeriods.AcademicYear AS VARCHAR) AS [Semester],
     Classification,
     COUNT(CASE WHEN MajorID = 1 THEN 1 END) AS CSCI,
     COUNT(CASE WHEN MajorID = 2 THEN 1 END) AS ISAT,
@@ -284,8 +285,11 @@ FROM (
     SELECT AcademicPeriodID, MajorID, '4th Year'
     FROM Seniors
 ) AS AllStudents
+INNER JOIN AcademicPeriods
+ON Allstudents.AcademicPeriodID = AcademicPeriods.AcademicPeriodID
+INNER JOIN SeasonKeys
+ON SeasonKeys.SeasonID = AcademicPeriods.SeasonID
 
-GROUP BY AcademicPeriodID, Classification;
+GROUP BY AllStudents.AcademicPeriodID, SeasonName, AcademicYear, Classification;
 GO
-
 
