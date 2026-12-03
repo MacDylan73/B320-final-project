@@ -71,6 +71,8 @@ SELECT * FROM v2a_Student_Progress_Report_GoodStanding
 
 SELECT * FROM v2b_Student_Progress_Report_AcademicProbation
 
+SELECT * FROM v3_Student_GPA_Report
+
 SELECT * FROM v6_Course_Completion_Report
 
 SELECT * FROM v10_Name_Change_Report

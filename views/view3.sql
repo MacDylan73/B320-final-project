@@ -253,7 +253,7 @@ SELECT
     RangedStudents.AcademicPeriodID,
     SeasonName + ' ' + CAST(AcademicPeriods.AcademicYear AS VARCHAR) AS [Semester],
     Classification,
-    GPARange,
+    GPARange AS [GPA Range],
     COUNT(CASE WHEN MajorID = 1 THEN 1 END) AS CSCI,
     COUNT(CASE WHEN MajorID = 2 THEN 1 END) AS ISAT,
     COUNT(CASE WHEN MajorID = 3 THEN 1 END) AS MATH,
