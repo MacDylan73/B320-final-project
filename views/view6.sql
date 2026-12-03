@@ -19,7 +19,7 @@ AS
 SELECT	AcademicPeriods.AcademicPeriodID,
 		SeasonName + ' ' + CAST(AcademicPeriods.AcademicYear AS VARCHAR) AS [Semester],
 		Departments.DepartmentID,
-		DepartmentName,
+		DepartmentName AS [Department Name],
 		SubjectAbrev + CourseNumber AS [Course No],
 		Section, 
 		(SELECT ISNULL(COUNT(StudentID), 0)
