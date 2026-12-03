@@ -73,6 +73,8 @@ SELECT * FROM v2b_Student_Progress_Report_AcademicProbation
 
 SELECT * FROM v3_Student_GPA_Report
 
+SELECT * FROM v4_Student_Academic_Probation_Report
+
 SELECT * FROM v6_Course_Completion_Report
 
 SELECT * FROM v9a_Instructor_Teaching_Load_Classes_Report

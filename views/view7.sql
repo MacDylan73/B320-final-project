@@ -15,11 +15,8 @@
 
 DROP VIEW IF EXISTS dbo.v7_Course_GPA_Bottom_Report
 GO
-
 CREATE VIEW dbo.v7_Course_GPA_Bottom_Report
 AS
-
-
 WITH CourseGPAs AS (
     SELECT
         Subjects.DepartmentID,
