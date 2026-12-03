@@ -66,3 +66,5 @@ SELECT * FROM ConfigSettings
 SELECT * FROM EnrolledStudents
 
 SELECT * FROM v1_Completion_Report
+
+SELECT * FROM v6_Course_Completion_Report
