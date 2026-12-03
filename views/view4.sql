@@ -63,7 +63,11 @@ WITH GPAHistory AS (
         AcademicPeriodID,
         SemesterGPA,
         CumulativeGPA,
-        LAG(CumulativeGPA) OVER ( -- The LAG function is a SQL window function that accesses data from a previous row in the same result set without requiring a self-join.
+        LAG(SemesterGPA) OVER (
+            PARTITION BY StudentID
+            ORDER BY AcademicPeriodID
+        ) AS PreviousSemesterGPA,
+        LAG(CumulativeGPA) OVER (
             PARTITION BY StudentID
             ORDER BY AcademicPeriodID
         ) AS PreviousCumulativeGPA
@@ -286,9 +290,8 @@ SELECT
     Persons.PersonLName
     ) AS StudentName,
     MajorName,
-    GPA.SemesterGPA AS SemesterGPA,
-    GPA.CumulativeGPA AS OverallGPA,
-    GPA.PreviousCumulativeGPA,
+    GPA.PreviousSemesterGPA AS SemesterGPA,
+    GPA.PreviousCumulativeGPA AS OverallGPA,
     Classification
 FROM (
     SELECT PersonID, AcademicPeriodID, MajorID, '1st Year' AS Classification
@@ -322,3 +325,5 @@ INNER JOIN Majors
     ON Majors.MajorID = AllStudents.MajorID
 GO
 
+select *
+from v4_Student_Academic_Probation_Report
