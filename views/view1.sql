@@ -32,6 +32,10 @@ WITH Freshman AS (
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	Students.StartAcademicPeriodID <= (SELECT CurrentAcademicPeriodID FROM ConfigSettings)
 			AND Students.EndReasonID IS NULL
+			AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 	HAVING SUM(
 				CASE	
@@ -56,6 +60,10 @@ WITH Freshman AS (
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	Students.StartAcademicPeriodID <= (SELECT CurrentAcademicPeriodID FROM ConfigSettings)
 			AND Students.EndReasonID IS NULL
+			AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 	HAVING SUM(
 				CASE	
@@ -87,6 +95,10 @@ WITH Freshman AS (
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	Students.StartAcademicPeriodID <= (SELECT CurrentAcademicPeriodID FROM ConfigSettings)
 			AND Students.EndReasonID IS NULL
+			AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 	HAVING SUM(
 				CASE	
@@ -118,6 +130,10 @@ WITH Freshman AS (
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	Students.StartAcademicPeriodID <= (SELECT CurrentAcademicPeriodID FROM ConfigSettings)
 			AND Students.EndReasonID IS NULL
+			AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 	HAVING SUM(
 				CASE	
@@ -141,6 +157,10 @@ WITH Freshman AS (
 		INNER JOIN PersonMajors
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	Students.StartAcademicPeriodID > (SELECT CurrentAcademicPeriodID FROM ConfigSettings)
+		AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 ), Alumni AS (
 	SELECT	Students.PersonID, MajorID, 
@@ -157,6 +177,10 @@ WITH Freshman AS (
 		INNER JOIN PersonMajors
 			ON Students.PersonID = PersonMajors.PersonID
 	WHERE	EndReasonID = 1
+		AND PersonMajors.StartAcademicPeriodID = (
+			SELECT MAX(pm2.StartAcademicPeriodID)
+			FROM PersonMajors pm2
+			WHERE pm2.PersonID = Students.PersonID)
 	GROUP BY Students.PersonID, MajorID
 )
 	SELECT 'Alumni:' AS ' ', 
@@ -172,8 +196,8 @@ WITH Freshman AS (
 			(SELECT COUNT(*) 
 			FROM Alumni
 			WHERE MajorID = 4) AS 'PSYC'
-UNION
-	SELECT 'Incoming Seniors:' AS ' ', 
+UNION ALL
+	SELECT '4th+ Year Students:' AS ' ', 
 			(SELECT COUNT(*) 
 			FROM Seniors
 			WHERE MajorID = 1) AS 'CSCI',
@@ -186,8 +210,8 @@ UNION
 			(SELECT COUNT(*) 
 			FROM Seniors
 			WHERE MajorID = 4) AS 'PSYC'
-UNION
-	SELECT 'Incoming Juniors:' AS ' ', 
+UNION ALL
+	SELECT '3rd Year Students:' AS ' ', 
 			(SELECT COUNT(*) 
 			FROM Juniors
 			WHERE MajorID = 1) AS 'CSCI',
@@ -200,8 +224,8 @@ UNION
 			(SELECT COUNT(*) 
 			FROM Juniors
 			WHERE MajorID = 4) AS 'PSYC'
-UNION
-	SELECT 'Incoming Sophomores:' AS ' ', 
+UNION ALL
+	SELECT '2nd Year Students:' AS ' ', 
 			(SELECT COUNT(*) 
 			FROM Sophomore
 			WHERE MajorID = 1) AS 'CSCI',
@@ -214,8 +238,8 @@ UNION
 			(SELECT COUNT(*) 
 			FROM Sophomore
 			WHERE MajorID = 4) AS 'PSYC'
-UNION
-	SELECT 'Incoming Freshmen:' AS ' ', 
+UNION ALL
+	SELECT '1st Year Students:' AS ' ', 
 			(SELECT COUNT(*) 
 			FROM Freshman
 			WHERE MajorID = 1) AS 'CSCI',
@@ -228,7 +252,7 @@ UNION
 			(SELECT COUNT(*) 
 			FROM Freshman
 			WHERE MajorID = 4) AS 'PSYC'
-UNION
+UNION ALL
 	SELECT 'Incoming Students:' AS ' ', 
 			(SELECT COUNT(*) 
 			FROM Incoming
