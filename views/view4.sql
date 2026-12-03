@@ -288,7 +288,7 @@ SELECT
     Persons.PersonFName,
     NULLIF(TRIM(Persons.PersonMInitial), ''),
     Persons.PersonLName
-    ) AS StudentName,
+    ) AS [Student Name],
     MajorName,
     CAST(GPA.PreviousSemesterGPA AS Decimal(5,2)) AS SemesterGPA,
     CAST(GPA.PreviousCumulativeGPA AS Decimal(5,2)) AS OverallGPA,

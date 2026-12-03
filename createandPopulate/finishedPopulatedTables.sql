@@ -75,7 +75,13 @@ SELECT * FROM v3_Student_GPA_Report
 
 SELECT * FROM v4_Student_Academic_Probation_Report
 
+SELECT * FROM v5_Student_Repeating_Courses_Report
+
 SELECT * FROM v6_Course_Completion_Report
+
+SELECT * FROM v7_Course_GPA_Bottom_Report
+
+SELECT * FROM v8_Classroom_Usage_Report
 
 SELECT * FROM v9a_Instructor_Teaching_Load_Classes_Report
 

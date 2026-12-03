@@ -1,9 +1,12 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
-	Script Name:	createTables.sql
+	Script Name:	B320_Team_08_CreatePopulate.sql
 	Purpose:	    Create and populate the Database used for the B320 Final Project
-	Created On:	    11/13/2026
+	Created On:	    12/3/2026
 	Course:		    B320 Database Management Systems I - Final Project
 	Authors:	    Dylan Folscroft, Martin Madrid
+	To Use:			Run entire file to create and populate all tables.
+					File may be run repeatedly, but do not stop file before it finishes
+					running, otherwise the transaction will not close.
 * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
 
