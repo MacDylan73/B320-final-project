@@ -75,4 +75,8 @@ SELECT * FROM v3_Student_GPA_Report
 
 SELECT * FROM v6_Course_Completion_Report
 
+SELECT * FROM v9a_Instructor_Teaching_Load_Classes_Report
+
+SELECT * FROM v9b_Instructor_Teaching_Load_Students_Report
+
 SELECT * FROM v10_Name_Change_Report
