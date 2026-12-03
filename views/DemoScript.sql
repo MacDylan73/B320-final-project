@@ -18,4 +18,4 @@ EXEC createStudent
 -- See the student and their classes
 SELECT TOP 1 * FROM Students ORDER BY PersonID DESC		-- See the most recent generated student
 
-SELECT * FROM EnrolledStudents WHERE StudentID = 915	-- See new student classes		
+SELECT * FROM EnrolledStudents WHERE StudentID = 1152	-- See new student classes		
