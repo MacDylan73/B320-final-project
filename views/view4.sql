@@ -290,8 +290,8 @@ SELECT
     Persons.PersonLName
     ) AS StudentName,
     MajorName,
-    GPA.PreviousSemesterGPA AS SemesterGPA,
-    GPA.PreviousCumulativeGPA AS OverallGPA,
+    CAST(GPA.PreviousSemesterGPA AS Decimal(5,2)) AS SemesterGPA,
+    CAST(GPA.PreviousCumulativeGPA AS Decimal(5,2)) AS OverallGPA,
     Classification
 FROM (
     SELECT PersonID, AcademicPeriodID, MajorID, '1st Year' AS Classification
@@ -325,5 +325,3 @@ INNER JOIN Majors
     ON Majors.MajorID = AllStudents.MajorID
 GO
 
-select *
-from v4_Student_Academic_Probation_Report

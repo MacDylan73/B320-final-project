@@ -46,21 +46,25 @@ WITH CourseAttempts AS (
         )
 
 SELECT -- to get one row per student and course
-    PersonID,
+    Persons.PersonID,
     CONCAT_WS( -- concatenate with seperator,  joins two or more strings into a single string using a specified separator as the first argument.
     ' ',
     Persons.PersonFName,
     NULLIF(TRIM(Persons.PersonMInitial), ''),
     Persons.PersonLName
-    ) AS StudentName,
+    ) AS [Student Name],
     CONCAT(Subjects.SubjectAbrev, ' ', Courses.CourseNumber) AS Course,
+    Initial.AcademicPeriodID AS InitialAcademicPeriodID,
     CONCAT(InitialSeason.SeasonName, ' ', InitialPeriod.AcademicYear) AS [Initial Semester],
     InitialGrades.Grade AS [Initial Grade],
+    Final.AcademicPeriodID AS FinalAcademicPeriodID,
     CONCAT(FinalSeason.SeasonName, ' ', FinalPeriod.AcademicYear) AS [Final Semester],
     CASE
         WHEN Final.StudentGradeID = 20 THEN 'in progress'
         ELSE FinalGrades.Grade
-    END AS [Final Grade]
+    END AS [Final Grade],
+    Departments.DepartmentID,
+    Departments.DepartmentName AS [Department Name]
 
 FROM CourseAttempts AS Initial
 INNER JOIN CourseAttempts AS Final
@@ -86,7 +90,16 @@ INNER JOIN SeasonKeys AS InitialSeason
 ON InitialPeriod.SeasonID = InitialSeason.SeasonID
 INNER JOIN SeasonKeys AS FinalSeason
 ON FinalPeriod.SeasonID = FinalSeason.SeasonID
+INNER JOIN PersonMajors
+ON Persons.PersonID = PersonMajors.PersonID
+INNER JOIN Majors
+ON PersonMajors.MajorID = Majors.MajorID
+INNER JOIN Departments
+ON Majors.MajorDepartmentID = Departments.DepartmentID
+
 
 WHERE Initial.TotalAttempts >= 2;
 
 GO
+
+
