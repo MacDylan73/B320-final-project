@@ -67,4 +67,10 @@ SELECT * FROM EnrolledStudents
 
 SELECT * FROM v1_Completion_Report
 
+SELECT * FROM v2a_Student_Progress_Report_GoodStanding
+
+SELECT * FROM v2b_Student_Progress_Report_AcademicProbation
+
 SELECT * FROM v6_Course_Completion_Report
+
+SELECT * FROM v10_Name_Change_Report

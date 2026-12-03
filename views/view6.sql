@@ -16,7 +16,10 @@ DROP VIEW IF EXISTS v6_Course_Completion_Report
 GO
 CREATE VIEW dbo.v6_Course_Completion_Report 
 AS
-SELECT	SeasonName + ' ' + CAST(AcademicPeriods.AcademicYear AS VARCHAR) AS [Semester],
+SELECT	AcademicPeriods.AcademicPeriodID,
+		SeasonName + ' ' + CAST(AcademicPeriods.AcademicYear AS VARCHAR) AS [Semester],
+		Departments.DepartmentID,
+		DepartmentName,
 		SubjectAbrev + CourseNumber AS [Course No],
 		Section, 
 		(SELECT ISNULL(COUNT(StudentID), 0)
@@ -52,6 +55,4 @@ FROM CourseSections
 		ON Subjects.SubjectID = c.SubjectID
 	INNER JOIN Departments
 		ON Subjects.DepartmentID = Departments.DepartmentID
-WHERE Departments.DepartmentID = 2																					-- CONFIG: Department
-	AND CourseSections.AcademicPeriodID = (SELECT CurrentAcademicPeriodID FROM ConfigSettings)						-- CONFIG: SEMESTER
 GO
