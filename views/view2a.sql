@@ -1,10 +1,10 @@
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * 
 	Script Name:	view2a.sql
-	Purpose:	    Create view 2
+	Purpose:	    Create view 2a
 	Created On:	    12/2/2026
 	Course:		    B320 Database Management Systems I - Final Project
 	Authors:	    Dylan Folscroft, Martin Madrid
-	View 2 Requirements:
+	View 2a Requirements:
 	Each semester, Dr. Canada must report the number of current Computer Science students that have a semester GPA of 2.0 or better. 
 	This information needs to be broken out by student classification and major. 
 	This information should be broken out by student classification and major (i.e., 1st year CSCI, 2nd year CSCI, 3rd year CSCI, 4th year CSCI, 1st year ISAT, etc.).
