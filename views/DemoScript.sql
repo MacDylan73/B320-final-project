@@ -8,6 +8,7 @@ SELECT TOP 1 @RandomMInit = PersonMInitial FROM tempStudentNames ORDER BY NEWID(
 DECLARE @RandomLName VARCHAR(100)
 SELECT TOP 1 @RandomLName = PersonLName FROM tempStudentNames ORDER BY NEWID();
 
+-- createStudent procedure usage
 EXEC createStudent
     @FName                  = @RandomFName,
 	@MInit					= @RandomMInit,
@@ -18,12 +19,12 @@ EXEC createStudent
 -- See the student and their classes
 SELECT TOP 1 * FROM Students ORDER BY PersonID DESC		-- See the most recent generated student
 
-SELECT * FROM EnrolledStudents WHERE StudentID = 1153	-- See new student classes		
+SELECT * FROM EnrolledStudents WHERE StudentID = 1152	-- See new student classes (check ID above)
 
 -- Example 
 UPDATE Persons
 SET PersonLName = 'Example'
-WHERE PersonID = 1153
+WHERE PersonID = 1152
 
 -- Show Old/New Name
 SELECT * FROM HistoricalNames 
